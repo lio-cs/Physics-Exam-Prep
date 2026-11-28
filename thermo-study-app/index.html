@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP2 Thermodynamics Master Study App — 105 Worksheet Problems</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.58; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; font-weight: 800; font-size: 1rem;
+      display: grid; place-items: center; letter-spacing: -0.02em;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+    .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .nav-tabs {
+      display: inline-flex; background: var(--soft); border: 1px solid var(--border);
+      border-radius: 11px; padding: 3px; gap: 3px;
+    }
+    .nav-tabs button {
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 600; font-size: 0.86rem; padding: 7px 14px; border-radius: 8px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-tabs button.active {
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .ext-link {
+      font-size: 0.82rem; font-weight: 600; color: var(--blue); text-decoration: none;
+      padding: 6px 11px; border-radius: 8px; background: var(--blue-soft);
+    }
+    .ext-link:hover { background: #dbeafe; }
+
+    /* Main 2-pane shell */
+    .shell {
+      max-width: 1440px; margin: 0 auto; padding: 18px 20px 60px;
+      display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; max-height: none !important; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky; top: 76px; max-height: calc(100vh - 94px);
+      display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+    }
+    .prog-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 0.86rem; }
+    .prog-track { height: 9px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.25s; }
+    .prog-stats { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+
+    .search-box {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.88rem; outline: none; background: var(--soft);
+    }
+    .search-box:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .ws-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .pill {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 4px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .topic-list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; max-height: 230px; overflow-y: auto; padding-right: 2px; }
+    .topic-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; text-align: left;
+      padding: 6px 9px; border-radius: 9px; cursor: pointer; font-size: 0.82rem; color: var(--text);
+    }
+    .topic-btn:hover { background: var(--soft); }
+    .topic-btn.active { background: var(--blue-soft); border-color: #bfdbfe; font-weight: 700; color: #1e40af; }
+    .topic-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .topic-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .topic-left span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topic-cnt { font-size: 0.74rem; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+
+    .q-list-panel { flex: 1; min-height: 180px; display: flex; flex-direction: column; overflow: hidden; }
+    .q-list-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-list { overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 3px; }
+    .q-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; text-align: left;
+      padding: 7px 9px; border-radius: 9px; cursor: pointer; font-size: 0.82rem; color: var(--text);
+    }
+    .q-item:hover { background: var(--soft); }
+    .q-item.active { background: var(--text); color: #fff; }
+    .q-item.active .q-num { background: rgba(255,255,255,0.18); color: #fff; }
+    .q-item-l { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .q-num {
+      font-size: 0.71rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: var(--soft); color: var(--muted); flex-shrink: 0;
+    }
+    .q-item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .q-status { font-size: 0.82rem; flex-shrink: 0; }
+
+    /* Main content area */
+    .main-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    .topic-banner {
+      background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--blue);
+      border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow);
+    }
+    .topic-banner-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
+    .topic-banner h2 { margin: 0; font-size: 1.05rem; }
+    .topic-banner .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .playbook-body { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { .playbook-body { grid-template-columns: 1fr; } }
+    .pb-box { background: var(--soft); border-radius: 10px; padding: 10px 13px; font-size: 0.84rem; }
+    .pb-box h4 { margin: 0 0 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .pb-box ul { margin: 0 0 0 16px; padding: 0; }
+    .pb-box li { margin-bottom: 4px; }
+    .pb-formula { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid #e2e8f0; }
+    .pb-formula:first-of-type { border-top: none; }
+    .pb-formula code { font-family: 'Cambria Math', Georgia, serif; font-size: 0.9rem; color: #0f172a; background: #fff; padding: 1px 6px; border-radius: 5px; }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow);
+    }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .badge {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .b-ws { background: var(--soft); color: var(--text); }
+    .b-core { background: var(--green-soft); color: var(--green); }
+    .b-std { background: var(--blue-soft); color: var(--blue); }
+    .b-chal { background: var(--purple-soft); color: var(--purple); }
+    .b-src { background: var(--amber-soft); color: #92400e; }
+
+    .q-title { margin: 6px 0 12px; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.3; }
+    .q-statement { font-size: 1.02rem; color: #1e293b; margin-bottom: 14px; }
+
+    .diagram-box {
+      border: 1px solid var(--border); border-radius: 12px; background: #fff;
+      padding: 12px; margin: 14px 0; text-align: center;
+    }
+    .diagram-box img { max-width: 100%; max-height: 330px; height: auto; display: block; margin: 0 auto; }
+
+    .givens-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; }
+    .given-chip {
+      font-size: 0.82rem; background: var(--soft); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; color: #334155; font-family: 'Cambria Math', 'Segoe UI', serif;
+    }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.87rem;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-amber { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+    .btn-amber:hover { background: #fef3c7; }
+    .btn-green { background: var(--green-soft); border-color: #a7f3d0; color: var(--green); }
+    .btn-green.on { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-flag.on { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+    .logic-card {
+      margin-top: 14px; background: var(--amber-soft); border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 15px; font-size: 0.93rem; color: #78350f;
+    }
+    .logic-card strong { color: #92400e; }
+
+    .steps-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .step-card {
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: 10px; padding: 12px 15px; animation: fadeIn 0.2s ease;
+    }
+    .step-lbl { font-size: 0.82rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .step-body { font-size: 0.96rem; color: #1e293b; }
+
+    .answer-box {
+      margin-top: 14px; background: var(--green-soft); border: 1.5px solid #6ee7b7;
+      border-radius: 12px; padding: 13px 16px; color: #065f46; font-size: 0.98rem;
+    }
+    .verify-box {
+      margin-top: 10px; background: var(--blue-soft); border-left: 4px solid var(--blue);
+      border-radius: 10px; padding: 11px 15px; font-size: 0.88rem; color: #1e3a8a;
+    }
+
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px; }
+    .kbd-bar { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+    kbd { background: #fff; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, monospace; font-size: 0.74rem; }
+
+    .math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 1.04em; }
+
+    /* Full-width views (Formulas & Drill) */
+    .full-wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 64px; }
+    .playbook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .pb-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--blue);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .pb-card h3 { margin: 0 0 4px; font-size: 1.02rem; }
+    .pb-card .src { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .const-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    }
+    .const-item { background: var(--soft); border-radius: 9px; padding: 9px 12px; font-size: 0.85rem; }
+    .const-item strong { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+    .drill-controls {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 18px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    select {
+      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
+      font-size: 0.88rem; background: #fff; font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">ΔS</div>
+      <div>
+        <h1>EP2 Thermodynamics Master Study App</h1>
+        <p>All 105 Worksheet Problems (WS1–WS3) · Organized by 9 Topics · Scoured from Course Notes</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="nav-tabs" role="tablist">
+        <button id="tab-study" class="active" onclick="setView('study')">Study Guide (105)</button>
+        <button id="tab-logic" onclick="setView('logic')">Course Logic &amp; Formulas</button>
+        <button id="tab-drill" onclick="setView('drill')">Active-Recall Drill</button>
+      </div>
+      <button class="ext-link" style="border:none;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;" onclick="window.GeminiTutor && window.GeminiTutor.toggle()">✨ AI Tutor</button>
+      <a class="ext-link" href="../study-app/index.html" title="Open the 12-question Midterm Study Deck">Midterm Deck ↗</a>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: STUDY GUIDE ==================== -->
+  <main id="view-study" class="shell">
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="prog-head">
+          <strong id="prog-text">0 / 105 Mastered</strong>
+          <button class="pill" onclick="resetProgress()" title="Clear saved progress">Reset</button>
+        </div>
+        <div class="prog-track"><div id="prog-bar" class="prog-fill"></div></div>
+        <div class="prog-stats">
+          <span id="stat-pct">0% complete</span>
+          <span id="stat-flag">0 flagged for review</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <input id="search-input" class="search-box" type="search" placeholder="Search #794, entropy, spring, U-tube..." oninput="onFilterChange()" />
+        <div class="ws-pills" id="ws-pills">
+          <button class="pill active" data-ws="ALL" onclick="setWsFilter('ALL')">All (105)</button>
+          <button class="pill" data-ws="WS1" onclick="setWsFilter('WS1')">WS1 (43)</button>
+          <button class="pill" data-ws="WS2" onclick="setWsFilter('WS2')">WS2 (53)</button>
+          <button class="pill" data-ws="WS3" onclick="setWsFilter('WS3')">WS3 (9)</button>
+          <button class="pill" data-ws="REVIEW" onclick="setWsFilter('REVIEW')">Flagged</button>
+          <button class="pill" data-ws="TODO" onclick="setWsFilter('TODO')">Unmastered</button>
+        </div>
+        <div class="topic-list" id="topic-list"></div>
+      </div>
+
+      <div class="panel q-list-panel">
+        <div class="q-list-head">
+          <span>Questions</span>
+          <span id="filtered-count">105 shown</span>
+        </div>
+        <div class="q-list" id="q-list"></div>
+      </div>
+    </aside>
+
+    <section class="main-col">
+      <div id="topic-banner" class="topic-banner"></div>
+      <div id="question-stage" class="q-card"></div>
+      <div class="nav-bar">
+        <button class="btn" onclick="stepQuestion(-1)">← Previous Problem</button>
+        <span id="q-pos" style="font-weight:700;color:var(--muted);font-size:0.9rem;">1 / 105</span>
+        <button class="btn" onclick="stepQuestion(1)">Next Problem →</button>
+      </div>
+      <div class="kbd-bar">
+        Shortcuts: <kbd>←</kbd> / <kbd>→</kbd> prev/next · <kbd>L</kbd> course logic key · <kbd>N</kbd> reveal next step · <kbd>S</kbd> reveal/hide all · <kbd>M</kbd> toggle mastered
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: COURSE LOGIC & FORMULAS ==================== -->
+  <section id="view-logic" class="full-wrap hidden">
+    <h2 style="margin:0 0 6px;">Course Constants &amp; Notation Conventions (Scoured from Your Notes)</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:0.92rem;">Extracted from <code>Week 9.pdf</code>, <code>Week 12.pdf</code>, <code>Week 13.pdf</code>, <code>lecture_note_cor.pdf</code>, Oct 20 &amp; Nov 3 chalkboard photos, and <code>EP2_mockup_thermo_key.pdf</code>.</p>
+    <div class="const-strip">
+      <div class="const-item"><strong>Water &amp; Ice (Week 9 / Board)</strong>c_w = 4.2 kJ/(kg·°C) · c_i = 2.1<br>L_f = 334 kJ/kg · L_v = 2250 kJ/kg</div>
+      <div class="const-item"><strong>Gas Constants (Week 12 / Key)</strong>R = 8.314 J/(mol·K) · T₀ = 273.15 K<br>STP: 0 °C, 101.325 kPa (76 cmHg)</div>
+      <div class="const-item"><strong>Monatomic Gas (Week 13 / WS3)</strong>f = 3 · C_V = (3/2)R · C_p = (5/2)R<br>γ = 5/3 · nRT₁ = P₁V₁</div>
+      <div class="const-item"><strong>Course Notation Map</strong>Q* = Lm (latent heat) · I.B./I.C./I.T.<br>1st Law: Q = ΔU + W_by · g = 9.81 m/s²</div>
+    </div>
+    <div id="playbook-grid" class="playbook-grid"></div>
+  </section>
+
+  <!-- ==================== VIEW 3: ACTIVE-RECALL DRILL ==================== -->
+  <section id="view-drill" class="full-wrap hidden">
+    <div class="drill-controls">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <strong>Drill Scope:</strong>
+        <select id="drill-scope" onchange="startDrill()">
+          <option value="ALL">All 105 Questions (Random Mix)</option>
+          <option value="TODO">Only Unmastered Questions</option>
+          <option value="REVIEW">Only Flagged for Review</option>
+          <option value="t1">Topic 1: Thermal Expansion (14)</option>
+          <option value="t2">Topic 2: Fit, Stress &amp; Pendulums (9)</option>
+          <option value="t3">Topic 3: Power &amp; Energy Conv. (9)</option>
+          <option value="t4">Topic 4: Calorimetry &amp; Phases (11)</option>
+          <option value="t5">Topic 5: Ideal Gas &amp; Mixing (17)</option>
+          <option value="t6">Topic 6: Gas Diagrams (8)</option>
+          <option value="t7">Topic 7: Pistons &amp; Springs (15)</option>
+          <option value="t8">Topic 8: Mercury Tubes (13)</option>
+          <option value="t9">Topic 9: Cycles &amp; Entropy (9)</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="drill-counter" style="font-weight:700;color:var(--muted);font-size:0.9rem;">Card 1 / 105</span>
+        <button class="btn btn-primary" onclick="nextDrillCard()">Shuffle / Next Card →</button>
+      </div>
+    </div>
+    <div id="drill-stage" class="q-card"></div>
+  </section>
+
+  <!-- Modular Offline-Safe Data Scripts (Works directly over file://) -->
+  <script src="data/topic_logic.js"></script>
+  <script src="data/ws1_expansion.js"></script>
+  <script src="data/ws1_phase.js"></script>
+  <script src="data/ws2_gas_diagrams.js"></script>
+  <script src="data/ws2_pistons_mercury.js"></script>
+  <script src="data/ws3_cycles.js"></script>
+
+  <script>
+    const STORAGE_KEY = 'ep2_thermo_105_state_v1';
+    const topicMap = Object.fromEntries(window.THERMO_TOPICS.map(t => [t.id, t]));
+    // Sort questions neatly by topic order (t1..t9) while preserving worksheet sequence inside each topic
+    const topicOrder = Object.fromEntries(window.THERMO_TOPICS.map((t, i) => [t.id, i]));
+    const QUESTIONS = [...window.ALL_QUESTIONS].sort((a, b) => topicOrder[a.topic] - topicOrder[b.topic]);
+
+    let state = loadState();
+    let currentView = 'study';
+    let activeTopic = 'ALL';
+    let activeWs = 'ALL';
+    let filtered = [...QUESTIONS];
+    let currentId = QUESTIONS[0]?.id || null;
+    let playbookOpen = true;
+    let showLogic = false;
+    let revealedSteps = 0;
+
+    // Drill state
+    let drillQueue = [];
+    let drillIdx = 0;
+    let drillShowLogic = false;
+    let drillSteps = 0;
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return { mastered: new Set(raw.mastered || []), flagged: new Set(raw.flagged || []) };
+      } catch {
+        return { mastered: new Set(), flagged: new Set() };
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        mastered: [...state.mastered],
+        flagged: [...state.flagged]
+      }));
+    }
+
+    function setView(v) {
+      currentView = v;
+      ['study', 'logic', 'drill'].forEach(k => {
+        document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
+        document.getElementById('tab-' + k).classList.toggle('active', k === v);
+      });
+      if (v === 'logic') renderPlaybookGrid();
+      if (v === 'drill') startDrill();
+    }
+
+    function setWsFilter(ws) {
+      activeWs = ws;
+      document.querySelectorAll('#ws-pills .pill').forEach(b => b.classList.toggle('active', b.dataset.ws === ws));
+      onFilterChange();
+    }
+
+    function setTopicFilter(tid) {
+      activeTopic = tid;
+      onFilterChange();
+    }
+
+    function onFilterChange() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      filtered = QUESTIONS.filter(item => {
+        if (activeTopic !== 'ALL' && item.topic !== activeTopic) return false;
+        if (activeWs === 'WS1' && item.ws !== 'WS1') return false;
+        if (activeWs === 'WS2' && item.ws !== 'WS2') return false;
+        if (activeWs === 'WS3' && item.ws !== 'WS3') return false;
+        if (activeWs === 'REVIEW' && !state.flagged.has(item.id)) return false;
+        if (activeWs === 'TODO' && state.mastered.has(item.id)) return false;
+        if (q) {
+          const hay = `${item.origNum} ${item.ws} ${item.title} ${item.statement} ${item.logicKey} ${item.courseSource} ${topicMap[item.topic].name}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!filtered.some(x => x.id === currentId)) {
+        currentId = filtered[0]?.id || null;
+        showLogic = false;
+        revealedSteps = 0;
+      }
+      renderAll();
+    }
+
+    function selectQuestion(id) {
+      currentId = id;
+      showLogic = false;
+      revealedSteps = 0;
+      renderQuestionList();
+      renderTopicBanner();
+      renderQuestionCard();
+    }
+
+    function stepQuestion(delta) {
+      if (!filtered.length) return;
+      const idx = filtered.findIndex(x => x.id === currentId);
+      const next = (idx + delta + filtered.length) % filtered.length;
+      selectQuestion(filtered[next].id);
+    }
+
+    function toggleMastered(id) {
+      if (state.mastered.has(id)) state.mastered.delete(id);
+      else state.mastered.add(id);
+      saveState();
+      renderAll();
+      if (currentView === 'drill') renderDrillCard();
+    }
+
+    function toggleFlagged(id) {
+      if (state.flagged.has(id)) state.flagged.delete(id);
+      else state.flagged.add(id);
+      saveState();
+      renderAll();
+      if (currentView === 'drill') renderDrillCard();
+    }
+
+    function resetProgress() {
+      if (!confirm('Reset all mastered and flagged progress?')) return;
+      state = { mastered: new Set(), flagged: new Set() };
+      saveState();
+      renderAll();
+    }
+
+    function renderProgress() {
+      const m = state.mastered.size;
+      const tot = QUESTIONS.length;
+      const pct = Math.round((m / tot) * 100);
+      document.getElementById('prog-text').textContent = `${m} / ${tot} Mastered`;
+      document.getElementById('prog-bar').style.width = `${pct}%`;
+      document.getElementById('stat-pct').textContent = `${pct}% complete`;
+      document.getElementById('stat-flag').textContent = `${state.flagged.size} flagged for review`;
+    }
+
+    function renderTopicList() {
+      const el = document.getElementById('topic-list');
+      const allBtn = `
+        <button class="topic-btn ${activeTopic === 'ALL' ? 'active' : ''}" onclick="setTopicFilter('ALL')">
+          <span class="topic-left"><span class="topic-dot" style="background:#0f172a"></span><span>All 9 Topics</span></span>
+          <span class="topic-cnt">${state.mastered.size}/${QUESTIONS.length}</span>
+        </button>`;
+      const items = window.THERMO_TOPICS.map(t => {
+        const qs = QUESTIONS.filter(q => q.topic === t.id);
+        const done = qs.filter(q => state.mastered.has(q.id)).length;
+        return `
+          <button class="topic-btn ${activeTopic === t.id ? 'active' : ''}" onclick="setTopicFilter('${t.id}')">
+            <span class="topic-left"><span class="topic-dot" style="background:${t.color}"></span><span>${t.short}</span></span>
+            <span class="topic-cnt">${done}/${qs.length}</span>
+          </button>`;
+      }).join('');
+      el.innerHTML = allBtn + items;
+    }
+
+    function renderQuestionList() {
+      const el = document.getElementById('q-list');
+      document.getElementById('filtered-count').textContent = `${filtered.length} shown`;
+      if (!filtered.length) {
+        el.innerHTML = '<div style="padding:14px;color:var(--muted);font-size:0.84rem;text-align:center;">No matching questions.</div>';
+        return;
+      }
+      el.innerHTML = filtered.map(q => {
+        const isAct = q.id === currentId;
+        const marks = (state.mastered.has(q.id) ? '✓' : '') + (state.flagged.has(q.id) ? '★' : '');
+        return `
+          <button class="q-item ${isAct ? 'active' : ''}" onclick="selectQuestion('${q.id}')">
+            <span class="q-item-l">
+              <span class="q-num">${q.ws} ${q.origNum}</span>
+              <span class="q-item-title">${q.title}</span>
+            </span>
+            <span class="q-status" style="color:${state.mastered.has(q.id) ? '#10b981' : '#f59e0b'}">${marks}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderTopicBanner() {
+      const banner = document.getElementById('topic-banner');
+      const q = filtered.find(x => x.id === currentId);
+      const t = activeTopic !== 'ALL' ? topicMap[activeTopic] : (q ? topicMap[q.topic] : window.THERMO_TOPICS[0]);
+      banner.style.borderLeftColor = t.color;
+      banner.innerHTML = `
+        <div class="topic-banner-head" onclick="playbookOpen=!playbookOpen;renderTopicBanner();">
+          <div>
+            <h2>${t.name}</h2>
+            <div class="sub"><strong>Course Logic Sources:</strong> ${t.sources}</div>
+          </div>
+          <button class="pill">${playbookOpen ? 'Hide Playbook ▲' : 'Show Playbook ▼'}</button>
+        </div>
+        <div class="playbook-body ${playbookOpen ? '' : 'hidden'}">
+          <div class="pb-box">
+            <h4>Key Equations</h4>
+            ${t.formulas.map(f => `<div class="pb-formula"><span>${f.label}</span><code>${f.expr}</code></div>`).join('')}
+          </div>
+          <div class="pb-box">
+            <h4>Step-by-Step Solving Strategy</h4>
+            <ul>${t.strategy.map(s => `<li>${s}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+    }
+
+    function buildQuestionHTML(q, isLogicShown, stepsShown, mode) {
+      const t = topicMap[q.topic];
+      const diffCls = q.difficulty === 'Core' ? 'b-core' : (q.difficulty === 'Challenge' ? 'b-chal' : 'b-std');
+      const totalSteps = q.steps.length;
+      const allShown = stepsShown >= totalSteps;
+      const isM = state.mastered.has(q.id);
+      const isF = state.flagged.has(q.id);
+      const prefix = mode === 'drill' ? 'drill' : 'study';
+
+      return `
+        <div class="card-meta">
+          <div class="badges">
+            <span class="badge" style="background:${t.color}18;color:${t.color};">${t.short}</span>
+            <span class="badge b-ws">${q.ws} · #${q.origNum}</span>
+            <span class="badge ${diffCls}">${q.difficulty}</span>
+            <span class="badge b-src">Source: ${q.courseSource}</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-flag ${isF ? 'on' : ''}" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleFlagged('${q.id}')">${isF ? '★ Flagged' : '☆ Flag'}</button>
+            <button class="btn btn-green ${isM ? 'on' : ''}" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleMastered('${q.id}')">${isM ? '✓ Mastered' : 'Mark Mastered'}</button>
+          </div>
+        </div>
+
+        <h3 class="q-title">${q.title}</h3>
+        <div class="q-statement">${q.statement}</div>
+
+        ${q.diagram ? `<div class="diagram-box"><img src="${q.diagram}" alt="${q.title} diagram" /></div>` : ''}
+
+        <div class="givens-row">
+          ${q.givens.map(g => `<span class="given-chip">${g}</span>`).join('')}
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-amber" onclick="${prefix}ToggleLogic()">💡 ${isLogicShown ? 'Hide' : 'Show'} Course Logic Key</button>
+          <button class="btn btn-primary" onclick="${prefix}NextStep()" ${allShown ? 'disabled style="opacity:0.55;cursor:default;"' : ''}>▶ Reveal Next Step (${Math.min(stepsShown, totalSteps)} / ${totalSteps})</button>
+          <button class="btn" onclick="${prefix}ToggleAllSteps()">${allShown ? 'Collapse Guide' : 'Reveal Full Guide'}</button>
+        </div>
+
+        ${isLogicShown ? `<div class="logic-card"><strong>Course Logic to Apply:</strong> ${q.logicKey}</div>` : ''}
+
+        ${stepsShown > 0 ? `
+          <div class="steps-wrap">
+            ${q.steps.slice(0, stepsShown).map(s => `
+              <div class="step-card">
+                <div class="step-lbl">${s.label}</div>
+                <div class="step-body">${s.body}</div>
+              </div>`).join('')}
+          </div>` : ''}
+
+        ${allShown ? `
+          <div class="answer-box"><strong>Verified Final Answer:</strong> &nbsp; <span class="math">${q.answer}</span></div>
+          <div class="verify-box"><strong>Logic &amp; Sanity Check:</strong> ${q.verify}</div>` : ''}
+      `;
+    }
+
+    function renderQuestionCard() {
+      const stage = document.getElementById('question-stage');
+      const idx = filtered.findIndex(x => x.id === currentId);
+      const q = filtered[idx];
+      if (!q) {
+        stage.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px;">No questions match the current filter. Try clearing the search box or switching to All (105).</p>';
+        document.getElementById('q-pos').textContent = '0 / 0';
+        return;
+      }
+      document.getElementById('q-pos').textContent = `${idx + 1} / ${filtered.length} (${q.ws} · #${q.origNum})`;
+      stage.innerHTML = buildQuestionHTML(q, showLogic, revealedSteps, 'study');
+    }
+
+    function studyToggleLogic() { showLogic = !showLogic; renderQuestionCard(); }
+    function studyNextStep() {
+      const q = filtered.find(x => x.id === currentId);
+      if (q && revealedSteps < q.steps.length) { revealedSteps++; renderQuestionCard(); }
+    }
+    function studyToggleAllSteps() {
+      const q = filtered.find(x => x.id === currentId);
+      if (!q) return;
+      if (revealedSteps >= q.steps.length) { revealedSteps = 0; showLogic = false; }
+      else { revealedSteps = q.steps.length; showLogic = true; }
+      renderQuestionCard();
+    }
+
+    // Playbook Full View
+    function renderPlaybookGrid() {
+      document.getElementById('playbook-grid').innerHTML = window.THERMO_TOPICS.map(t => {
+        const count = QUESTIONS.filter(q => q.topic === t.id).length;
+        return `
+          <div class="pb-card" style="border-top-color:${t.color};">
+            <h3>${t.name} <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">(${count} Qs)</span></h3>
+            <div class="src">${t.sources} · ${t.wsTags.join(', ')}</div>
+            <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px;">${t.summary}</p>
+            <div class="pb-box" style="margin-bottom:10px;">
+              <h4>Core Formulas</h4>
+              ${t.formulas.map(f => `<div class="pb-formula"><span>${f.label}</span><code>${f.expr}</code></div>`).join('')}
+            </div>
+            <div class="pb-box">
+              <h4>How to Solve</h4>
+              <ul>${t.strategy.map(s => `<li>${s}</li>`).join('')}</ul>
+            </div>
+            <div style="margin-top:10px;">
+              <button class="btn" style="font-size:0.8rem;padding:6px 11px;" onclick="setView('study');setTopicFilter('${t.id}');">Open ${count} Questions →</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Active-Recall Drill View
+    function startDrill() {
+      const scope = document.getElementById('drill-scope').value;
+      let pool = QUESTIONS.filter(q => {
+        if (scope === 'ALL') return true;
+        if (scope === 'TODO') return !state.mastered.has(q.id);
+        if (scope === 'REVIEW') return state.flagged.has(q.id);
+        return q.topic === scope;
+      });
+      // Fisher-Yates shuffle
+      drillQueue = [...pool];
+      for (let i = drillQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
+      }
+      drillIdx = 0; drillShowLogic = false; drillSteps = 0;
+      renderDrillCard();
+    }
+
+    function nextDrillCard() {
+      if (!drillQueue.length) return;
+      drillIdx = (drillIdx + 1) % drillQueue.length;
+      drillShowLogic = false; drillSteps = 0;
+      renderDrillCard();
+    }
+    function drillToggleLogic() { drillShowLogic = !drillShowLogic; renderDrillCard(); }
+    function drillNextStep() {
+      const q = drillQueue[drillIdx];
+      if (q && drillSteps < q.steps.length) { drillSteps++; renderDrillCard(); }
+    }
+    function drillToggleAllSteps() {
+      const q = drillQueue[drillIdx];
+      if (!q) return;
+      if (drillSteps >= q.steps.length) { drillSteps = 0; drillShowLogic = false; }
+      else { drillSteps = q.steps.length; drillShowLogic = true; }
+      renderDrillCard();
+    }
+    function renderDrillCard() {
+      const stage = document.getElementById('drill-stage');
+      if (!drillQueue.length) {
+        document.getElementById('drill-counter').textContent = '0 cards';
+        stage.innerHTML = '<p style="text-align:center;color:var(--muted);padding:26px;">No questions in this drill scope (try selecting All 105 Questions).</p>';
+        return;
+      }
+      document.getElementById('drill-counter').textContent = `Card ${drillIdx + 1} / ${drillQueue.length}`;
+      stage.innerHTML = buildQuestionHTML(drillQueue[drillIdx], drillShowLogic, drillSteps, 'drill');
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderTopicList();
+      renderQuestionList();
+      renderTopicBanner();
+      renderQuestionCard();
+      if (window.GeminiTutor) window.GeminiTutor.syncContext();
+    }
+
+    // Live context provider for the integrated Gemini Physics Tutor (reads unchanged data/*.js files)
+    window.getStudyAppContext = function () {
+      let q = null;
+      let stepsCount = 0;
+      if (currentView === 'drill' && drillQueue.length) {
+        q = drillQueue[drillIdx] || null;
+        stepsCount = drillSteps;
+      } else {
+        q = filtered.find(x => x.id === currentId) || null;
+        stepsCount = revealedSteps;
+      }
+      const t = q ? topicMap[q.topic] : (activeTopic !== 'ALL' ? topicMap[activeTopic] : null);
+      return { view: currentView, question: q, topic: t, revealedSteps: stepsCount };
+    };
+
+    // Sync tutor context when navigating between questions or drill cards
+    const _origSelectQuestion = selectQuestion;
+    selectQuestion = function (id) {
+      _origSelectQuestion(id);
+      if (window.GeminiTutor) window.GeminiTutor.syncContext();
+    };
+    const _origRenderDrillCard = renderDrillCard;
+    renderDrillCard = function () {
+      _origRenderDrillCard();
+      if (window.GeminiTutor) window.GeminiTutor.syncContext();
+    };
+    const _origSetView = setView;
+    setView = function (v) {
+      _origSetView(v);
+      if (window.GeminiTutor) window.GeminiTutor.syncContext();
+    };
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (currentView !== 'study') return;
+      if (e.key === 'ArrowRight') stepQuestion(1);
+      else if (e.key === 'ArrowLeft') stepQuestion(-1);
+      else if (e.key.toLowerCase() === 'l') studyToggleLogic();
+      else if (e.key.toLowerCase() === 'n') studyNextStep();
+      else if (e.key.toLowerCase() === 's') studyToggleAllSteps();
+      else if (e.key.toLowerCase() === 'm' && currentId) toggleMastered(currentId);
+    });
+
+    renderAll();
+  </script>
+  <script src="gemini_chat.js"></script>
+</body>
+</html>

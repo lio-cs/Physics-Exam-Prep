@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260">
+
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; }
+      .tb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .ttl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .cb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #2563eb; }
+      .cg { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #059669; }
+      .cp { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #7c3aed; }
+      .cr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #dc2626; }
+    </style>
+  </defs>
+
+  <rect width="440" height="260" fill="#ffffff" rx="8"/>
+
+  <text x="18" y="24" class="ttl">WS2 #23 — Isobar Tangent Rays on a V–T Circle</text>
+  <line x1="65" y1="225" x2="395" y2="225" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-d)"/>
+  <line x1="65" y1="225" x2="65" y2="48" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-d)"/>
+  <text x="402" y="229" class="tb">T</text><text x="55" y="45" class="tb">V</text>
+  <circle cx="215" cy="135" r="52" fill="#f5f3ff" stroke="#1e293b" stroke-width="2.4"/>
+  <!-- Upper tangent (p_min, steepest slope) and lower tangent (p_max, shallowest slope) -->
+  <line x1="65" y1="225" x2="210" y2="55" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="65" y1="225" x2="330" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="174" cy="102" r="4.5" fill="#2563eb"/>
+  <circle cx="226" cy="186" r="4.5" fill="#dc2626"/>
+  <text x="216" y="64" class="cb">Steepest ray → p_min</text>
+  <text x="255" y="206" class="cr">Shallowest ray → p_max</text>
+
+</svg>

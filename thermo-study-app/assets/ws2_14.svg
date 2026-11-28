@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260">
+
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; }
+      .tb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .ttl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .cb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #2563eb; }
+      .cg { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #059669; }
+      .cp { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #7c3aed; }
+      .cr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #dc2626; }
+    </style>
+  </defs>
+
+  <rect width="440" height="260" fill="#ffffff" rx="8"/>
+
+  <text x="18" y="24" class="ttl">WS2 #14 — Comparing Two Isotherms (Same m and T)</text>
+  <line x1="65" y1="220" x2="405" y2="220" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-d)"/>
+  <line x1="65" y1="220" x2="65" y2="45" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-d)"/>
+  <text x="412" y="224" class="tb">V</text><text x="49" y="48" class="tb">p</text>
+  <path d="M 89.8,88.0 L 96.0,114.4 L 102.2,132.0 L 108.4,144.6 L 114.6,154.0 L 120.8,161.3 L 127.0,167.2 L 133.2,172.0 L 139.4,176.0 L 145.6,179.4 L 151.8,182.3 L 158.0,184.8 L 164.2,187.0 L 170.4,188.9 L 176.6,190.7 L 182.8,192.2 L 189.0,193.6 L 195.2,194.9 L 201.4,196.0 L 207.6,197.0 L 213.8,198.0 L 220.0,198.9 L 226.2,199.7 L 232.4,200.4 L 238.6,201.1 L 244.8,201.8 L 251.0,202.4 L 257.2,203.0 L 263.4,203.5 L 269.6,204.0 L 275.8,204.5 L 282.0,204.9 L 288.2,205.3 L 294.4,205.7" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M 108.4,69.1 L 114.6,88.0 L 120.8,102.7 L 127.0,114.4 L 133.2,124.0 L 139.4,132.0 L 145.6,138.8 L 151.8,144.6 L 158.0,149.6 L 164.2,154.0 L 170.4,157.9 L 176.6,161.3 L 182.8,164.4 L 189.0,167.2 L 195.2,169.7 L 201.4,172.0 L 207.6,174.1 L 213.8,176.0 L 220.0,177.8 L 226.2,179.4 L 232.4,180.9 L 238.6,182.3 L 244.8,183.6 L 251.0,184.8 L 257.2,185.9 L 263.4,187.0 L 269.6,188.0 L 275.8,188.9 L 282.0,189.8 L 288.2,190.7 L 294.4,191.5" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="275" y="196" class="cb">1 (lower → larger M₁)</text>
+  <text x="275" y="148" class="cp">2 (higher → smaller M₂)</text>
+  <line x1="165" y1="220" x2="165" y2="115" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <text x="165" y="236" text-anchor="middle" class="ts">Same V</text>
+
+</svg>

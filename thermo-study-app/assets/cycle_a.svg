@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310">
+
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; }
+      .tb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .ttl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .cb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #2563eb; }
+      .cg { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #059669; }
+      .cp { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #7c3aed; }
+      .cr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #dc2626; }
+    </style>
+  </defs>
+
+  <rect width="480" height="310" fill="#ffffff" rx="8"/>
+  <text x="18" y="24" class="ttl">Cycle (a) — Isochoric + Isobaric Rectangle (f = 3)</text>
+  <path d="M 210.8,176.7 L 210.8,93.3 L 210.8,93.3 L 379.8,93.3 L 379.8,93.3 L 379.8,176.7 L 379.8,176.7 L 210.8,176.7 Z" fill="#e0e7ff" fill-opacity="0.75" stroke="none"/>
+  <line x1="84" y1="260" x2="457" y2="260" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-d)"/>
+  <line x1="84" y1="260" x2="84" y2="42" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-d)"/>
+  <text x="462" y="264" class="tb">V</text>
+  <text x="72" y="38" class="tb">P</text>
+  <line x1="210.8" y1="260" x2="210.8" y2="60" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="210.8" y1="256" x2="210.8" y2="264" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="210.8" y="280" text-anchor="middle" class="ts">V₁</text>
+  <line x1="379.8" y1="260" x2="379.8" y2="60" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="379.8" y1="256" x2="379.8" y2="264" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="379.8" y="280" text-anchor="middle" class="ts">(7/3)V₁</text>
+  <line x1="84" y1="176.7" x2="439" y2="176.7" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="80" y1="176.7" x2="88" y2="176.7" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="74" y="180.7" text-anchor="end" class="ts">P₁</text>
+  <line x1="84" y1="93.3" x2="439" y2="93.3" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="80" y1="93.3" x2="88" y2="93.3" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="74" y="97.3" text-anchor="end" class="ts">2P₁</text>
+  <path d="M 210.8,176.7 L 210.8,93.3" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <line x1="210.8" y1="139.0" x2="210.8" y2="130.0" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-r)"/>
+  <text x="186.8" y="139.0" text-anchor="middle" class="cr">Q_in</text>
+  <path d="M 210.8,93.3 L 379.8,93.3" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <line x1="291.3" y1="93.3" x2="300.3" y2="93.3" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-r)"/>
+  <text x="295.3" y="83.3" text-anchor="middle" class="cr">Q_in (I.B.)</text>
+  <path d="M 379.8,93.3 L 379.8,176.7" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="379.8" y1="131.0" x2="379.8" y2="140.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="399.8" y="139.0" text-anchor="middle" class="cb">I.C.</text>
+  <path d="M 379.8,176.7 L 210.8,176.7" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="299.3" y1="176.7" x2="290.3" y2="176.7" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="295.3" y="192.7" text-anchor="middle" class="cb">I.B.</text>
+  <circle cx="210.8" cy="176.7" r="4.2" fill="#0f172a"/>
+  <text x="194.8" y="190.7" class="tb">1</text>
+  <circle cx="210.8" cy="93.3" r="4.2" fill="#0f172a"/>
+  <text x="194.8" y="87.3" class="tb">2</text>
+  <circle cx="379.8" cy="93.3" r="4.2" fill="#0f172a"/>
+  <text x="387.8" y="87.3" class="tb">3</text>
+  <circle cx="379.8" cy="176.7" r="4.2" fill="#0f172a"/>
+  <text x="387.8" y="190.7" class="tb">4</text>
+</svg>

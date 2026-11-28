@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" width="420" height="235">
+
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #0f172a; }
+      .tb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .ts { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .ttl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .cb { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #2563eb; }
+      .cg { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #059669; }
+      .cp { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #7c3aed; }
+      .cr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #dc2626; }
+    </style>
+  </defs>
+
+  <rect width="420" height="235" fill="#ffffff" rx="8"/>
+
+  <text x="18" y="24" class="ttl">WS2 #52 — Stepped Vertical Cylinder with Taut String</text>
+  <polyline points="120,48 120,120 155,120 155,205" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <polyline points="300,48 300,120 265,120 265,205" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <polygon points="122,82 298,82 298,118 263,118 263,168 157,168 157,118 122,118" fill="#dbeafe"/>
+  <rect x="120" y="72" width="180" height="10" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="155" y="168" width="110" height="10" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="210" y1="82" x2="210" y2="168" stroke="#1e293b" stroke-width="2"/>
+  <text x="210" y="64" text-anchor="middle" class="ts">p₀ (open), mass m, A_top</text>
+  <text x="210" y="196" text-anchor="middle" class="ts">p₀ (open), mass m, A_bot</text>
+  <text x="242" y="108" class="tb">1 mol gas</text>
+  <text x="210" y="222" text-anchor="middle" class="cb">Isobaric: p = p₀ + 2mg/ΔA,  ΔV = b·ΔA</text>
+
+</svg>

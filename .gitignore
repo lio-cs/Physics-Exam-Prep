@@ -1,0 +1,15 @@
+# Secrets & environment files (NEVER commit API keys)
+.env
+**/.env
+*.env.local
+
+# Python & OS artifacts
+__pycache__/
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Personal course notes, phone/exam photos & copyrighted textbook PDF
+source notes/
+class material/

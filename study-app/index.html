@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP2 Physics Study Deck — Mechanics & Thermodynamics</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-tabs button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tabs button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09);
+    }
+
+    .progress-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { border-color: #cbd5e1; color: var(--text); }
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-mech { background: var(--blue-soft); color: var(--blue); }
+    .badge-thermo { background: var(--purple-soft); color: var(--purple); }
+    .badge-mastered { background: var(--green-soft); color: var(--green); }
+    .badge-review { background: var(--amber-soft); color: var(--amber); }
+
+    .q-title {
+      margin: 6px 0 12px;
+      font-size: 1.3rem;
+      letter-spacing: -0.015em;
+    }
+
+    .q-statement {
+      font-size: 1.02rem;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .q-statement ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 12px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .diagram-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-green {
+      background: var(--green-soft);
+      border-color: #a7f3d0;
+      color: var(--green);
+    }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      color: var(--amber);
+    }
+
+    .hint-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-item {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .solution-box {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .final-answer {
+      background: var(--green-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .steps ol {
+      margin: 8px 0 12px 20px;
+      padding: 0;
+    }
+
+    .steps li {
+      margin-bottom: 8px;
+    }
+
+    .verify-note {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+    }
+
+    .key-warn {
+      margin-top: 10px;
+      background: var(--red-soft);
+      border-left: 4px solid var(--red);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #991b1b;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    kbd {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+    }
+
+    /* Math styling */
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.05em;
+      white-space: nowrap;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .frac .num { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+    .frac .den { padding: 1px 3px 0; }
+
+    /* Quiz styles */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+    }
+
+    /* Formulas grid */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .formula-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .formula-row {
+      padding: 7px 0;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .formula-row:first-of-type { border-top: none; }
+    .formula-label { color: var(--muted); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>EP2 Physics Study Deck</h1>
+        <p>12 verified midterm problems — Mechanics &amp; Thermodynamics</p>
+      </div>
+      <div class="mode-tabs" role="tablist">
+        <button id="tab-practice" class="active" onclick="setMode('practice')">Practice Deck</button>
+        <button id="tab-quiz" onclick="setMode('quiz')">Quick Quiz</button>
+        <button id="tab-formulas" onclick="setMode('formulas')">Formula Sheet</button>
+      </div>
+    </header>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-meta">
+        <strong id="progress-label">0 / 12 Mastered</strong>
+        <div class="bar-track"><div class="bar-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn" style="padding:6px 11px;font-size:0.82rem;" onclick="resetProgress()">Reset Progress</button>
+    </div>
+
+    <!-- PRACTICE MODE -->
+    <section id="view-practice">
+      <div class="filters">
+        <button class="pill active" data-filter="all" onclick="setFilter('all')">All (12)</button>
+        <button class="pill" data-filter="mech" onclick="setFilter('mech')">Mechanics (6)</button>
+        <button class="pill" data-filter="thermo" onclick="setFilter('thermo')">Thermodynamics (6)</button>
+        <button class="pill" data-filter="review" onclick="setFilter('review')">Needs Review</button>
+      </div>
+
+      <div id="practice-card" class="card"></div>
+
+      <div class="nav-footer">
+        <button class="btn" onclick="stepCard(-1)">&larr; Previous</button>
+        <span id="card-counter" style="font-weight:600;color:var(--muted);">1 / 12</span>
+        <button class="btn" onclick="stepCard(1)">Next &rarr;</button>
+      </div>
+
+      <div class="kbd-hint">
+        Shortcuts: <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> navigate &middot; <kbd>H</kbd> next hint &middot; <kbd>S</kbd> toggle solution &middot; <kbd>M</kbd> toggle mastered
+      </div>
+    </section>
+
+    <!-- QUIZ MODE -->
+    <section id="view-quiz" class="hidden">
+      <div class="card" id="quiz-card"></div>
+    </section>
+
+    <!-- FORMULA SHEET -->
+    <section id="view-formulas" class="hidden">
+      <div class="formula-grid" id="formula-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+
+    const QUESTIONS = [
+      {
+        id: 'mech-1',
+        topic: 'mech',
+        num: 'Mechanics Q1',
+        title: 'Minimum Coefficient of Static Friction',
+        statement: `Two equal masses <span class="math">m</span> are connected by a light, inextensible string over a massless, frictionless pulley. One mass rests on a <strong>frictionless incline</strong> (<span class="math">&mu;' = 0</span>) at angle <span class="math">&alpha;</span>, and the other rests on a <strong>horizontal surface</strong> with static friction coefficient <span class="math">&mu;</span>. What is the minimum value of <span class="math">&mu;</span> required to prevent slipping?`,
+        diagram: '../sample%20test/assets/mech_q1.svg',
+        hints: [
+          'At the verge of slipping, the acceleration is a = 0 and static friction reaches its maximum: f_s,max = μN = μmg.',
+          'Write equilibrium along the frictionless incline: the gravity component down the slope balances tension T = mg sin(α).',
+          'Equate tension from both blocks: μmg = mg sin(α).'
+        ],
+        answer: `<span class="math">&mu;<sub>min</sub> = sin &alpha;</span>`,
+        steps: [
+          `<strong>Horizontal block:</strong> Vertical equilibrium gives <span class="math">N = mg</span>. At the verge of slipping (<span class="math">a = 0</span>), <span class="math">T = f<sub>s,max</sub> = &mu;mg</span>.`,
+          `<strong>Incline block:</strong> Along the frictionless slope, <span class="math">mg sin &alpha; &minus; T = 0 &rArr; T = mg sin &alpha;</span>.`,
+          `<strong>Solve:</strong> Setting both expressions for <span class="math">T</span> equal gives <span class="math">&mu;mg = mg sin &alpha; &rArr; &mu;<sub>min</sub> = sin &alpha;</span>.`
+        ],
+        verify: 'Limiting checks: α → 0° gives μ = 0 (no pull); α → 90° gives μ = 1 (full weight mg pulls on weight mg).',
+        quizOptions: [
+          `<span class="math">&mu;<sub>min</sub> = sin &alpha;</span>`,
+          `<span class="math">&mu;<sub>min</sub> = tan &alpha;</span>`,
+          `<span class="math">&mu;<sub>min</sub> = cos &alpha;</span>`,
+          `<span class="math">&mu;<sub>min</sub> = ${frac('1', '2')} sin &alpha;</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'mech-2',
+        topic: 'mech',
+        num: 'Mechanics Q2',
+        title: 'Three Connected Blocks (Frictionless)',
+        statement: `Two blocks of masses <span class="math">m</span> (left) and <span class="math">3m</span> (middle) rest on a frictionless horizontal table and are connected by Rope 1. Rope 2 connects the <span class="math">3m</span> block over an ideal pulley to a hanging block of mass <span class="math">2m</span>. Determine the common acceleration <span class="math">a</span> and rope tensions <span class="math">T<sub>1</sub></span>, <span class="math">T<sub>2</sub></span>.`,
+        diagram: '../sample%20test/assets/mech_q2.svg',
+        hints: [
+          'All three blocks share the same magnitude of acceleration a. Total moving mass is m + 3m + 2m = 6m.',
+          'The only net external driving force along the motion is the hanging weight 2mg, so a = 2mg / 6m.',
+          'Use T_1 = ma for the left block and 2mg − T_2 = 2ma for the hanging block.'
+        ],
+        answer: `<span class="math">a = ${frac('1', '3')}g</span>, &nbsp; <span class="math">T<sub>1</sub> = ${frac('1', '3')}mg</span>, &nbsp; <span class="math">T<sub>2</sub> = ${frac('4', '3')}mg</span>`,
+        steps: [
+          `<strong>Equations of motion:</strong> (1) <span class="math">T<sub>1</sub> = ma</span>, (2) <span class="math">T<sub>2</sub> &minus; T<sub>1</sub> = 3ma</span>, (3) <span class="math">2mg &minus; T<sub>2</sub> = 2ma</span>.`,
+          `<strong>Add all three equations:</strong> Internal tensions cancel: <span class="math">2mg = 6ma &rArr; a = ${frac('1', '3')}g</span>.`,
+          `<strong>Tensions:</strong> <span class="math">T<sub>1</sub> = m(${frac('1', '3')}g) = ${frac('1', '3')}mg</span> and <span class="math">T<sub>2</sub> = 2mg &minus; 2m(${frac('1', '3')}g) = ${frac('4', '3')}mg</span>.`
+        ],
+        verify: 'Cross-check on middle block: T₂ − T₁ = (4/3 − 1/3)mg = mg = 3m(g/3). Also 0 < T₁ < T₂ < 2mg holds.',
+        quizOptions: [
+          `<span class="math">a = ${frac('1', '3')}g, T<sub>1</sub> = ${frac('1', '3')}mg, T<sub>2</sub> = ${frac('4', '3')}mg</span>`,
+          `<span class="math">a = ${frac('1', '2')}g, T<sub>1</sub> = ${frac('1', '2')}mg, T<sub>2</sub> = mg</span>`,
+          `<span class="math">a = ${frac('1', '3')}g, T<sub>1</sub> = ${frac('4', '3')}mg, T<sub>2</sub> = ${frac('1', '3')}mg</span>`,
+          `<span class="math">a = ${frac('2', '5')}g, T<sub>1</sub> = ${frac('2', '5')}mg, T<sub>2</sub> = ${frac('6', '5')}mg</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'mech-3',
+        topic: 'mech',
+        num: 'Mechanics Q3',
+        title: 'Free Fall vs. Horizontal Projectile',
+        statement: `From a tower of height <span class="math">h = 10 m</span>, Object (1) is dropped from rest while Object (2) is launched horizontally at <span class="math">v<sub>0</sub> = 10 m/s</span> (use <span class="math">g = 10 m/s&sup2;</span>). Find the impact time difference <span class="math">&Delta;t</span>, horizontal separation <span class="math">&Delta;x</span>, and impact velocities <span class="math">v<sub>1</sub></span>, <span class="math">v<sub>2</sub></span>.`,
+        diagram: null,
+        hints: [
+          'Horizontal and vertical motions are independent; both start with v_0y = 0, so compare their flight times.',
+          'Compute t = √(2h/g) = √2 ≈ 1.414 s. Then Δx = v_0 · t.',
+          'At impact, v_y = √(2gh) = √200 ≈ 14.14 m/s. Combine with v_x = 10 m/s via Pythagoras for Object (2).'
+        ],
+        answer: `<span class="math">&Delta;t = 0 s</span>, &nbsp; <span class="math">&Delta;x = 14.14 m</span>, &nbsp; <span class="math">v<sub>1</sub> = 14.14 m/s</span>, &nbsp; <span class="math">v<sub>2</sub> = 17.32 m/s</span> at <span class="math">35.26&deg;</span> from vertical`,
+        steps: [
+          `<strong>Flight time:</strong> Both satisfy <span class="math">y = ${frac('1', '2')}gt&sup2;</span>, so <span class="math">t<sub>1</sub> = t<sub>2</sub> = &radic;(2h/g) = &radic;2 &approx; 1.414 s</span> and <span class="math">&Delta;t = 0</span>.`,
+          `<strong>Impact separation:</strong> <span class="math">&Delta;x = v<sub>0</sub>t = 10&radic;2 &approx; 14.14 m</span>.`,
+          `<strong>Velocities:</strong> <span class="math">v<sub>1</sub> = &radic;(2gh) = &radic;200 &approx; 14.14 m/s</span> downward; <span class="math">v<sub>2</sub> = &radic;(v<sub>0</sub>&sup2; + 2gh) = &radic;300 &approx; 17.32 m/s</span> at <span class="math">&alpha; = arctan(10/&radic;200) &approx; 35.26&deg;</span> from vertical.`
+        ],
+        verify: 'Energy check: ½mv₂² = ½mv₀² + mgh ⇒ v₂ = √(100 + 200) = √300 = 17.32 m/s. (With g = 9.81 m/s²: Δx = 14.28 m, v₂ = 17.21 m/s.)',
+        quizOptions: [
+          `<span class="math">&Delta;t = 0 s, &Delta;x = 14.14 m, v<sub>2</sub> = 17.32 m/s</span>`,
+          `<span class="math">&Delta;t = 0.5 s, &Delta;x = 10.0 m, v<sub>2</sub> = 14.14 m/s</span>`,
+          `<span class="math">&Delta;t = 0 s, &Delta;x = 20.0 m, v<sub>2</sub> = 24.14 m/s</span>`,
+          `<span class="math">&Delta;t = 1.41 s, &Delta;x = 14.14 m, v<sub>2</sub> = 17.32 m/s</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'mech-4',
+        topic: 'mech',
+        num: 'Mechanics Q4',
+        title: 'Projectile Launch Angle for R = 4H_max',
+        statement: `At what launch angle <span class="math">&alpha;</span> (on level ground, no air resistance) is a projectile's horizontal range <span class="math">R</span> equal to four times its maximum height <span class="math">H<sub>max</sub></span>?`,
+        diagram: null,
+        hints: [
+          'Write H_max = (v_0² sin²α) / (2g) from v_y = 0 at the peak.',
+          'Write R = (2 v_0² sin α cos α) / g using total flight time t = 2(v_0 sin α)/g.',
+          'Divide 4H_max by R to get a single trig function of α.'
+        ],
+        answer: `<span class="math">&alpha; = 45&deg;</span>`,
+        steps: [
+          `<strong>Maximum height:</strong> <span class="math">t<sub>peak</sub> = ${frac('v<sub>0</sub> sin &alpha;', 'g')} &rArr; H<sub>max</sub> = ${frac('v<sub>0</sub>&sup2; sin&sup2;&alpha;', '2g')}</span>.`,
+          `<strong>Horizontal range:</strong> <span class="math">R = (v<sub>0</sub> cos &alpha;)(2t<sub>peak</sub>) = ${frac('2v<sub>0</sub>&sup2; sin &alpha; cos &alpha;', 'g')}</span>.`,
+          `<strong>Apply R = 4H<sub>max</sub>:</strong> <span class="math">${frac('2v<sub>0</sub>&sup2; sin &alpha; cos &alpha;', 'g')} = ${frac('2v<sub>0</sub>&sup2; sin&sup2;&alpha;', 'g')} &rArr; tan &alpha; = 1 &rArr; &alpha; = 45&deg;</span>.`
+        ],
+        verify: 'Handy identity to remember: 4H_max / R = tan α for any launch angle (independent of v₀ and g)!',
+        quizOptions: [
+          `<span class="math">&alpha; = 45&deg;</span>`,
+          `<span class="math">&alpha; = 60&deg;</span>`,
+          `<span class="math">&alpha; = 30&deg;</span>`,
+          `<span class="math">&alpha; = arctan(4) &approx; 76&deg;</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'mech-5',
+        topic: 'mech',
+        num: 'Mechanics Q5',
+        title: 'Hanging Mass Coupled to a Rolling Disk',
+        statement: `A hanging mass <span class="math">M = 3m</span> is connected by a rope over an ideal pulley horizontally to the <strong>top</strong> of a uniform disk of mass <span class="math">m</span> and radius <span class="math">R</span> (<span class="math">I = ${frac('1', '2')}mR&sup2;</span>) that rolls without slipping. Find <span class="math">a</span> (hanging mass), <span class="math">a<sub>COM</sub></span>, <span class="math">&alpha;</span>, tension <span class="math">T</span>, and static friction <span class="math">f<sub>s</sub></span>.`,
+        diagram: '../sample%20test/assets/mech_q5.svg',
+        hints: [
+          'Because the rope attaches to the TOP of a rolling disk, its speed/acceleration is twice the center of mass: a = a_COM + αR = 2a_COM.',
+          'Write translation (T + f_s = m a_COM) and rotation about COM (TR − f_s R = ½ mR² α) assuming f_s points forward (left).',
+          'Adding/subtracting gives T = (3/8)ma and f_s = (1/8)ma; substitute T into 3mg − T = 3ma.'
+        ],
+        answer: `<span class="math">a = ${frac('8', '9')}g</span>, &nbsp; <span class="math">a<sub>COM</sub> = ${frac('4', '9')}g</span>, &nbsp; <span class="math">&alpha; = ${frac('4g', '9R')}</span>, &nbsp; <span class="math">T = ${frac('1', '3')}mg</span>, &nbsp; <span class="math">f<sub>s</sub> = ${frac('1', '9')}mg</span> (forward)`,
+        steps: [
+          `<strong>Rolling kinematics:</strong> Pure rolling gives <span class="math">&alpha; = a<sub>COM</sub>/R</span>. Since the rope pulls the top point, <span class="math">a = a<sub>COM</sub> + &alpha;R = 2a<sub>COM</sub></span>.`,
+          `<strong>Dynamics:</strong> (1) <span class="math">3mg &minus; T = 3ma</span>; (2) <span class="math">T + f<sub>s</sub> = ${frac('1', '2')}ma</span>; (3) <span class="math">T &minus; f<sub>s</sub> = ${frac('1', '4')}ma</span>.`,
+          `<strong>Solve for T and f<sub>s</sub>:</strong> Adding/subtracting (2) &amp; (3) gives <span class="math">T = ${frac('3', '8')}ma</span> and <span class="math">f<sub>s</sub> = ${frac('1', '8')}ma > 0</span> (confirms friction points forward!).`,
+          `<strong>Substitute into (1):</strong> <span class="math">3mg = ${frac('27', '8')}ma &rArr; a = ${frac('8', '9')}g</span>, yielding <span class="math">a<sub>COM</sub> = ${frac('4', '9')}g</span>, <span class="math">T = ${frac('1', '3')}mg</span>, <span class="math">f<sub>s</sub> = ${frac('1', '9')}mg</span>.`
+        ],
+        verify: 'Instantaneous center check (bottom contact): I_bottom = (3/2)mR², torque = T(2R) = I_bottom·(a/2R) ⇒ T = (3/8)ma ✓.',
+        quizOptions: [
+          `<span class="math">a = ${frac('8', '9')}g, T = ${frac('1', '3')}mg, f<sub>s</sub> = ${frac('1', '9')}mg</span>`,
+          `<span class="math">a = ${frac('2', '3')}g, T = mg, f<sub>s</sub> = ${frac('1', '3')}mg</span>`,
+          `<span class="math">a = ${frac('4', '9')}g, T = ${frac('1', '3')}mg, f<sub>s</sub> = ${frac('1', '9')}mg</span>`,
+          `<span class="math">a = ${frac('6', '7')}g, T = ${frac('3', '7')}mg, f<sub>s</sub> = ${frac('1', '7')}mg</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'mech-6',
+        topic: 'mech',
+        num: 'Mechanics Q6',
+        title: 'Simple Pendulum Acceleration Equality',
+        statement: `By what angle <span class="math">&varphi;</span> from the vertical must a simple pendulum be released from rest so that the magnitude of its acceleration at the release point equals the magnitude of its acceleration at the lowest point?`,
+        diagram: '../sample%20test/assets/mech_q6.svg',
+        hints: [
+          'At release (v = 0), centripetal acceleration is zero, so |a_1| = a_t = g sin φ.',
+          'At the bottom (θ = 0), tangential acceleration is zero, so |a_2| = a_c = v² / l. Find v² via energy conservation with h = l(1 − cos φ).',
+          'Solve sin φ = 2(1 − cos φ) using half-angle identities or squaring both sides.'
+        ],
+        answer: `<span class="math">&varphi; = arccos(${frac('3', '5')}) &approx; 53.13&deg;</span>`,
+        steps: [
+          `<strong>At release point:</strong> <span class="math">v = 0 &rArr; a<sub>c,1</sub> = 0</span>, so <span class="math">|a<sub>1</sub>| = g sin &varphi;</span>.`,
+          `<strong>At lowest point:</strong> <span class="math">a<sub>t,2</sub> = 0</span>. By energy conservation, <span class="math">v&sup2; = 2gl(1 &minus; cos &varphi;) &rArr; |a<sub>2</sub>| = v&sup2;/l = 2g(1 &minus; cos &varphi;)</span>.`,
+          `<strong>Equate:</strong> <span class="math">sin &varphi; = 2(1 &minus; cos &varphi;) &rArr; 2 sin(&varphi;/2)cos(&varphi;/2) = 4 sin&sup2;(&varphi;/2) &rArr; tan(&varphi;/2) = ${frac('1', '2')} &rArr; &varphi; &approx; 53.13&deg;</span>.`
+        ],
+        verify: 'Plug back in: cos φ = 3/5, sin φ = 4/5 ⇒ |a₁| = 0.80g and |a₂| = 2g(1 − 3/5) = 0.80g. Exact match!',
+        quizOptions: [
+          `<span class="math">&varphi; = arccos(3/5) &approx; 53.13&deg;</span>`,
+          `<span class="math">&varphi; = 60&deg;</span>`,
+          `<span class="math">&varphi; = 45&deg;</span>`,
+          `<span class="math">&varphi; = arccos(2/3) &approx; 48.19&deg;</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'thermo-1',
+        topic: 'thermo',
+        num: 'Thermodynamics Q1',
+        title: 'Thermal Expansion & Aluminum Density',
+        statement: `An Al sphere (<span class="math">R<sub>0</sub> = 5 cm</span>, <span class="math">&alpha;<sub>Al</sub> = 2.4&times;10<sup>&minus;5</sup> K<sup>&minus;1</sup></span>) at <span class="math">20&deg;C</span> barely passes through a hole in a Cu plate (<span class="math">&alpha;<sub>Cu</sub> = 1.8&times;10<sup>&minus;5</sup> K<sup>&minus;1</sup></span>) when the plate is heated to <span class="math">50&deg;C</span>.<br><strong>(a)</strong> Hole diameter at <span class="math">20&deg;C</span>? <strong>(b)</strong> Temperature to cool the Al sphere if the plate stays at <span class="math">20&deg;C</span>? <strong>(c)</strong> Al density at <span class="math">100&deg;C</span> given <span class="math">&rho;<sub>20</sub> = 2.7 g/cm&sup3;</span>?`,
+        diagram: null,
+        hints: [
+          'A circular hole expands at the exact same linear rate as a solid plate: d(50°C) = d_0(1 + α_Cu · 30) = 10 cm.',
+          'For (b), shrink the 10 cm Al sphere to d_0: ΔT_Al ≈ −(α_Cu / α_Al) · 30°C = −22.5°C.',
+          'For (c), volume expands with β ≈ 3α_Al over ΔT = 80 K, so ρ_100 = ρ_20 / (1 + 3α_Al ΔT).'
+        ],
+        answer: `(a) <span class="math">d<sub>0</sub> = 9.9946 cm</span> &nbsp;|&nbsp; (b) <span class="math">T = &minus;2.49&deg;C</span> (<span class="math">&approx; &minus;2.5&deg;C</span>) &nbsp;|&nbsp; (c) <span class="math">&rho;<sub>100</sub> = 2.6845 g/cm&sup3;</span>`,
+        steps: [
+          `<strong>Part (a):</strong> <span class="math">d<sub>0</sub> = 10 / (1 + 1.8&times;10<sup>&minus;5</sup>&middot;30) = 10 / 1.00054 = 9.9946 cm</span>.`,
+          `<strong>Part (b):</strong> <span class="math">&Delta;T<sub>Al</sub> = (d<sub>0</sub>/10 &minus; 1) / (2.4&times;10<sup>&minus;5</sup>) = &minus;22.49&deg;C &rArr; T = 20 &minus; 22.49 = &minus;2.49&deg;C</span>.`,
+          `<strong>Part (c):</strong> <span class="math">&rho;<sub>100</sub> = 2.7 / (1 + 3&middot;2.4&times;10<sup>&minus;5</sup>&middot;80) = 2.7 / 1.00576 = 2.6845 g/cm&sup3;</span>.`
+        ],
+        verify: 'Exact cubic expansion (1 + αΔT)³ = 1.005771 also gives 2.6845 g/cm³ to 4 decimal places.',
+        keyWarn: 'Key discrepancy note: The handwritten key writes the right formula in (c) but has an arithmetic slip recording 2.6848 instead of 2.6845 g/cm³.',
+        quizOptions: [
+          `<span class="math">d<sub>0</sub> = 9.9946 cm, T = &minus;2.5&deg;C, &rho;<sub>100</sub> = 2.6845 g/cm&sup3;</span>`,
+          `<span class="math">d<sub>0</sub> = 9.9946 cm, T = &minus;10.0&deg;C, &rho;<sub>100</sub> = 2.6948 g/cm&sup3;</span>`,
+          `<span class="math">d<sub>0</sub> = 10.0054 cm, T = &minus;2.5&deg;C, &rho;<sub>100</sub> = 2.7156 g/cm&sup3;</span>`,
+          `<span class="math">d<sub>0</sub> = 9.9892 cm, T = &minus;22.5&deg;C, &rho;<sub>100</sub> = 2.6845 g/cm&sup3;</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'thermo-2',
+        topic: 'thermo',
+        num: 'Thermodynamics Q2',
+        title: 'Calorimetry (Ice + Steam) & Fuel Oil',
+        statement: `<span class="math">5 kg</span> of ice at <span class="math">&minus;10&deg;C</span> is melted into <span class="math">20&deg;C</span> water using <span class="math">100&deg;C</span> steam. How much steam is needed, and how much fuel oil (<span class="math">L<sub>burn</sub> = 40 MJ/kg</span>) at <span class="math">&eta; = 80%</span> efficiency would achieve the same result?<br><small>(<span class="math">c<sub>ice</sub> = 2.1, c<sub>w</sub> = 4.2 kJ/kg&deg;C; L<sub>melt</sub> = 334, L<sub>boil</sub> = 2250 kJ/kg</span>)</small>`,
+        diagram: null,
+        hints: [
+          'Split ice heating into 3 stages: warm ice (−10→0°C), melt ice (0°C), warm water (0→20°C). Total Q_abs = 2195 kJ.',
+          'Steam releases heat in 2 stages: condense at 100°C (2250 kJ/kg) + cool condensed water from 100→20°C (4.2 × 80 = 336 kJ/kg).',
+          'For fuel oil: Q_total = Q_abs / 0.80 = 2743.75 kJ, then divide by 40,000 kJ/kg.'
+        ],
+        answer: `<span class="math">m<sub>steam</sub> = 0.85 kg</span> (0.8488 kg) &nbsp;|&nbsp; <span class="math">m<sub>oil</sub> = 0.069 kg</span> (<span class="math">&approx; 0.07 kg</span>)`,
+        steps: [
+          `<strong>Heat absorbed by ice:</strong> <span class="math">Q<sub>abs</sub> = 5(2.1&middot;10 + 334 + 4.2&middot;20) = 105 + 1670 + 420 = 2195 kJ</span>.`,
+          `<strong>Steam mass:</strong> Each kg of steam releases <span class="math">2250 + 4.2&middot;80 = 2586 kJ/kg</span>, so <span class="math">m<sub>steam</sub> = 2195 / 2586 = 0.8488 kg &approx; 0.85 kg</span>.`,
+          `<strong>Fuel oil mass:</strong> <span class="math">Q<sub>total</sub> = 2195 / 0.80 = 2743.75 kJ &rArr; m<sub>oil</sub> = 2743.75 / 40000 = 0.0686 kg &approx; 0.07 kg</span>.`
+        ],
+        verify: 'Forward check: 0.8488 × 2586 = 2195.0 kJ ✓; 0.06859 × 40,000 × 0.80 = 2195.0 kJ ✓.',
+        keyWarn: 'Key discrepancy note: The handwritten key writes the exact formula for steam but accidentally boxes 0.89 kg instead of 0.85 kg (Part b uses the right 2195 kJ).',
+        quizOptions: [
+          `<span class="math">m<sub>steam</sub> = 0.85 kg, m<sub>oil</sub> = 0.069 kg</span>`,
+          `<span class="math">m<sub>steam</sub> = 0.98 kg, m<sub>oil</sub> = 0.055 kg</span>`,
+          `<span class="math">m<sub>steam</sub> = 0.85 kg, m<sub>oil</sub> = 0.044 kg</span>`,
+          `<span class="math">m<sub>steam</sub> = 1.24 kg, m<sub>oil</sub> = 0.069 kg</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'thermo-3',
+        topic: 'thermo',
+        num: 'Thermodynamics Q3',
+        title: 'Net Force on a Sealed Jam Jar Lid',
+        statement: `Jam is poured into a jar at <span class="math">80&deg;C</span> and sealed with <span class="math">20 cm&sup3;</span> of trapped air at atmospheric pressure (<span class="math">p<sub>0</sub> = 10<sup>5</sup> Pa</span>). What net force presses the lid (<span class="math">A = 15 cm&sup2;</span>) onto the jar once cooled to <span class="math">20&deg;C</span>?`,
+        diagram: null,
+        hints: [
+          'The trapped air cools at constant volume (isochoric), so p/T = const. Always convert °C to Kelvin first!',
+          'T_0 = 353 K, T_b = 293 K ⇒ p_b = 10⁵ × (293/353) ≈ 83,003 Pa.',
+          'Net inward force is F = (p_0 − p_b)A, with A = 15 × 10⁻⁴ m².'
+        ],
+        answer: `<span class="math">p<sub>b</sub> = 83,003 Pa</span>, &nbsp; <span class="math">F = 25.5 N</span>`,
+        steps: [
+          `<strong>Convert to Kelvin:</strong> <span class="math">T<sub>0</sub> = 80 + 273 = 353 K</span>, <span class="math">T<sub>b</sub> = 20 + 273 = 293 K</span>.`,
+          `<strong>Isochoric cooling:</strong> <span class="math">p<sub>b</sub> = p<sub>0</sub>(T<sub>b</sub>/T<sub>0</sub>) = 10<sup>5</sup>(293/353) = 83,003 Pa</span>. (The 20 cm³ volume is extra info!)`,
+          `<strong>Net force:</strong> <span class="math">F = (p<sub>0</sub> &minus; p<sub>b</sub>)A = (16,997 Pa)(15&times;10<sup>&minus;4</sup> m&sup2;) = 25.5 N</span>.`
+        ],
+        verify: 'Closed form: F = p₀A(ΔT/T₀) = 150 N × (60/353) = 25.5 N. Using 273.15 K gives 25.485 N ≈ 25.5 N.',
+        quizOptions: [
+          `<span class="math">F = 25.5 N</span>`,
+          `<span class="math">F = 112.5 N</span> (forgot Kelvin!)`,
+          `<span class="math">F = 150.0 N</span>`,
+          `<span class="math">F = 12.8 N</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'thermo-4',
+        topic: 'thermo',
+        num: 'Thermodynamics Q4',
+        title: 'Rising CO₂ Bubble in a Lake',
+        statement: `A gas bubble of volume <span class="math">V<sub>1</sub> = 10 cm&sup3;</span> rises from a lake bottom (<span class="math">10&deg;C, 290 kPa</span>) to the surface (<span class="math">20&deg;C, 100 kPa</span>).<br><strong>(a)</strong> What is its surface volume <span class="math">V<sub>2</sub></span>? <strong>(b)</strong> If it contains pure <span class="math">CO<sub>2</sub></span> (<span class="math">M = 44 g/mol</span>), what is its mass?`,
+        diagram: null,
+        hints: [
+          'Use the combined gas law p₁V₁/T₁ = p₂V₂/T₂ with Kelvin temperatures (283 K and 293 K).',
+          'For mass, use pV = (m/M)RT with SI units: p₁ = 290×10³ Pa, V₁ = 10×10⁻⁶ m³, R = 8.314 J/(mol·K).',
+          'Molar mass of CO₂ is 12 + 2(16) = 44 g/mol.'
+        ],
+        answer: `(a) <span class="math">V<sub>2</sub> = 30.02 cm&sup3; &approx; 30 cm&sup3;</span> &nbsp;|&nbsp; (b) <span class="math">m = 0.0542 g</span>`,
+        steps: [
+          `<strong>Part (a):</strong> <span class="math">V<sub>2</sub> = V<sub>1</sub>(p<sub>1</sub>/p<sub>2</sub>)(T<sub>2</sub>/T<sub>1</sub>) = 10 &times; (290/100) &times; (293/283) = 30.02 cm&sup3; &approx; 30 cm&sup3;</span>.`,
+          `<strong>Part (b):</strong> <span class="math">m = ${frac('M p<sub>1</sub> V<sub>1</sub>', 'R T<sub>1</sub>')} = ${frac('44 &times; 290&times;10<sup>3</sup> &times; 10&times;10<sup>&minus;6</sup>', '8.314 &times; 283')} = 0.0542 g</span>.`
+        ],
+        verify: 'Cross-check at surface state: 0.030 L / 24.4 L/mol ≈ 1.23 mmol × 44 g/mol ≈ 0.054 g ✓.',
+        quizOptions: [
+          `<span class="math">V<sub>2</sub> = 30.0 cm&sup3;, m = 0.0542 g</span>`,
+          `<span class="math">V<sub>2</sub> = 58.0 cm&sup3;, m = 0.108 g</span>`,
+          `<span class="math">V<sub>2</sub> = 29.0 cm&sup3;, m = 0.0181 g</span>`,
+          `<span class="math">V<sub>2</sub> = 30.0 cm&sup3;, m = 0.542 g</span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'thermo-5',
+        topic: 'thermo',
+        num: 'Thermodynamics Q5',
+        title: 'Redraw p-V Cycle onto p-T & V-T Diagrams',
+        statement: `A 4-state ideal gas cycle on a <span class="math">p&ndash;V</span> diagram has states 1 <span class="math">(2p<sub>0</sub>, V<sub>0</sub>)</span> and 4 <span class="math">(p<sub>0</sub>, 2V<sub>0</sub>)</span> on isotherm <span class="math">T<sub>0</sub></span>, with isobaric <span class="math">1&rarr;2</span> to <span class="math">4V<sub>0</sub></span>, isochoric <span class="math">2&rarr;3</span> down to <span class="math">p<sub>0</sub></span>, isobaric <span class="math">3&rarr;4</span>, and isothermal <span class="math">4&rarr;1</span>. Find <span class="math">T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub>, T<sub>4</sub></span> and how each branch maps onto <span class="math">p&ndash;T</span> and <span class="math">V&ndash;T</span>.`,
+        diagram: '../sample%20test/assets/thermo_q5.svg',
+        hints: [
+          'Use pV/T = const at each corner: state 1 has 2p₀V₀/T₀, so T scales directly with the product pV.',
+          'At state 2: (2p₀)(4V₀) = 8p₀V₀ ⇒ T₂ = 4T₀. At state 3: (p₀)(4V₀) = 4p₀V₀ ⇒ T₃ = 2T₀.',
+          'Remember: isochors point through the origin on p-T; isobars point through the origin on V-T (lower p = steeper slope!).'
+        ],
+        answer: `<span class="math">T<sub>1</sub> = T<sub>4</sub> = T<sub>0</sub></span>, &nbsp; <span class="math">T<sub>2</sub> = 4T<sub>0</sub></span>, &nbsp; <span class="math">T<sub>3</sub> = 2T<sub>0</sub></span>`,
+        steps: [
+          `<strong>Temperatures:</strong> <span class="math">T<sub>1</sub> = T<sub>0</sub></span> &rarr; isobaric 4&times; volume gives <span class="math">T<sub>2</sub> = 4T<sub>0</sub></span> &rarr; isochoric &frac12; pressure gives <span class="math">T<sub>3</sub> = 2T<sub>0</sub></span> &rarr; isobaric &frac12; volume returns to <span class="math">T<sub>4</sub> = T<sub>0</sub></span>.`,
+          `<strong>On p&ndash;T diagram:</strong> <span class="math">1&rarr;2</span> &amp; <span class="math">3&rarr;4</span> are horizontal; <span class="math">2&rarr;3</span> is a ray aimed at the origin; <span class="math">4&rarr;1</span> is vertical upward at <span class="math">T<sub>0</sub></span>.`,
+          `<strong>On V&ndash;T diagram:</strong> <span class="math">1&rarr;2</span> &amp; <span class="math">3&rarr;4</span> are rays aimed at the origin (<span class="math">3&rarr;4</span> is twice as steep since <span class="math">p</span> is halved); <span class="math">2&rarr;3</span> is horizontal; <span class="math">4&rarr;1</span> is vertical downward.`
+        ],
+        verify: 'Since V = (nR/p)T, lower pressure always produces a steeper line on a V-T diagram (slope 3→4 is 2× slope 1→2).',
+        quizOptions: [
+          `<span class="math">T<sub>1</sub> = T<sub>4</sub> = T<sub>0</sub>, T<sub>2</sub> = 4T<sub>0</sub>, T<sub>3</sub> = 2T<sub>0</sub></span>`,
+          `<span class="math">T<sub>1</sub> = T<sub>4</sub> = T<sub>0</sub>, T<sub>2</sub> = 2T<sub>0</sub>, T<sub>3</sub> = 4T<sub>0</sub></span>`,
+          `<span class="math">T<sub>1</sub> = T<sub>0</sub>, T<sub>2</sub> = 8T<sub>0</sub>, T<sub>3</sub> = 4T<sub>0</sub>, T<sub>4</sub> = 2T<sub>0</sub></span>`,
+          `<span class="math">T<sub>1</sub> = T<sub>4</sub> = T<sub>0</sub>, T<sub>2</sub> = 3T<sub>0</sub>, T<sub>3</sub> = 2T<sub>0</sub></span>`
+        ],
+        correctIdx: 0
+      },
+      {
+        id: 'thermo-6',
+        topic: 'thermo',
+        num: 'Thermodynamics Q6',
+        title: '3-Stage Cycle Efficiency & Entropy Changes',
+        statement: `A monatomic ideal gas (<span class="math">f = 3</span>, <span class="math">C<sub>V</sub> = ${frac('3', '2')}R</span>) runs through a 3-stage cycle from <span class="math">(V<sub>1</sub>, p<sub>1</sub>, T<sub>1</sub>)</span>: linear <span class="math">1&rarr;2</span> (line intercepts p-axis at <span class="math">${frac('2', '3')}p<sub>1</sub></span>) to <span class="math">V<sub>2</sub> = ${frac('3', '2')}V<sub>1</sub></span>, isochoric <span class="math">2&rarr;3</span> down to isotherm <span class="math">T<sub>1</sub></span>, and isothermal <span class="math">3&rarr;1</span>. Find thermal efficiency <span class="math">&eta;</span> and entropy changes <span class="math">&Delta;S<sub>23</sub></span>, <span class="math">&Delta;S<sub>31</sub></span>.`,
+        diagram: '../sample%20test/assets/thermo_q6.svg',
+        hints: [
+          'Find state 2 from the line equation p(V) = (2/3)p₁ + (p₁/3V₁)V ⇒ p₂ = (7/6)p₁ and T₂ = (7/4)T₁.',
+          'Along 1→2: W₁₂ = trapezoid area = (13/24)p₁V₁, ΔU₁₂ = (3/2)p₁V₁(3/4) = (27/24)p₁V₁ ⇒ Q_in = Q₁₂ = (40/24)p₁V₁.',
+          'Isothermal compression gives W₃₁ = −p₁V₁ ln(3/2). Efficiency η = (W₁₂ + W₃₁) / Q₁₂.'
+        ],
+        answer: `<span class="math">&eta; = ${frac('13 &minus; 24 ln(3/2)', '40')} &approx; 8.17%</span> &nbsp;|&nbsp; <span class="math">&Delta;S<sub>23</sub> = ${frac('3', '2')}${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(${frac('4', '7')})</span> &nbsp;|&nbsp; <span class="math">&Delta;S<sub>31</sub> = ${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(${frac('2', '3')})</span>`,
+        steps: [
+          `<strong>State coordinates:</strong> <span class="math">p<sub>3</sub> = ${frac('2', '3')}p<sub>1</sub>, T<sub>3</sub> = T<sub>1</sub></span>; linear branch gives <span class="math">p<sub>2</sub> = ${frac('7', '6')}p<sub>1</sub></span> and <span class="math">T<sub>2</sub> = ${frac('7', '4')}T<sub>1</sub></span>.`,
+          `<strong>Heat input (1&rarr;2 only):</strong> <span class="math">&Delta;U<sub>12</sub> = ${frac('27', '24')}p<sub>1</sub>V<sub>1</sub></span>, <span class="math">W<sub>12</sub> = ${frac('13', '24')}p<sub>1</sub>V<sub>1</sub></span> &rArr; <span class="math">Q<sub>in</sub> = ${frac('40', '24')}p<sub>1</sub>V<sub>1</sub></span>.`,
+          `<strong>Efficiency:</strong> <span class="math">W<sub>net</sub> = (${frac('13', '24')} &minus; ln ${frac('3', '2')})p<sub>1</sub>V<sub>1</sub> &rArr; &eta; = ${frac('13 &minus; 24 ln(3/2)', '40')} &approx; 8.17%</span>.`,
+          `<strong>Entropy:</strong> <span class="math">&Delta;S<sub>23</sub> = nC<sub>V</sub> ln(T<sub>3</sub>/T<sub>2</sub>) = ${frac('3', '2')}${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(${frac('4', '7')})</span>; <span class="math">&Delta;S<sub>31</sub> = Q<sub>31</sub>/T<sub>1</sub> = ${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(${frac('2', '3')})</span>.`
+        ],
+        verify: 'Carnot bound: η_Carnot = 1 − T₁/T₂ = 3/7 ≈ 42.9% > 8.17% ✓. Cycle entropy sums to exactly zero (∮dS = 0) ✓.',
+        keyWarn: 'Key note: All symbolic formulas match; the handwritten key truncates 0.0817 to 8.1% instead of rounding to 8.2%.',
+        quizOptions: [
+          `<span class="math">&eta; &approx; 8.17%, &Delta;S<sub>23</sub> = ${frac('3', '2')}${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(4/7)</span>`,
+          `<span class="math">&eta; &approx; 42.9%, &Delta;S<sub>23</sub> = ${frac('3', '2')}${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(7/4)</span>`,
+          `<span class="math">&eta; &approx; 16.3%, &Delta;S<sub>23</sub> = ${frac('5', '2')}${frac('p<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} ln(4/7)</span>`,
+          `<span class="math">&eta; &approx; 8.17%, &Delta;S<sub>23</sub> = 0</span>`
+        ],
+        correctIdx: 0
+      }
+    ];
+
+    const FORMULAS = [
+      {
+        title: 'Newton’s Laws & Friction',
+        tag: 'Mech',
+        items: [
+          ['Static friction limit', 'f_s,max = μN'],
+          ['Incline components', 'F_∥ = mg sin α, N = mg cos α'],
+          ['System acceleration', 'a = F_net,ext / Σm']
+        ]
+      },
+      {
+        title: 'Kinematics & Projectiles',
+        tag: 'Mech',
+        items: [
+          ['Free fall time', 't = √(2h / g)'],
+          ['Max height', 'H_max = (v₀² sin²α) / (2g)'],
+          ['Level range', 'R = (v₀² sin 2α) / g'],
+          ['Range–height ratio', '4H_max / R = tan α']
+        ]
+      },
+      {
+        title: 'Rolling & Pendulum',
+        tag: 'Mech',
+        items: [
+          ['Pure rolling', 'a_COM = αR,  a_top = 2a_COM'],
+          ['Uniform disk inertia', 'I_COM = ½ mR²'],
+          ['Parallel-axis (contact)', 'I_bottom = ³/₂ mR²'],
+          ['Pendulum speed (bottom)', 'v² = 2gl(1 − cos φ)']
+        ]
+      },
+      {
+        title: 'Thermal Expansion & Calorimetry',
+        tag: 'Thermo',
+        items: [
+          ['Linear expansion', 'L = L₀(1 + αΔT)'],
+          ['Density vs. temp', 'ρ = ρ₀ / (1 + 3αΔT)'],
+          ['Sensible / latent heat', 'Q = mcΔT,  Q = mL'],
+          ['Efficiency', 'η = Q_useful / Q_total']
+        ]
+      },
+      {
+        title: 'Ideal Gas Laws',
+        tag: 'Thermo',
+        items: [
+          ['Equation of state', 'pV = nRT = (m/M)RT'],
+          ['Combined gas law', 'p₁V₁ / T₁ = p₂V₂ / T₂'],
+          ['Gas constant', 'R = 8.314 J/(mol·K)'],
+          ['Kelvin conversion', 'T(K) = t(°C) + 273.15']
+        ]
+      },
+      {
+        title: 'First Law, Cycles & Entropy',
+        tag: 'Thermo',
+        items: [
+          ['First law', 'Q = ΔU + W'],
+          ['Internal energy (ideal)', 'ΔU = (f/2)nRΔT'],
+          ['Isothermal work', 'W = nRT ln(V₂ / V₁)'],
+          ['Cycle efficiency', 'η = W_net / Q_in'],
+          ['Entropy (isochoric)', 'ΔS = nC_V ln(T₂ / T₁)'],
+          ['Entropy (isothermal)', 'ΔS = Q / T = nR ln(V₂ / V₁)']
+        ]
+      }
+    ];
+
+    // State
+    let mode = 'practice';
+    let filter = 'all';
+    let currentIndex = 0;
+    let hintCount = 0;
+    let showSolution = false;
+    let statusMap = JSON.parse(localStorage.getItem('ep2_study_status') || '{}');
+
+    // Quiz state
+    let quizOrder = [];
+    let quizPos = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let shuffledChoices = [];
+
+    function saveStatus() {
+      localStorage.setItem('ep2_study_status', JSON.stringify(statusMap));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const mastered = QUESTIONS.filter(q => statusMap[q.id] === 'mastered').length;
+      document.getElementById('progress-label').textContent = `${mastered} / ${QUESTIONS.length} Mastered`;
+      document.getElementById('progress-fill').style.width = `${(mastered / QUESTIONS.length) * 100}%`;
+    }
+
+    function resetProgress() {
+      if (!confirm('Reset all mastered/review progress?')) return;
+      statusMap = {};
+      saveStatus();
+      renderPractice();
+    }
+
+    function getFilteredQuestions() {
+      if (filter === 'all') return QUESTIONS;
+      if (filter === 'review') return QUESTIONS.filter(q => statusMap[q.id] !== 'mastered');
+      return QUESTIONS.filter(q => q.topic === filter);
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      ['practice', 'quiz', 'formulas'].forEach(m => {
+        document.getElementById(`tab-${m}`).classList.toggle('active', m === mode);
+        document.getElementById(`view-${m}`).classList.toggle('hidden', m !== mode);
+      });
+      if (mode === 'quiz') startQuiz();
+      if (mode === 'formulas') renderFormulas();
+      if (mode === 'practice') renderPractice();
+    }
+
+    function setFilter(newFilter) {
+      filter = newFilter;
+      currentIndex = 0;
+      hintCount = 0;
+      showSolution = false;
+      document.querySelectorAll('.pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderPractice();
+    }
+
+    function stepCard(delta) {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      currentIndex = (currentIndex + delta + list.length) % list.length;
+      hintCount = 0;
+      showSolution = false;
+      renderPractice();
+    }
+
+    function revealNextHint() {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[currentIndex];
+      if (hintCount < q.hints.length) {
+        hintCount++;
+        renderPractice();
+      }
+    }
+
+    function toggleSolution() {
+      showSolution = !showSolution;
+      renderPractice();
+    }
+
+    function setCardStatus(id, val) {
+      statusMap[id] = statusMap[id] === val ? null : val;
+      saveStatus();
+      const list = getFilteredQuestions();
+      if (currentIndex >= list.length) currentIndex = Math.max(0, list.length - 1);
+      renderPractice();
+    }
+
+    function renderPractice() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById('practice-card');
+      const counter = document.getElementById('card-counter');
+
+      if (!list.length) {
+        counter.textContent = '0 / 0';
+        container.innerHTML = `<p style="text-align:center;color:var(--muted);padding:24px 0;">All questions mastered! Switch filter to <strong>All</strong> to review any problem.</p>`;
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      const q = list[currentIndex];
+      const st = statusMap[q.id];
+      counter.textContent = `${currentIndex + 1} / ${list.length}`;
+
+      const topicBadge = q.topic === 'mech'
+        ? `<span class="badge badge-mech">${q.num}</span>`
+        : `<span class="badge badge-thermo">${q.num}</span>`;
+
+      const statusBadge = st === 'mastered'
+        ? `<span class="badge badge-mastered">Mastered</span>`
+        : st === 'review'
+          ? `<span class="badge badge-review">Needs Review</span>`
+          : '';
+
+      const diagramHtml = q.diagram
+        ? `<div class="diagram-box"><img src="${q.diagram}" alt="${q.title} diagram" /></div>`
+        : '';
+
+      const hintsHtml = hintCount > 0
+        ? `<div class="hint-list">${q.hints.slice(0, hintCount).map((h, i) => `<div class="hint-item"><strong>Hint ${i + 1}:</strong> ${h}</div>`).join('')}</div>`
+        : '';
+
+      const solutionHtml = showSolution ? `
+        <div class="solution-box">
+          <div class="final-answer">Verified Answer: &nbsp; ${q.answer}</div>
+          <div class="steps">
+            <ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </div>
+          <div class="verify-note"><strong>Sanity Check:</strong> ${q.verify}</div>
+          ${q.keyWarn ? `<div class="key-warn"><strong>${q.keyWarn}</strong></div>` : ''}
+        </div>` : '';
+
+      container.innerHTML = `
+        <div class="card-top">
+          <div class="badges">${topicBadge}${statusBadge}</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn ${st === 'review' ? 'btn-amber' : ''}" onclick="setCardStatus('${q.id}', 'review')">Flag Review</button>
+            <button class="btn ${st === 'mastered' ? 'btn-green' : ''}" onclick="setCardStatus('${q.id}', 'mastered')">${st === 'mastered' ? '✓ Mastered' : 'Mark Mastered'}</button>
+          </div>
+        </div>
+        <h2 class="q-title">${q.title}</h2>
+        <div class="q-statement">${q.statement}</div>
+        ${diagramHtml}
+        <div class="actions">
+          <button class="btn" onclick="revealNextHint()" ${hintCount >= q.hints.length ? 'disabled style="opacity:0.5;cursor:default;"' : ''}>
+            ${hintCount === 0 ? 'Show Hint (1/' + q.hints.length + ')' : hintCount < q.hints.length ? 'Next Hint (' + (hintCount + 1) + '/' + q.hints.length + ')' : 'All Hints Shown'}
+          </button>
+          <button class="btn btn-primary" onclick="toggleSolution()">
+            ${showSolution ? 'Hide Solution' : 'Reveal Full Solution'}
+          </button>
+        </div>
+        ${hintsHtml}
+        ${solutionHtml}
+      `;
+    }
+
+    // Quiz Mode
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      quizOrder = shuffle(QUESTIONS);
+      quizPos = 0;
+      quizScore = 0;
+      prepareQuizQuestion();
+    }
+
+    function prepareQuizQuestion() {
+      quizAnswered = false;
+      const q = quizOrder[quizPos];
+      shuffledChoices = shuffle(q.quizOptions.map((html, idx) => ({ html, isCorrect: idx === q.correctIdx })));
+      renderQuiz();
+    }
+
+    function pickQuizOption(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const chosen = shuffledChoices[idx];
+      if (chosen.isCorrect) quizScore++;
+      renderQuiz(idx);
+    }
+
+    function nextQuizQuestion() {
+      quizPos++;
+      if (quizPos < quizOrder.length) {
+        prepareQuizQuestion();
+      } else {
+        renderQuizSummary();
+      }
+    }
+
+    function renderQuiz(pickedIdx = null) {
+      const q = quizOrder[quizPos];
+      const container = document.getElementById('quiz-card');
+      const topicBadge = q.topic === 'mech'
+        ? `<span class="badge badge-mech">${q.num}</span>`
+        : `<span class="badge badge-thermo">${q.num}</span>`;
+
+      const optsHtml = shuffledChoices.map((opt, idx) => {
+        let cls = 'quiz-opt';
+        if (quizAnswered) {
+          if (opt.isCorrect) cls += ' correct';
+          else if (idx === pickedIdx) cls += ' wrong';
+        }
+        return `<button class="${cls}" ${quizAnswered ? 'disabled' : ''} onclick="pickQuizOption(${idx})">${opt.html}</button>`;
+      }).join('');
+
+      const feedbackHtml = quizAnswered ? `
+        <div class="quiz-feedback" style="background:${shuffledChoices[pickedIdx].isCorrect ? 'var(--green-soft)' : 'var(--red-soft)'};">
+          <strong>${shuffledChoices[pickedIdx].isCorrect ? 'Correct!' : 'Not quite.'}</strong> ${q.verify}
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="nextQuizQuestion()">${quizPos + 1 < quizOrder.length ? 'Next Question &rarr;' : 'See Score'}</button>
+        </div>` : '';
+
+      container.innerHTML = `
+        <div class="card-top">
+          <div class="badges">${topicBadge}</div>
+          <span style="font-weight:600;color:var(--muted);">Question ${quizPos + 1} / ${quizOrder.length} &middot; Score: ${quizScore}</span>
+        </div>
+        <h2 class="q-title">${q.title}</h2>
+        <div class="q-statement">${q.statement}</div>
+        ${q.diagram ? `<div class="diagram-box"><img src="${q.diagram}" alt="${q.title} diagram" /></div>` : ''}
+        <div class="quiz-options">${optsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function renderQuizSummary() {
+      const pct = Math.round((quizScore / quizOrder.length) * 100);
+      document.getElementById('quiz-card').innerHTML = `
+        <div style="text-align:center;padding:24px 8px;">
+          <h2 style="margin:0 0 8px;">Quiz Complete!</h2>
+          <p style="font-size:2rem;font-weight:800;margin:8px 0;color:${pct >= 75 ? 'var(--green)' : 'var(--blue)'};">${quizScore} / ${quizOrder.length} (${pct}%)</p>
+          <p style="color:var(--muted);margin-bottom:20px;">${pct >= 85 ? 'Solid exam readiness across both Mechanics and Thermodynamics!' : 'Great warmup — hop back into the Practice Deck for any tricky steps.'}</p>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button class="btn btn-primary" onclick="startQuiz()">Retake Shuffled Quiz</button>
+            <button class="btn" onclick="setMode('practice')">Back to Practice Deck</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById('formula-grid');
+      grid.innerHTML = FORMULAS.map(group => `
+        <div class="formula-card">
+          <h3>
+            <span>${group.title}</span>
+            <span class="badge ${group.tag === 'Mech' ? 'badge-mech' : 'badge-thermo'}">${group.tag}</span>
+          </h3>
+          ${group.items.map(([label, expr]) => `
+            <div class="formula-row">
+              <span class="formula-label">${label}</span>
+              <span class="math"><strong>${expr}</strong></span>
+            </div>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    // Keyboard shortcuts for Practice mode
+    document.addEventListener('keydown', (e) => {
+      if (mode !== 'practice') return;
+      if (e.key === 'ArrowRight') stepCard(1);
+      else if (e.key === 'ArrowLeft') stepCard(-1);
+      else if (e.key.toLowerCase() === 'h') revealNextHint();
+      else if (e.key.toLowerCase() === 's') toggleSolution();
+      else if (e.key.toLowerCase() === 'm') {
+        const list = getFilteredQuestions();
+        if (list[currentIndex]) setCardStatus(list[currentIndex].id, 'mastered');
+      }
+    });
+
+    // Init
+    updateProgress();
+    renderPractice();
+  </script>
+</body>
+</html>
