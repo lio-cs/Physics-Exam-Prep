@@ -14,6 +14,7 @@ import os
 import pathlib
 import socketserver
 import urllib.error
+import urllib.parse
 import urllib.request
 
 HOST = "127.0.0.1"
@@ -45,7 +46,26 @@ class StudyAppHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(WORKSPACE_ROOT), **kwargs)
 
+    def _is_blocked_path(self):
+        # Never expose dotfiles (.env, .git, .gitignore, etc.) or secret files over HTTP
+        clean = urllib.parse.unquote(self.path.split("?", 1)[0].split("#", 1)[0])
+        parts = [p for p in clean.replace("\\", "/").split("/") if p]
+        for part in parts:
+            low = part.lower()
+            if part.startswith(".") or low.endswith((".env", ".pem", ".key")) or ".env." in low:
+                return True
+        return False
+
+    def do_HEAD(self):
+        if self._is_blocked_path():
+            self.send_error(403, "Forbidden")
+            return
+        super().do_HEAD()
+
     def do_GET(self):
+        if self._is_blocked_path():
+            self.send_error(403, "Forbidden")
+            return
         if self.path == "/api/health":
             has_key = bool(os.environ.get("GEMINI_API_KEY", "").strip())
             body = json.dumps({"ok": True, "has_server_key": has_key, "api": "interactions-v1"}).encode("utf-8")
@@ -101,13 +121,16 @@ class StudyAppHandler(http.server.SimpleHTTPRequestHandler):
                     self.wfile.write(upstream.read())
         except urllib.error.HTTPError as e:
             err_body = e.read()
+            if api_key:
+                err_body = err_body.replace(api_key.encode("utf-8"), b"[REDACTED]")
             self.send_response(e.code)
             self.send_header("Content-Type", e.headers.get("Content-Type", "application/json"))
             self.send_header("Content-Length", str(len(err_body)))
             self.end_headers()
             self.wfile.write(err_body)
         except Exception as e:
-            self._send_json(502, {"error": {"message": f"Proxy error: {e}"}})
+            msg = str(e).replace(api_key, "[REDACTED]") if api_key else str(e)
+            self._send_json(502, {"error": {"message": f"Proxy error: {msg}"}})
 
     def _send_json(self, status, obj):
         body = json.dumps(obj).encode("utf-8")
