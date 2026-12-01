@@ -9,10 +9,51 @@ window.ALL_QUESTIONS.push(
     diagram: 'assets/cycle_a.svg',
     givens: ['f = 3 ⇒ C_V = (3/2)R, C_p = (5/2)R', 'T₁, T₂ = 2T₁, T₃ = (14/3)T₁, T₄ = (7/3)T₁', 'nRT₁ = P₁V₁'],
     steps: [
-      { label: 'Step 1 — Vertex temperatures (Week 13 State Table)', body: '<span class="math">T₂ = 2T₁</span>; <span class="math">T₃ = 2(7/3)T₁ = (14/3)T₁</span>; <span class="math">T₄ = (7/3)T₁</span>.' },
-      { label: 'Step 2 — Heat absorbed Q_in (legs 1→2 and 2→3)', body: '1→2 (I.C.): <span class="math">Q₁₂ = (3/2)(2 − 1)P₁V₁ = (3/2)P₁V₁ = (9/6)P₁V₁</span>.<br>2→3 (I.B.): <span class="math">Q₂₃ = (5/2)(14/3 − 2)P₁V₁ = (5/2)(8/3)P₁V₁ = (40/6)P₁V₁</span>.<br>Total absorbed: <span class="math"><strong>Q_in = (49/6) P₁V₁ ≈ 8.167 P₁V₁</strong></span>.' },
-      { label: 'Step 3 — Net work & thermal efficiency', body: '<span class="math"><strong>W_net = (2P₁ − P₁)(7/3 V₁ − V₁) = (4/3) P₁V₁ = (8/6) P₁V₁</strong></span>.<br><span class="math"><strong>η = (8/6) / (49/6) = 8/49 ≈ 16.33%</strong></span>.' },
-      { label: 'Step 4 — Entropy change for every process (in units of P₁V₁/T₁)', body: '• <span class="math">ΔS₁₂ = (3/2) ln 2 ≈ +1.040</span><br>• <span class="math">ΔS₂₃ = (5/2) ln(7/3) ≈ +2.118</span><br>• <span class="math">ΔS₃₄ = (3/2) ln(1/2) ≈ −1.040</span><br>• <span class="math">ΔS₄₁ = (5/2) ln(3/7) ≈ −2.118</span>.' }
+      {
+        label: 'Step 1 — Given Gas Constants & Week 13 State Table (p, V, T)',
+        body:
+          'For a monatomic ideal gas (<span class="math">f = 3</span>, closed system <span class="math">n = const</span>):<br>' +
+          '<div class="ex-sub">• Molar heat capacities: <span class="math">C_V = (f/2)R = (3/2)R</span>, <span class="math">C_p = C_V + R = (5/2)R</span><br>' +
+          '• Normalization identity (State 1): <span class="math">n R T₁ = P₁ V₁</span> ⇒ <span class="math">n R = P₁ V₁ / T₁</span></div>' +
+          'Compute every vertex temperature from <span class="math">T_k = T₁ · (P_k V_k) / (P₁ V₁)</span>:<br>' +
+          '<table class="ex-tbl"><thead><tr><th>State</th><th>P</th><th>V</th><th>T = T₁(PV / P₁V₁)</th></tr></thead><tbody>' +
+          '<tr><td><strong>1</strong></td><td>P₁</td><td>V₁</td><td>T₁</td></tr>' +
+          '<tr><td><strong>2</strong></td><td>2P₁</td><td>V₁</td><td>2 T₁</td></tr>' +
+          '<tr><td><strong>3</strong></td><td>2P₁</td><td>(7/3)V₁</td><td>(14/3) T₁</td></tr>' +
+          '<tr><td><strong>4</strong></td><td>P₁</td><td>(7/3)V₁</td><td>(7/3) T₁</td></tr></tbody></table>'
+      },
+      {
+        label: 'Step 2 — Leg-by-Leg Energy Ledger (ΔU, W, Q) & Heat Absorbed Q_in',
+        body:
+          'Check the sign of heat <span class="math">Q</span> on <strong>every branch</strong> (using <span class="math">nRΔT = (P₁V₁/T₁)ΔT</span>):<br>' +
+          '<div class="ex-eq">• 1 → 2 (I.C. heating): &nbsp; W₁₂ = 0, &nbsp; Q₁₂ = n C_V (T₂ − T₁) = (3/2)(2 − 1) P₁V₁ = +(3/2) P₁V₁ = +(9/6) P₁V₁ &nbsp;(&gt; 0)</div>' +
+          '<div class="ex-eq">• 2 → 3 (I.B. expansion): &nbsp; Q₂₃ = n C_p (T₃ − T₂) = (5/2)(14/3 − 2) P₁V₁ = (5/2)(8/3) P₁V₁ = +(40/6) P₁V₁ &nbsp;(&gt; 0)</div>' +
+          '<div class="ex-eq">• 3 → 4 (I.C. cooling): &nbsp; W₃₄ = 0, &nbsp; Q₃₄ = (3/2)(7/3 − 14/3) P₁V₁ = −(21/6) P₁V₁ &nbsp;(&lt; 0, rejected)</div>' +
+          '<div class="ex-eq">• 4 → 1 (I.B. compression): &nbsp; Q₄₁ = (5/2)(1 − 7/3) P₁V₁ = −(20/6) P₁V₁ &nbsp;(&lt; 0, rejected)</div>' +
+          'Sum <strong>ONLY the positive-heat legs</strong> (<span class="math">Q > 0</span>) to obtain <span class="math">Q_in</span>:<br>' +
+          '<div class="ex-eq">Q_in = Q₁₂ + Q₂₃ = (9/6 + 40/6) P₁V₁ = <strong>(49/6) P₁V₁ ≈ 8.167 P₁V₁</strong></div>' +
+          '<div class="ex-note"><strong>Exam Trap:</strong> Never include negative-heat legs (<span class="math">Q₃₄, Q₄₁</span>) in <span class="math">Q_in</span>! Putting <span class="math">Q_net</span> in the denominator always gives a fake <span class="math">η = 100%</span>.</div>'
+      },
+      {
+        label: 'Step 3 — Part (a): Net Work W_net & Thermal Efficiency η',
+        body:
+          'Net work per clockwise cycle equals the enclosed rectangle area on the <span class="math">P–V</span> diagram (verify via <span class="math">W₂₃ + W₄₁</span>):<br>' +
+          '<div class="ex-eq">W_net = (P₂ − P₁)(V₃ − V₁) = (2P₁ − P₁)(7/3 V₁ − V₁) = <strong>(4/3) P₁V₁ = (8/6) P₁V₁</strong></div>' +
+          'Divide <span class="math">W_net</span> by <span class="math">Q_in</span> (the <span class="math">P₁V₁</span> and denominator 6 cancel cleanly):<br>' +
+          '<div class="ex-eq">η = W_net / Q_in = (8/6 P₁V₁) / (49/6 P₁V₁) = <strong>8/49 ≈ 0.1633 = 16.33%</strong></div>' +
+          '<span class="ex-box">(a) Q_in = (49/6)P₁V₁ &nbsp;·&nbsp; W_net = (4/3)P₁V₁ &nbsp;·&nbsp; η = 8/49 (16.33%)</span>'
+      },
+      {
+        label: 'Step 4 — Part (b): Entropy Change ΔS for All Four Processes',
+        body:
+          'Apply the reversible ideal-gas entropy formulas (<span class="math">ΔS_IC = n C_V ln(T_b/T_a)</span>, <span class="math">ΔS_IB = n C_p ln(T_b/T_a)</span>) with <span class="math">nR = P₁V₁/T₁</span>:<br>' +
+          '<div class="ex-eq">• 1 → 2 (I.C.): &nbsp; ΔS₁₂ = (3/2)(P₁V₁/T₁) ln(T₂/T₁) = <strong>+(3/2)(P₁V₁/T₁) ln(2) ≈ +1.040 P₁V₁/T₁</strong></div>' +
+          '<div class="ex-eq">• 2 → 3 (I.B.): &nbsp; ΔS₂₃ = (5/2)(P₁V₁/T₁) ln(T₃/T₂) = <strong>+(5/2)(P₁V₁/T₁) ln(7/3) ≈ +2.118 P₁V₁/T₁</strong></div>' +
+          '<div class="ex-eq">• 3 → 4 (I.C.): &nbsp; ΔS₃₄ = (3/2)(P₁V₁/T₁) ln(T₄/T₃) = <strong>+(3/2)(P₁V₁/T₁) ln(1/2) ≈ −1.040 P₁V₁/T₁</strong></div>' +
+          '<div class="ex-eq">• 4 → 1 (I.B.): &nbsp; ΔS₄₁ = (5/2)(P₁V₁/T₁) ln(T₁/T₄) = <strong>+(5/2)(P₁V₁/T₁) ln(3/7) ≈ −2.118 P₁V₁/T₁</strong></div>' +
+          'State-function closure check: <span class="math">ΣΔS = (+1.040 − 1.040) + (+2.118 − 2.118) = 0</span> ✓.<br>' +
+          '<span class="ex-box">(b) ΔS = +(3/2)ln2, +(5/2)ln(7/3), −(3/2)ln2, −(5/2)ln(7/3) × (P₁V₁/T₁)</span>'
+      }
     ],
     answer: 'a) Q_in = (49/6)P₁V₁, W_net = (4/3)P₁V₁, η = 8/49 (16.33%) · b) ΔS = ±(3/2)ln2, ±(5/2)ln(7/3) × (P₁V₁/T₁)',
     verify: 'Exact match with Week 13.pdf pp. 2–3! ΣΔS = 0 exactly, and 16.33% < η_Carnot = 1 − 3/14 = 78.6%.'
@@ -26,10 +67,52 @@ window.ALL_QUESTIONS.push(
     diagram: 'assets/cycle_b.svg',
     givens: ['T₁, T₂ = 2T₁, T₃ = 3(7/3)T₁ = 7T₁, T₄ = (7/3)T₁', 'f = 3 ⇒ 2/f = 2/3'],
     steps: [
-      { label: 'Step 1 — Vertex temperatures', body: '<span class="math">T₂ = 2T₁</span>, <span class="math">T₃ = 3 × (7/3)T₁ = 7T₁</span>, <span class="math">T₄ = (7/3)T₁</span>.' },
-      { label: 'Step 2 — Heat absorbed Q_in (legs 1→2 and 2→3)', body: '1→2 (I.C.): <span class="math">Q₁₂ = (3/2)(2 − 1)P₁V₁ = (9/6)P₁V₁</span>.<br>2→3 (linear, dP>0, dV>0 ⇒ Q>0 everywhere): <span class="math">ΔU₂₃ = (3/2)(7 − 2)P₁V₁ = (45/6)P₁V₁</span>; <span class="math">W₂₃ = ½(2 + 3)(4/3)P₁V₁ = (20/6)P₁V₁</span> ⇒ <span class="math">Q₂₃ = (65/6)P₁V₁</span>.<br>Total: <span class="math"><strong>Q_in = (74/6) P₁V₁ = (37/3) P₁V₁ ≈ 12.333 P₁V₁</strong></span>.' },
-      { label: 'Step 3 — Net work & thermal efficiency', body: 'Enclosed trapezoid area: <span class="math"><strong>W_net = ½(1 + 2)(4/3)P₁V₁ = 2 P₁V₁ = (12/6) P₁V₁</strong></span>.<br><span class="math"><strong>η = 12 / 74 = 6/37 ≈ 16.22%</strong></span>.' },
-      { label: 'Step 4 — Entropy changes (× P₁V₁/T₁)', body: '• <span class="math">ΔS₁₂ = (3/2) ln 2 ≈ +1.040</span><br>• <span class="math">ΔS₂₃ = (3/2) ln(7/2) + ln(7/3) ≈ +2.726</span><br>• <span class="math">ΔS₃₄ = (3/2) ln(1/3) ≈ −1.648</span><br>• <span class="math">ΔS₄₁ = (5/2) ln(3/7) ≈ −2.118</span>.' }
+      {
+        label: 'Step 1 — Gas Parameters & 4-State Table (P, V, T)',
+        body:
+          'Monatomic ideal gas: <span class="math">f = 3</span>, <span class="math">C_V = (3/2)R</span>, <span class="math">C_p = (5/2)R</span>, <span class="math">nRT₁ = P₁V₁</span>. Compute every vertex temperature from <span class="math">T_k = T₁(P_k V_k)/(P₁V₁)</span>:<br>' +
+          '<table class="ex-tbl"><thead><tr><th>State</th><th>P</th><th>V</th><th>T</th></tr></thead><tbody>' +
+          '<tr><td><strong>1</strong></td><td>P₁</td><td>V₁</td><td>T₁</td></tr>' +
+          '<tr><td><strong>2</strong></td><td>2P₁</td><td>V₁</td><td>2 T₁</td></tr>' +
+          '<tr><td><strong>3</strong></td><td>3P₁</td><td>(7/3)V₁</td><td>7 T₁</td></tr>' +
+          '<tr><td><strong>4</strong></td><td>P₁</td><td>(7/3)V₁</td><td>(7/3) T₁</td></tr></tbody></table>'
+      },
+      {
+        label: 'Step 2 — Heat Absorbed Q_in (Including the Slanted Linear Leg 2 → 3!)',
+        body:
+          'Identify which legs absorb heat (<span class="math">Q > 0</span>) vs. reject heat (<span class="math">Q < 0</span>):<br>' +
+          '• <strong>1 → 2 (I.C. heating):</strong> <span class="math">W₁₂ = 0</span>,<br>' +
+          '<div class="ex-eq">Q₁₂ = ΔU₁₂ = (3/2)(T₂ − T₁)/T₁ · P₁V₁ = (3/2)(2 − 1) P₁V₁ = (3/2) P₁V₁ = <strong>+(9/6) P₁V₁</strong> &nbsp;(&gt; 0)</div>' +
+          '• <strong>2 → 3 (Slanted linear expansion):</strong> Along the entire line, BOTH <span class="math">dP > 0</span> and <span class="math">dV > 0</span>, so <span class="math">dT > 0</span> and <span class="math">δQ = dU + P dV > 0</span> everywhere (no heat-sign reversal!). Apply the First Law <span class="math">Q₂₃ = ΔU₂₃ + W₂₃</span>:<br>' +
+          '<div class="ex-eq">ΔU₂₃ = (3/2)(7 − 2) P₁V₁ = (15/2) P₁V₁ = (45/6) P₁V₁</div>' +
+          '<div class="ex-eq">W₂₃ = Area of trapezoid = ½(P₂ + P₃)(V₃ − V₂) = ½(2P₁ + 3P₁)(4/3 V₁) = (10/3) P₁V₁ = (20/6) P₁V₁</div>' +
+          '<div class="ex-eq">Q₂₃ = ΔU₂₃ + W₂₃ = (45/6 + 20/6) P₁V₁ = <strong>+(65/6) P₁V₁</strong> &nbsp;(&gt; 0)</div>' +
+          '• Legs <strong>3 → 4</strong> (I.C. cooling, <span class="math">Q₃₄ = −7 P₁V₁ < 0</span>) and <strong>4 → 1</strong> (I.B. compression, <span class="math">Q₄₁ = −(10/3) P₁V₁ < 0</span>) both reject heat. Therefore:<br>' +
+          '<div class="ex-eq">Q_in = Q₁₂ + Q₂₃ = (9/6 + 65/6) P₁V₁ = (74/6) P₁V₁ = <strong>(37/3) P₁V₁ ≈ 12.333 P₁V₁</strong></div>'
+      },
+      {
+        label: 'Step 3 — Part (a): Net Work W_net & Thermal Efficiency η',
+        body:
+          'Enclosed area of the cycle on <span class="math">P–V</span> is a vertical trapezoid with parallel sides <span class="math">(2P₁ − P₁) = P₁</span> and <span class="math">(3P₁ − P₁) = 2P₁</span> and horizontal width <span class="math">(7/3 − 1)V₁ = (4/3)V₁</span>:<br>' +
+          '<div class="ex-eq">W_net = ½(P₁ + 2P₁)(4/3 V₁) = <strong>2 P₁V₁ = (12/6) P₁V₁</strong></div>' +
+          'Compute thermal efficiency (check fraction reduction carefully!):<br>' +
+          '<div class="ex-eq">η = W_net / Q_in = (12/6 P₁V₁) / (74/6 P₁V₁) = 12 / 74 = <strong>6/37 ≈ 0.1622 = 16.22%</strong></div>' +
+          '<span class="ex-box">(a) Q_in = (37/3)P₁V₁ &nbsp;·&nbsp; W_net = 2P₁V₁ &nbsp;·&nbsp; η = 6/37 (16.22%)</span>' +
+          '<div class="ex-note"><strong>Class-Note Catch:</strong> Week 13.pdf p. 5 reached the exact fraction <span class="math">12/74</span>, then accidentally reduced it to <span class="math">4/37</span> (11%). Dividing numerator and denominator by 2 gives <strong>6/37 = 16.22%</strong>!</div>'
+      },
+      {
+        label: 'Step 4 — Part (b): Entropy Changes (Using the General Entropy Formula on 2 → 3)',
+        body:
+          'Because leg <span class="math">2 → 3</span> is neither isochoric, isobaric, nor isothermal, use the <strong>Week 13 General Ideal-Gas Entropy Formula</strong>:<br>' +
+          '<div class="ex-eq">ΔS_ab = n C_V ln(T_b/T_a) + n R ln(V_b/V_a) = (P₁V₁/T₁) [ (3/2) ln(T_b/T_a) + ln(V_b/V_a) ]</div>' +
+          'Evaluate all four legs (in units of <span class="math">P₁V₁/T₁</span>):<br>' +
+          '<div class="ex-eq">• 1 → 2 (I.C.): &nbsp; ΔS₁₂ = (3/2) ln(2/1) = <strong>+(3/2) ln(2) ≈ +1.040</strong></div>' +
+          '<div class="ex-eq">• 2 → 3 (Linear): &nbsp; ΔS₂₃ = (3/2) ln(7/2) + ln(7/3) ≈ 1.879 + 0.847 = <strong>+2.726</strong></div>' +
+          '<div class="ex-eq">• 3 → 4 (I.C.): &nbsp; ΔS₃₄ = (3/2) ln((7/3)/7) = (3/2) ln(1/3) = <strong>−(3/2) ln(3) ≈ −1.648</strong></div>' +
+          '<div class="ex-eq">• 4 → 1 (I.B.): &nbsp; ΔS₄₁ = (5/2) ln(1/(7/3)) = (5/2) ln(3/7) = <strong>−(5/2) ln(7/3) ≈ −2.118</strong></div>' +
+          'Closure check: <span class="math">+1.040 + 2.726 − 1.648 − 2.118 = 0.000</span> ✓.<br>' +
+          '<span class="ex-box">(b) ΔS = +1.040, +2.726, −1.648, −2.118 × (P₁V₁/T₁)</span>'
+      }
     ],
     answer: 'a) Q_in = (37/3)P₁V₁, W_net = 2P₁V₁, η = 6/37 (16.22%) · b) ΔS = +1.040, +2.726, −1.648, −2.118 (× P₁V₁/T₁)',
     verify: 'Class-note catch! Week 13.pdf p. 5 had the exact fraction 12/74 but mis-reduced it to 4/37 (11%); the true reduction is 6/37 = 16.22%! ΣΔS = 1.040 + 2.726 − 1.648 − 2.118 = 0.000!'
@@ -75,9 +158,49 @@ window.ALL_QUESTIONS.push(
     diagram: 'assets/cycle_e.svg',
     givens: ['T₁ = T₃, T₂ = 2T₁', 'Only 1→2 absorbs heat'],
     steps: [
-      { label: 'Step 1 — Heat absorbed Q_in (leg 1→2 only)', body: '<span class="math"><strong>Q_in = Q₁₂ = (5/2)(2 − 1)P₁V₁ = (5/2) P₁V₁ = 2.5 P₁V₁</strong></span>.' },
-      { label: 'Step 2 — Net work & efficiency', body: '<span class="math">W₁₂ = +P₁V₁</span>, <span class="math">W₂₃ = 0</span>, <span class="math">W₃₁ = P₁V₁ ln(1/2) = −ln(2) P₁V₁</span>.<br><span class="math"><strong>W_net = (1 − ln 2) P₁V₁ ≈ 0.3069 P₁V₁</strong></span>.<br><span class="math"><strong>η = (1 − ln 2) / 2.5 = 2(1 − ln 2)/5 ≈ 12.27%</strong></span>.' },
-      { label: 'Step 3 — Entropy changes (× P₁V₁/T₁)', body: '• <span class="math">ΔS₁₂ = +(5/2) ln 2 ≈ +1.733</span><br>• <span class="math">ΔS₂₃ = −(3/2) ln 2 ≈ −1.040</span><br>• <span class="math">ΔS₃₁ = −ln 2 ≈ −0.693</span>.' }
+      {
+        label: 'Step 1 — 3-State Table (P, V, T) & Heat-Sign Identification',
+        body:
+          'Monatomic gas (<span class="math">f = 3</span>, <span class="math">C_V = (3/2)R</span>, <span class="math">C_p = (5/2)R</span>, <span class="math">nRT₁ = P₁V₁</span>). Build the 3-vertex state table:<br>' +
+          '<table class="ex-tbl"><thead><tr><th>State</th><th>P</th><th>V</th><th>T</th></tr></thead><tbody>' +
+          '<tr><td><strong>1</strong></td><td>P₁</td><td>V₁</td><td>T₁</td></tr>' +
+          '<tr><td><strong>2</strong></td><td>P₁</td><td>2V₁</td><td>2 T₁</td></tr>' +
+          '<tr><td><strong>3</strong></td><td>P₁/2</td><td>2V₁</td><td>T₁ (same isotherm as 1!)</td></tr></tbody></table>' +
+          'Check heat direction on all 3 legs:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2 (I.B. expansion):</strong> T increases (<span class="math">T₁ → 2T₁</span>) and V expands ⇒ <strong>Q₁₂ > 0 (ONLY heat-absorbing leg!)</strong><br>' +
+          '• <strong>2 → 3 (I.C. cooling):</strong> W = 0, T drops (<span class="math">2T₁ → T₁</span>) ⇒ <span class="math">Q₂₃ = −(3/2)P₁V₁ < 0</span> (rejected)<br>' +
+          '• <strong>3 → 1 (I.T. compression at T₁):</strong> ΔU = 0, V shrinks (<span class="math">2V₁ → V₁</span>) ⇒ <span class="math">Q₃₁ = W₃₁ < 0</span> (rejected)</div>'
+      },
+      {
+        label: 'Step 2 — Heat Absorbed Q_in & Leg-by-Leg Work (Logarithmic Isotherm!)',
+        body:
+          '1. Heat absorbed (solely on isobar <span class="math">1 → 2</span>):<br>' +
+          '<div class="ex-eq">Q_in = Q₁₂ = n C_p (T₂ − T₁) = (5/2)(2 − 1) P₁V₁ = <strong>(5/2) P₁V₁ = 2.5 P₁V₁</strong></div>' +
+          '2. Work done by the gas on each leg:<br>' +
+          '<div class="ex-eq">• W₁₂ (I.B.) = P₁ (2V₁ − V₁) = +P₁V₁</div>' +
+          '<div class="ex-eq">• W₂₃ (I.C.) = 0</div>' +
+          '<div class="ex-eq">• W₃₁ (I.T. at T₁) = ∫ P dV = n R T₁ ln(V₁ / V₃) = P₁V₁ ln(V₁ / 2V₁) = <strong>−P₁V₁ ln(2)</strong></div>' +
+          '<div class="ex-note"><strong>Exam Trap (Sample Test Q6 preview):</strong> Watch the logarithm argument! Going from <span class="math">3 → 1</span> is a <strong>compression</strong> (<span class="math">V_final / V_init = 1/2 < 1</span>), so <span class="math">W₃₁ = −P₁V₁ ln(2) < 0</span> MUST be subtracted from <span class="math">W₁₂</span>!</div>'
+      },
+      {
+        label: 'Step 3 — Part (a): Net Work W_net & Thermal Efficiency η',
+        body:
+          'Sum all branch works:<br>' +
+          '<div class="ex-eq">W_net = W₁₂ + W₂₃ + W₃₁ = <strong>(1 − ln 2) P₁V₁ ≈ 0.3069 P₁V₁</strong></div>' +
+          'Divide by <span class="math">Q_in = (5/2) P₁V₁</span>:<br>' +
+          '<div class="ex-eq">η = W_net / Q_in = (1 − ln 2) / (5/2) = <strong>2(1 − ln 2) / 5 ≈ 0.1227 = 12.27%</strong></div>' +
+          '<span class="ex-box">(a) Q_in = 2.5 P₁V₁ &nbsp;·&nbsp; W_net = (1 − ln 2)P₁V₁ &nbsp;·&nbsp; η = 12.27%</span>'
+      },
+      {
+        label: 'Step 4 — Part (b): Entropy Changes ΔS₁₂, ΔS₂₃, and ΔS₃₁',
+        body:
+          'Compute each branch entropy change (with <span class="math">nR = P₁V₁/T₁</span>):<br>' +
+          '<div class="ex-eq">• 1 → 2 (I.B.): &nbsp; ΔS₁₂ = n C_p ln(T₂/T₁) = <strong>+(5/2)(P₁V₁/T₁) ln(2) ≈ +1.733 P₁V₁/T₁</strong></div>' +
+          '<div class="ex-eq">• 2 → 3 (I.C.): &nbsp; ΔS₂₃ = n C_V ln(T₃/T₂) = (3/2)(P₁V₁/T₁) ln(1/2) = <strong>−(3/2)(P₁V₁/T₁) ln(2) ≈ −1.040 P₁V₁/T₁</strong></div>' +
+          '<div class="ex-eq">• 3 → 1 (I.T. at T₁): &nbsp; ΔS₃₁ = Q₃₁ / T₁ = (P₁V₁/T₁) ln(1/2) = <strong>−(P₁V₁/T₁) ln(2) ≈ −0.693 P₁V₁/T₁</strong></div>' +
+          'Closure check: <span class="math">(+5/2 − 3/2 − 1) ln 2 = 0</span> ✓.<br>' +
+          '<span class="ex-box">(b) ΔS = +(5/2)ln2, −(3/2)ln2, −ln2 × (P₁V₁/T₁)</span>'
+      }
     ],
     answer: 'a) Q_in = 2.5 P₁V₁, W_net = (1 − ln2)P₁V₁, η = 12.27% · b) ΔS = +(5/2)ln2, −(3/2)ln2, −ln2 (× P₁V₁/T₁)',
     verify: 'First Law: Q_tot = 2.5 − 1.5 − ln2 = 1 − ln2 = W_net! Entropy closure: 2.5 − 1.5 − 1 = 0!'

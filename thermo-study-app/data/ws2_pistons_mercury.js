@@ -9,9 +9,35 @@ window.ALL_QUESTIONS.push(
     statement: 'A vertical cylinder of cross-sectional area <span class="math">A</span>, closed by a piston of mass <span class="math">m</span>, contains air. Initially an additional weight of mass <span class="math">M</span> rests on the piston; external pressure is <span class="math">p₀</span>. After removing <span class="math">M</span>, the final volume is <strong>twice</strong> the initial volume and the absolute temperature is <strong>half</strong> the initial temperature. Determine <span class="math">M</span>.',
     givens: ['V₂ = 2V₁, T₂ = T₁/2', 'p₁ = p₀ + (m+M)g/A', 'p₂ = p₀ + mg/A'],
     steps: [
-      { label: 'Step 1 — Pressure ratio from combined gas law', body: '<span class="math">p₂V₂ / T₂ = p₁V₁ / T₁ ⇒ p₂(2V₁) / (T₁/2) = p₁V₁ / T₁ ⇒ p₁ = 4 p₂</span>.' },
-      { label: 'Step 2 — Substitute piston equilibrium pressures', body: '<span class="math">p₀ + (m + M)g / A = 4(p₀ + mg / A)</span><br><span class="math">Mg / A = 3 p₀ + 3 mg / A</span>.' },
-      { label: 'Step 3 — Solve for removed mass M', body: '<span class="math"><strong>M = 3(m + p₀A / g)</strong></span>.' }
+      {
+        label: 'Step 1 — Free-Body Diagram & Mechanical Equilibrium Pressures',
+        body:
+          'Draw a vertical free-body diagram of the frictionless piston (area <span class="math">A</span>, mass <span class="math">m</span>) in both equilibrium states. Upward gas force <span class="math">pA</span> must balance downward atmospheric force <span class="math">p₀A</span> plus all weights resting on it:<br>' +
+          '<div class="ex-eq">State 1 (with extra mass M): &nbsp; p₁ A = p₀ A + (m + M)g &nbsp;⇒&nbsp; p₁ = p₀ + (m + M)g / A</div>' +
+          '<div class="ex-eq">State 2 (after M is removed): &nbsp; p₂ A = p₀ A + m g &nbsp;⇒&nbsp; p₂ = p₀ + mg / A</div>' +
+          '<div class="ex-sub">• Volume & temperature conditions given: <span class="math">V₂ = 2 V₁</span>, <span class="math">T₂ = T₁ / 2</span>, and sealed gas mass (<span class="math">n = const</span>).</div>'
+      },
+      {
+        label: 'Step 2 — Pressure Ratio p₁ / p₂ from the Combined Gas Law',
+        body:
+          'Because no air enters or leaves the cylinder (<span class="math">n = const</span>), apply the combined gas law:<br>' +
+          '<div class="ex-eq">p₁ V₁ / T₁ = p₂ V₂ / T₂</div>' +
+          'Substitute <span class="math">V₂ = 2 V₁</span> and <span class="math">T₂ = T₁ / 2</span>:<br>' +
+          '<div class="ex-eq">p₁ V₁ / T₁ = p₂ (2 V₁) / (T₁ / 2) = 4 p₂ V₁ / T₁ &nbsp;⇒&nbsp; <strong>p₁ = 4 p₂</strong></div>' +
+          '<div class="ex-note"><strong>Why pressure drops by 4×:</strong> Doubling volume alone halves pressure (×½), and halving Kelvin temperature halves pressure again (×½), so <span class="math">p₂ = ¼ p₁</span>.</div>'
+      },
+      {
+        label: 'Step 3 — Substitute Mechanical Pressures & Solve Symbolically for M',
+        body:
+          'Substitute the Step 1 expressions for <span class="math">p₁</span> and <span class="math">p₂</span> into <span class="math">p₁ = 4 p₂</span>:<br>' +
+          '<div class="ex-eq">p₀ + (m + M)g / A = 4 (p₀ + mg / A) = 4 p₀ + 4 mg / A</div>' +
+          'Subtract <span class="math">(p₀ + mg/A)</span> from both sides to isolate the <span class="math">M</span> term:<br>' +
+          '<div class="ex-eq">Mg / A = 3 p₀ + 3 mg / A = 3 (p₀ + mg / A)</div>' +
+          'Multiply both sides by <span class="math">A / g</span>:<br>' +
+          '<div class="ex-eq">M = 3 (m + p₀ A / g)</div>' +
+          '<span class="ex-box">M = 3(m + p₀A / g)</span>' +
+          '<div class="ex-note"><strong>Dimensional Check (Exam Gold):</strong> <span class="math">[p₀A/g] = (N/m²)(m²) / (m/s²) = N / (m/s²) = kg</span>, matching mass <span class="math">m</span>!</div>'
+      }
     ],
     answer: 'M = 3(m + p₀A / g)',
     verify: 'Limiting check: if p₀ = 0 (vacuum outside), M = 3m ⇒ total load drops from 4mg to mg, quartering pressure cleanly!'
@@ -54,9 +80,43 @@ window.ALL_QUESTIONS.push(
     statement: 'A closed horizontal cylinder has a frictionless insulating piston. Initially: left gas has <strong>8 dm³</strong> and right gas has <strong>5 dm³</strong>, both at STP (<strong>0 °C</strong>, <strong>101.325 kPa</strong>). The right side is heated to <strong>100 °C</strong> while the left stays at <strong>0 °C</strong>.<br><strong>a)</strong> Pressures if the piston is locked?<br><strong>b)</strong> Pressure and volumes if the piston moves freely?',
     givens: ['V_L0 = 8 dm³, V_R0 = 5 dm³ (V_tot = 13 dm³)', 'p₀ = 101.325 kPa, T₀ = 273.15 K', 'Final: T_L = 273.15 K, T_R = 373.15 K'],
     steps: [
-      { label: 'Step 1 — Part (a): Locked piston (both isochoric)', body: 'Left stays unchanged: <span class="math"><strong>p_L = 101.3 kPa</strong></span>.<br>Right heats isochorically: <span class="math">p_R = 101.325 × (373.15 / 273.15) = <strong>138.4 kPa</strong></span>.' },
-      { label: 'Step 2 — Part (b): Free piston (p_L = p_R = p, V_L + V_R = 13 dm³)', body: 'Left (isothermal): <span class="math">V_L = 8 (p₀/p)</span>.<br>Right: <span class="math">V_R = 5 (T_R/T₀)(p₀/p) = 5(1.3661)(p₀/p) = 6.8305(p₀/p)</span>.<br>Sum volumes: <span class="math">(8 + 6.8305)(p₀/p) = 13 ⇒ p/p₀ = 14.8305 / 13 = 1.1408</span>.' },
-      { label: 'Step 3 — Compute final p, V_L, V_R', body: '<span class="math"><strong>p = 115.6 kPa</strong></span>; <span class="math"><strong>V_L = 8 / 1.1408 = 7.01 dm³</strong></span>; <span class="math"><strong>V_R = 13 − 7.01 = 5.99 dm³</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data & Mandatory Celsius → Kelvin Conversions',
+        body:
+          'Convert EVERY temperature to Kelvin before writing any gas law:<br>' +
+          '<div class="ex-sub">• Initial volumes: <span class="math">V_L0 = 8 dm³</span>, <span class="math">V_R0 = 5 dm³</span> ⇒ fixed total volume <span class="math">V_tot = 8 + 5 = 13 dm³</span><br>' +
+          '• Initial STP state (both sides): <span class="math">p₀ = 101.325 kPa</span>, <span class="math">T₀ = 0 + 273.15 = 273.15 K</span><br>' +
+          '• Final temperatures (insulating piston prevents heat flow): <span class="math">T_L = 273.15 K</span> (unchanged), <span class="math">T_R = 100 + 273.15 = 373.15 K</span></div>' +
+          '<div class="ex-note"><strong>Exam Trap:</strong> Never plug <span class="math">0 °C</span> or <span class="math">100 °C</span> into Gay-Lussac’s law! Dividing by <span class="math">0 °C</span> blows up immediately — always convert to Kelvin first.</div>'
+      },
+      {
+        label: 'Step 2 — Part (a): Locked Piston (Both Sides Isochoric, V = const)',
+        body:
+          'When the piston is fixed, each compartment is a rigid sealed vessel (<span class="math">V = const, n = const</span>):<br>' +
+          '• <strong>Left compartment</strong> (<span class="math">V_L</span> and <span class="math">T_L</span> both unchanged):<br>' +
+          '<div class="ex-eq">p_L = p₀ = <strong>101.325 kPa ≈ 101.3 kPa</strong></div>' +
+          '• <strong>Right compartment</strong> (isochoric heating, Gay-Lussac’s law <span class="math">p_R / T_R = p₀ / T₀</span>):<br>' +
+          '<div class="ex-eq">p_R = p₀ · (T_R / T₀) = (101.325 kPa) × (373.15 K / 273.15 K) = 101.325 × 1.36610 = <strong>138.42 kPa ≈ 138.4 kPa</strong></div>' +
+          '<span class="ex-box">(a) p_L = 101.3 kPa &nbsp;·&nbsp; p_R = 138.4 kPa</span>'
+      },
+      {
+        label: 'Step 3 — Part (b): Free Piston — Coupled Gas Laws + Volume Constraint',
+        body:
+          'When the frictionless piston moves freely, mechanical equilibrium forces equal pressure on both sides (<span class="math">p_L′ = p_R′ = p</span>), while total volume stays fixed (<span class="math">V_L + V_R = V_tot = 13 dm³</span>). Express each new volume via the combined gas law:<br>' +
+          '<div class="ex-eq">Left (isothermal, T_L = T₀): &nbsp; p V_L = p₀ V_L0 &nbsp;⇒&nbsp; V_L = V_L0 (p₀ / p) = 8 (p₀ / p)</div>' +
+          '<div class="ex-eq">Right (heated to T_R): &nbsp; p V_R / T_R = p₀ V_R0 / T₀ &nbsp;⇒&nbsp; V_R = V_R0 (T_R / T₀)(p₀ / p) = 5 (373.15 / 273.15)(p₀ / p) = 6.8305 (p₀ / p)</div>' +
+          'Sum both volumes and equate to <span class="math">V_tot = 13 dm³</span>:<br>' +
+          '<div class="ex-eq">(8 + 6.8305)(p₀ / p) = 13 &nbsp;⇒&nbsp; p / p₀ = 14.8305 / 13 = 1.14081</div>'
+      },
+      {
+        label: 'Step 4 — Part (b): Final Common Pressure & Compartment Volumes',
+        body:
+          'Compute the common equilibrium pressure <span class="math">p</span> and substitute back into <span class="math">V_L</span> and <span class="math">V_R</span>:<br>' +
+          '<div class="ex-eq">p = 1.14081 × 101.325 kPa = <strong>115.59 kPa ≈ 115.6 kPa</strong></div>' +
+          '<div class="ex-eq">V_L = 8 dm³ / 1.14081 = <strong>7.013 dm³ ≈ 7.01 dm³</strong></div>' +
+          '<div class="ex-eq">V_R = 13 dm³ − 7.013 dm³ = <strong>5.987 dm³ ≈ 5.99 dm³</strong></div>' +
+          '<span class="ex-box">(b) p = 115.6 kPa &nbsp;·&nbsp; V_L = 7.01 dm³ &nbsp;·&nbsp; V_R = 5.99 dm³</span>'
+      }
     ],
     answer: 'a) p_L = 101.3 kPa, p_R = 138.4 kPa · b) p = 115.6 kPa, V_L = 7.01 dm³, V_R = 5.99 dm³',
     verify: 'Check: final pressure (115.6 kPa) sits between 101.3 and 138.4 kPa, and the hot right side expands from 5.00 to 5.99 dm³!'

@@ -40,9 +40,35 @@ window.ALL_QUESTIONS.push(
     statement: 'A locomotive operates with an average useful power output of <strong>1.5 × 10⁶ W</strong>. How much diesel fuel does it consume per hour if the combustion of 1 kg of diesel releases <strong>4.7 × 10⁷ J</strong> and the locomotive utilizes <strong>15%</strong> of this energy?',
     givens: ['P_useful = 1.5 × 10⁶ W', 't = 1 h = 3600 s', 'L_diesel = 4.7 × 10⁷ J/kg', 'η = 0.15'],
     steps: [
-      { label: 'Step 1 — Useful mechanical work in 1 hour', body: '<span class="math">W_useful = P · t = 1.5×10<sup>6</sup> × 3600 = 5.4 × 10<sup>9</sup> J</span>.' },
-      { label: 'Step 2 — Total fuel combustion heat required', body: '<span class="math">Q_fuel = W_useful / η = 5.4×10<sup>9</sup> / 0.15 = 3.6 × 10<sup>10</sup> J</span>.' },
-      { label: 'Step 3 — Diesel mass per hour', body: '<span class="math">m = Q_fuel / L_diesel = 3.6×10<sup>10</sup> / (4.7×10<sup>7</sup>) = <strong>766 kg/h</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data & SI Unit Conversions',
+        body:
+          'Write every given parameter in consistent SI units (W = J/s, s, J/kg, dimensionless efficiency):<br>' +
+          '<div class="ex-sub">• Useful mechanical power output: <span class="math">P_useful = 1.5 × 10<sup>6</sup> W = 1.5 × 10<sup>6</sup> J/s</span><br>' +
+          '• Operating duration: <span class="math">t = 1 h = 3600 s</span><br>' +
+          '• Heating value (calorific value) of diesel: <span class="math">L_burn = 4.7 × 10<sup>7</sup> J/kg</span><br>' +
+          '• Thermal-to-mechanical efficiency: <span class="math">η = 15% = 0.15</span></div>'
+      },
+      {
+        label: 'Step 2 — Governing Equations & Symbolic Formula for Fuel Mass m',
+        body:
+          'Link power, efficiency, and combustion heat symbolically before plugging in numbers:<br>' +
+          '<div class="ex-eq">W_useful = P_useful · t &nbsp;&nbsp;and&nbsp;&nbsp; η = W_useful / Q_fuel &nbsp;⇒&nbsp; Q_fuel = W_useful / η</div>' +
+          'Combustion of mass <span class="math">m</span> of diesel releases total heat <span class="math">Q_fuel = m · L_burn</span>. Solving for <span class="math">m</span>:<br>' +
+          '<div class="ex-eq">m = Q_fuel / L_burn = (P_useful · t) / (η · L_burn)</div>' +
+          '<div class="ex-note"><strong>Exam Trap:</strong> Always <strong>divide</strong> useful energy by <span class="math">η</span> (never multiply!). Because efficiency is only 15%, the engine must burn <em>more</em> fuel (<span class="math">1/0.15 ≈ 6.67×</span> more chemical energy) than the useful work output.</div>'
+      },
+      {
+        label: 'Step 3 — Step-by-Step Numerical Substitution with Units',
+        body:
+          '1. Useful mechanical work delivered in 1 hour:<br>' +
+          '<div class="ex-eq">W_useful = (1.5 × 10<sup>6</sup> J/s)(3600 s) = 5.40 × 10<sup>9</sup> J = 5.40 GJ</div>' +
+          '2. Total chemical heat required from burning diesel:<br>' +
+          '<div class="ex-eq">Q_fuel = (5.40 × 10<sup>9</sup> J) / 0.15 = 3.60 × 10<sup>10</sup> J = 36.0 GJ</div>' +
+          '3. Required diesel mass per hour:<br>' +
+          '<div class="ex-eq">m = (3.60 × 10<sup>10</sup> J) / (4.7 × 10<sup>7</sup> J/kg) = 765.96 kg ≈ <strong>766 kg</strong></div>' +
+          '<span class="ex-box">m = 766 kg/h</span>'
+      }
     ],
     answer: 'm = 766 kg/h',
     verify: 'Check forward: 766 kg × 4.7×10⁷ J/kg × 0.15 / 3600 s = 1.50 MW.'
@@ -202,9 +228,38 @@ window.ALL_QUESTIONS.push(
     statement: 'A mixture consisting of <strong>20 kg of ice at 0 °C</strong> and <strong>15 kg of water at 0 °C</strong> is heated by adding steam at <strong>100 °C</strong>. How much steam must be added to obtain a final temperature of <strong>60 °C</strong>? Given <span class="math">c_w = 4200 J/(kg·K)</span>, <span class="math">L_f = 3.34×10<sup>5</sup> J/kg</span>, <span class="math">L_v = 2.25×10<sup>6</sup> J/kg</span>.',
     givens: ['m_ice = 20 kg (0 °C), m_w = 15 kg (0 °C)', 'T_final = 60 °C', 'Steam at 100 °C → water at 60 °C'],
     steps: [
-      { label: 'Step 1 — Total heat absorbed by ice + original water', body: 'Melt 20 kg ice: <span class="math">20 × 334 = 6,680 kJ</span>.<br>Warm all <span class="math">20 + 15 = 35 kg</span> of 0 °C water to 60 °C: <span class="math">35 × 4.2 × 60 = 8,820 kJ</span>.<br>Total absorbed: <span class="math">Q_abs = 6,680 + 8,820 = 15,500 kJ</span>.' },
-      { label: 'Step 2 — Heat released per kg of steam', body: 'Condense at 100 °C + cool condensed water 100 → 60 °C (<span class="math">ΔT = 40 °C</span>):<br><span class="math">q_steam = 2250 + 4.2 × 40 = 2,418 kJ/kg</span>.' },
-      { label: 'Step 3 — Solve for steam mass', body: '<span class="math">m_steam = 15,500 / 2,418 = <strong>6.41 kg</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data, Unit Standardization & Phase-Path Map',
+        body:
+          'Convert all constants to consistent <strong>kJ and kg</strong> units (cleanest for calorimetry exams):<br>' +
+          '<div class="ex-sub">• Cold side: <span class="math">m_ice = 20 kg</span> at <span class="math">0 °C</span> + <span class="math">m_w0 = 15 kg</span> liquid water at <span class="math">0 °C</span> → final water at <span class="math">T_f = 60 °C</span><br>' +
+          '• Hot side: unknown mass <span class="math">m_steam</span> of steam at <span class="math">100 °C</span> → condenses at <span class="math">100 °C</span> → cools to <span class="math">T_f = 60 °C</span><br>' +
+          '• Constants: <span class="math">c_w = 4.2 kJ/(kg·°C)</span>, <span class="math">L_f = 334 kJ/kg</span>, <span class="math">L_v = 2250 kJ/kg</span></div>' +
+          '<strong>Calorimetry Principle (Isolated System):</strong> <span class="math">Q_absorbed (cold) = Q_released (hot)</span>.'
+      },
+      {
+        label: 'Step 2 — Cold-Side Energy Ledger (Q_abs)',
+        body:
+          'Track every component warming to <span class="math">T_f = 60 °C</span>:<br>' +
+          '1. Melt the 20 kg of 0 °C ice into 0 °C liquid water (<span class="math">Q* = m_ice L_f</span>):<br>' +
+          '<div class="ex-eq">Q₁ = (20 kg)(334 kJ/kg) = 6,680 kJ</div>' +
+          '2. Warm <strong>ALL</strong> 0 °C liquid water — both melted ice AND original water (<span class="math">m_cold = 20 + 15 = 35 kg</span>) — from <span class="math">0 °C → 60 °C</span>:<br>' +
+          '<div class="ex-eq">Q₂ = (m_ice + m_w0) c_w (T_f − 0) = (35 kg)(4.2 kJ/(kg·°C))(60 °C) = 8,820 kJ</div>' +
+          'Sum for total heat absorbed:<br>' +
+          '<div class="ex-eq">Q_abs = Q₁ + Q₂ = 6,680 + 8,820 = <strong>15,500 kJ</strong></div>' +
+          '<div class="ex-note"><strong>Exam Trap:</strong> Do NOT forget to include the 15 kg of original 0 °C water in <span class="math">Q₂</span>! It doesn’t need melting heat, but it <em>does</em> warm from 0 °C to 60 °C.</div>'
+      },
+      {
+        label: 'Step 3 — Hot-Side Energy Ledger (Q_rel) & Steam Mass Balance',
+        body:
+          'Each kilogram of 100 °C steam releases heat in <strong>two stages</strong>:<br>' +
+          '1. Condensation at 100 °C: <span class="math">Q*_cond = m_steam L_v = 2250 m_steam kJ</span><br>' +
+          '2. Cooling the hot condensate from <span class="math">100 °C → 60 °C</span> (<span class="math">ΔT_cond = 40 °C</span>): <span class="math">Q_cool = m_steam c_w (100 − 60) = 168 m_steam kJ</span><br>' +
+          '<div class="ex-eq">Q_rel = m_steam (L_v + c_w ΔT_cond) = m_steam (2250 + 4.2 × 40) = 2,418 m_steam kJ</div>' +
+          'Equate <span class="math">Q_rel = Q_abs</span> and solve for <span class="math">m_steam</span>:<br>' +
+          '<div class="ex-eq">m_steam = Q_abs / (L_v + c_w ΔT_cond) = (15,500 kJ) / (2,418 kJ/kg) = <strong>6.410 kg</strong></div>' +
+          '<span class="ex-box">m_steam = 6.41 kg</span>'
+      }
     ],
     answer: 'm_steam = 6.41 kg',
     verify: 'Check forward: 6.4103 × 2418 = 15,500 kJ. Matches Sample Midterm Q2 logic identically.'
@@ -217,9 +272,43 @@ window.ALL_QUESTIONS.push(
     statement: 'Into <strong>20 kg of ice at −10 °C</strong>, <strong>100 kg of water at 100 °C</strong> is introduced.<br><strong>a)</strong> What will be the final equilibrium temperature?<br><strong>b)</strong> How much liquid water remains after equilibrium is established?',
     givens: ['m_ice = 20 kg at −10 °C (c_i = 2.1, L_f = 334 kJ/kg)', 'm_w = 100 kg at 100 °C (c_w = 4.2 kJ/(kg·°C))'],
     steps: [
-      { label: 'Step 1 — Milestone energy check at 0 °C', body: 'Heat needed to warm & melt all 20 kg ice to 0 °C water: <span class="math">Q_melt = 20(2.1×10 + 334) = 7,100 kJ</span>.<br>Heat available from 100 kg water cooling to 0 °C: <span class="math">Q_avail = 100 × 4.2 × 100 = 42,000 kJ ≫ 7,100 kJ</span>.<br>Conclusion: <strong>all ice melts</strong> and <span class="math">T_f > 0 °C</span>!' },
-      { label: 'Step 2 — Part (a): Solve for final temperature T_f', body: '<span class="math">7,100 + 20(4.2)T_f = 100(4.2)(100 − T_f)</span><br><span class="math">120(4.2)T_f = 42,000 − 7,100 = 34,900 ⇒ T_f = 34,900 / 504 = <strong>69.25 °C</strong></span>.' },
-      { label: 'Step 3 — Part (b): Final liquid water mass', body: 'All 20 kg of ice melted into water: <span class="math">m_liquid = 100 + 20 = <strong>120 kg</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data & Why You Must Run a 0 °C Milestone Check First',
+        body:
+          'List all given values in consistent <strong>kJ and kg</strong> units:<br>' +
+          '<div class="ex-sub">• Cold side (ice): <span class="math">m_i = 20 kg</span>, <span class="math">T_i = −10 °C</span>, <span class="math">c_i = 2.1 kJ/(kg·°C)</span>, <span class="math">L_f = 334 kJ/kg</span><br>' +
+          '• Hot side (boiling water): <span class="math">m_w = 100 kg</span>, <span class="math">T_w = 100 °C</span>, <span class="math">c_w = 4.2 kJ/(kg·°C)</span></div>' +
+          '<div class="ex-note"><strong>Exam Method (Milestone Check):</strong> When mixing ice and hot water, <em>never</em> blindly assume <span class="math">T_f > 0 °C</span>! First compare the energy required to melt all ice against the maximum energy the hot water can give while cooling to 0 °C.</div>'
+      },
+      {
+        label: 'Step 2 — Milestone Energy Check at 0 °C',
+        body:
+          '1. Heat required to warm 20 kg ice from <span class="math">−10 °C → 0 °C</span> and melt it completely at <span class="math">0 °C</span>:<br>' +
+          '<div class="ex-eq">Q_1 = m_i c_i (0 − (−10)) = (20)(2.1)(10) = 420 kJ</div>' +
+          '<div class="ex-eq">Q_2 = m_i L_f = (20)(334) = 6,680 kJ</div>' +
+          '<div class="ex-eq">Q_melt,tot = Q_1 + Q_2 = 420 + 6,680 = <strong>7,100 kJ</strong></div>' +
+          '2. Maximum heat available if all 100 kg of hot water cools from <span class="math">100 °C → 0 °C</span>:<br>' +
+          '<div class="ex-eq">Q_avail = m_w c_w (100 − 0) = (100)(4.2)(100) = <strong>42,000 kJ</strong></div>' +
+          'Since <span class="math">Q_avail (42,000 kJ) > Q_melt,tot (7,100 kJ)</span>, <strong>all 20 kg of ice melts completely</strong> and the final equilibrium temperature lies strictly in <span class="math">0 °C < T_f < 100 °C</span>.'
+      },
+      {
+        label: 'Step 3 — Part (a): Energy Balance & Final Equilibrium Temperature T_f',
+        body:
+          'Write the full heat balance <span class="math">Q_abs = Q_rel</span> including the 3rd cold stage (warming the 20 kg of melted water from <span class="math">0 °C → T_f</span>):<br>' +
+          '<div class="ex-eq">Q_melt,tot + m_i c_w (T_f − 0) = m_w c_w (100 − T_f)</div>' +
+          'Substitute numbers and group <span class="math">T_f</span> terms:<br>' +
+          '<div class="ex-eq">7,100 + (20)(4.2) T_f = (100)(4.2)(100 − T_f)</div>' +
+          '<div class="ex-eq">7,100 + 84 T_f = 42,000 − 420 T_f &nbsp;⇒&nbsp; (84 + 420) T_f = 42,000 − 7,100</div>' +
+          '<div class="ex-eq">504 T_f = 34,900 &nbsp;⇒&nbsp; T_f = 34,900 / 504 = <strong>69.246 °C ≈ 69.25 °C</strong></div>' +
+          '<span class="ex-box">(a) T_f = 69.25 °C</span>'
+      },
+      {
+        label: 'Step 4 — Part (b): Final Mass of Liquid Water',
+        body:
+          'Because the milestone check proved all 20 kg of ice melted and no water boiled (<span class="math">T_f = 69.25 °C < 100 °C</span>), total liquid water is simply the sum of both masses:<br>' +
+          '<div class="ex-eq">m_liquid = m_w + m_i = 100 kg + 20 kg = <strong>120 kg</strong></div>' +
+          '<span class="ex-box">(b) m_liquid = 120 kg (0 kg ice remaining)</span>'
+      }
     ],
     answer: 'a) T_f = 69.25 °C · b) 120 kg of liquid water (no ice remains)',
     verify: 'Check balance: Ice absorbs 7100 + 84(69.25) = 12,917 kJ; hot water releases 420(30.75) = 12,915 kJ. Exact!'

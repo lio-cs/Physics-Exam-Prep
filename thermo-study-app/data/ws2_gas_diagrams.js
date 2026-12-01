@@ -9,8 +9,35 @@ window.ALL_QUESTIONS.push(
     statement: 'What is the temperature of <strong>2 g of nitrogen</strong> (N₂) if its volume is <strong>820 cm³</strong> and its pressure is <strong>202.6 kPa</strong>?',
     givens: ['m = 2 g, M(N₂) = 28 g/mol', 'V = 820 cm³ = 8.20 × 10⁻⁴ m³', 'p = 202.6 kPa = 2.026 × 10⁵ Pa', 'R = 8.314 J/(mol·K)'],
     steps: [
-      { label: 'Step 1 — Number of moles n', body: '<span class="math">n = m / M = 2 / 28 = 0.07143 mol</span>.' },
-      { label: 'Step 2 — Solve ideal gas law for T', body: '<span class="math">T = pV / (nR) = (2.026×10<sup>5</sup> × 8.20×10<sup>−4</sup>) / (0.07143 × 8.314) = 166.13 / 0.5939 = <strong>279.75 K ≈ 6.6 °C</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data & Mandatory SI Unit Conversions',
+        body:
+          'When using <span class="math">R = 8.314 J/(mol·K)</span> inside the ideal gas law, EVERY quantity must be converted to strict SI (Pa, m³, mol, K):<br>' +
+          '<div class="ex-sub">• Mass of nitrogen gas: <span class="math">m = 2 g</span><br>' +
+          '• Molar mass of <strong>diatomic</strong> nitrogen (<span class="math">N₂</span>): <span class="math">M = 2 × 14 = 28 g/mol</span> (note: <span class="math">m/M</span> works in <span class="math">g / (g/mol) = mol</span> directly!)<br>' +
+          '• Volume: <span class="math">V = 820 cm³ = 820 × 10<sup>−6</sup> m³ = 8.20 × 10<sup>−4</sup> m³</span><br>' +
+          '• Pressure: <span class="math">p = 202.6 kPa = 202.6 × 10<sup>3</sup> Pa = 2.026 × 10<sup>5</sup> Pa</span><br>' +
+          '• Universal gas constant: <span class="math">R = 8.314 J/(mol·K)</span></div>' +
+          '<div class="ex-note"><strong>Exam Trap #1 & #2:</strong> (1) Nitrogen gas is <strong>N₂</strong> (<span class="math">28 g/mol</span>), NOT atomic N (<span class="math">14 g/mol</span>). (2) Remember <span class="math">1 cm³ = 10<sup>−6</sup> m³</span> (NOT <span class="math">10<sup>−2</sup></span> or <span class="math">10<sup>−3</sup></span>!).</div>'
+      },
+      {
+        label: 'Step 2 — Governing Equation & Symbolic Rearrangement',
+        body:
+          'Write the ideal gas equation of state and isolate <span class="math">T</span> symbolically before substituting numbers:<br>' +
+          '<div class="ex-eq">p V = n R T = (m / M) R T &nbsp;⇒&nbsp; T = (p · V · M) / (m · R)</div>'
+      },
+      {
+        label: 'Step 3 — Step-by-Step Numerical Substitution & Unit Verification',
+        body:
+          '1. Compute number of moles <span class="math">n = m / M</span>:<br>' +
+          '<div class="ex-eq">n = (2 g) / (28 g/mol) = 1/14 mol = 0.071429 mol</div>' +
+          '2. Compute numerator <span class="math">p V</span> (units: <span class="math">Pa · m³ = (N/m²)·m³ = N·m = J</span>):<br>' +
+          '<div class="ex-eq">p V = (2.026 × 10<sup>5</sup> Pa)(8.20 × 10<sup>−4</sup> m³) = 166.132 J</div>' +
+          '3. Compute denominator <span class="math">n R</span> (units: <span class="math">mol · J/(mol·K) = J/K</span>) and divide:<br>' +
+          '<div class="ex-eq">T = (166.132 J) / [(0.071429 mol)(8.314 J/(mol·K))] = 166.132 / 0.59386 K = <strong>279.75 K</strong></div>' +
+          'Convert to Celsius as a bonus check: <span class="math">t = 279.75 − 273.15 = <strong>6.6 °C</strong></span>.<br>' +
+          '<span class="ex-box">T = 279.8 K (6.6 °C)</span>'
+      }
     ],
     answer: 'T = 279.8 K (6.6 °C)',
     verify: 'Check with 2 atm ≈ 202.6 kPa: 1/14 mol at STP occupies 22.4/14 = 1.60 L; at 2 atm it occupies ~0.80 L (800 cm³). Since V = 820 cm³ is slightly larger, T should be slightly above 273 K → 280 K!'
@@ -23,8 +50,31 @@ window.ALL_QUESTIONS.push(
     statement: 'What is the density of <strong>carbon dioxide</strong> (CO₂) at a temperature of <strong>20 °C</strong> and a pressure of <strong>100 kPa</strong>?',
     givens: ['M(CO₂) = 12 + 2×16 = 44 g/mol = 0.044 kg/mol', 'T = 20 + 273.15 = 293.15 K', 'p = 100 kPa = 10⁵ Pa'],
     steps: [
-      { label: 'Step 1 — Density form of ideal gas law', body: '<span class="math">pV = (m/M)RT ⇒ ρ = m/V = pM / (RT)</span>.' },
-      { label: 'Step 2 — Substitute SI values', body: '<span class="math">ρ = (10<sup>5</sup> × 0.044) / (8.314 × 293.15) = 4400 / 2437.25 = <strong>1.805 kg/m³</strong></span> (1.81 g/dm³).' }
+      {
+        label: 'Step 1 — Given Data, Molar Mass of CO₂ & SI Conversions',
+        body:
+          'Convert all parameters to consistent SI units (kg/mol, Pa, K):<br>' +
+          '<div class="ex-sub">• Molar mass of carbon dioxide (<span class="math">CO₂</span>): <span class="math">M = 12 + 2(16) = 44 g/mol = <strong>0.044 kg/mol</strong></span><br>' +
+          '• Pressure: <span class="math">p = 100 kPa = 1.00 × 10<sup>5</sup> Pa</span><br>' +
+          '• Absolute temperature: <span class="math">T = 20 °C + 273.15 = 293.15 K</span> <i>(293 K with 273 offset)</i><br>' +
+          '• Universal gas constant: <span class="math">R = 8.314 J/(mol·K)</span></div>' +
+          '<div class="ex-note"><strong>Exam Trap:</strong> Because <span class="math">R</span> is in Joules (<span class="math">kg·m²/s²</span>), you MUST convert <span class="math">M = 44 g/mol</span> to <span class="math">0.044 kg/mol</span> to obtain density directly in <span class="math">kg/m³</span>! (If you leave <span class="math">M = 44 g/mol</span>, the result comes out in <span class="math">g/m³</span>, i.e., 1000× larger.)</div>'
+      },
+      {
+        label: 'Step 2 — Derive the Ideal-Gas Density Equation Symbolically',
+        body:
+          'Start from the ideal gas law and divide both sides by volume <span class="math">V</span> to form density <span class="math">ρ = m / V</span>:<br>' +
+          '<div class="ex-eq">p V = (m / M) R T &nbsp;⇒&nbsp; p M = (m / V) R T = ρ R T &nbsp;⇒&nbsp; <strong>ρ = (p · M) / (R · T)</strong></div>'
+      },
+      {
+        label: 'Step 3 — Numerical Substitution with Unit Cancellation',
+        body:
+          'Substitute SI values:<br>' +
+          '<div class="ex-eq">ρ = [(1.00 × 10<sup>5</sup> Pa)(0.044 kg/mol)] / [(8.314 J/(mol·K))(293.15 K)]</div>' +
+          '<div class="ex-eq">ρ = (4,400 Pa·kg/mol) / (2,437.25 J/mol) = <strong>1.8053 kg/m³ ≈ 1.805 kg/m³</strong></div>' +
+          'Unit check: <span class="math">(Pa·kg/mol)/(J/mol) = (N/m² · kg)/(N·m) = kg/m³</span> (and <span class="math">1.805 kg/m³ = 1.805 g/dm³ = 1.805 g/L</span>).<br>' +
+          '<span class="ex-box">ρ = 1.805 kg/m³ (1.81 g/L)</span>'
+      }
     ],
     answer: 'ρ = 1.805 kg/m³ (1.81 g/L)',
     verify: 'CO₂ (M = 44) is ~1.52× denser than air (M ≈ 29, ρ ≈ 1.19 kg/m³): 1.52 × 1.19 = 1.81 kg/m³!'
@@ -51,8 +101,33 @@ window.ALL_QUESTIONS.push(
     statement: 'A gas at <strong>400 K</strong>, <span class="math">10<sup>5</sup> Pa</span>, and <strong>2 dm³</strong> is first compressed isothermally to volume <span class="math">V₂</span>, then cooled to <strong>200 K</strong> at constant pressure, and finally expanded isothermally at 200 K until its volume reaches <strong>1 dm³</strong>. Determine the final pressure.',
     givens: ['Initial: T₁ = 400 K, p₁ = 10⁵ Pa, V₁ = 2 dm³', 'Final: T_f = 200 K, V_f = 1 dm³', 'n = const'],
     steps: [
-      { label: 'Step 1 — Recognize state-function shortcut', body: 'No matter what path or unknown intermediate volume <span class="math">V₂</span> the gas passes through, for fixed mass <span class="math">p₁V₁ / T₁ = p_f V_f / T_f</span>.' },
-      { label: 'Step 2 — Solve for p_f', body: '<span class="math">p_f = p₁ · (V₁ / V_f) · (T_f / T₁) = 10<sup>5</sup> × (2 / 1) × (200 / 400) = <strong>10<sup>5</sup> Pa</strong></span>.' }
+      {
+        label: 'Step 1 — Identify Initial State, Final State & Fixed-Mass Condition',
+        body:
+          'List the initial (state 1) and final (state 4) parameters explicitly:<br>' +
+          '<div class="ex-sub">• Initial state 1: <span class="math">T₁ = 400 K</span>, <span class="math">p₁ = 10<sup>5</sup> Pa</span>, <span class="math">V₁ = 2 dm³</span><br>' +
+          '• Final state 4: <span class="math">T_f = 200 K</span>, <span class="math">V_f = 1 dm³</span>, <span class="math">p_f = ?</span><br>' +
+          '• Fixed gas amount: <span class="math">n = const</span> throughout all three stages.</div>' +
+          '<strong>Key Physical Principle (State Function):</strong> For a closed ideal gas (<span class="math">n = const</span>), the quantity <span class="math">pV / T = nR</span> depends <em>only</em> on the state, NOT on the path taken or any unknown intermediate volume <span class="math">V₂</span>!'
+      },
+      {
+        label: 'Step 2 — Governing Equation & Symbolic Formula for p_f',
+        body:
+          'Equate the combined gas law directly between the initial and final states:<br>' +
+          '<div class="ex-eq">p₁ V₁ / T₁ = p_f V_f / T_f &nbsp;⇒&nbsp; p_f = p₁ · (V₁ / V_f) · (T_f / T₁)</div>' +
+          '<div class="ex-note"><strong>Why cm³ / dm³ don’t need converting here:</strong> Because <span class="math">V₁ / V_f</span> is a pure ratio, <span class="math">dm³</span> cancels cleanly — as long as BOTH volumes use the same unit and BOTH temperatures are in <strong>Kelvin</strong>!</div>'
+      },
+      {
+        label: 'Step 3 — Numerical Substitution & Intermediate-Path Verification',
+        body:
+          'Substitute the initial and final values:<br>' +
+          '<div class="ex-eq">p_f = (10<sup>5</sup> Pa) × (2 dm³ / 1 dm³) × (200 K / 400 K) = 10<sup>5</sup> Pa × 2 × (1/2) = <strong>10<sup>5</sup> Pa</strong></div>' +
+          '<span class="ex-box">p_f = 10⁵ Pa (100 kPa)</span>' +
+          '<div class="ex-sub"><strong>Leg-by-leg algebra proof that V₂ cancels:</strong><br>' +
+          '• 1→2 (I.T. at 400 K): <span class="math">p₂ = p₁(2/V₂)</span><br>' +
+          '• 2→3 (I.B. cooling 400→200 K): <span class="math">V₃ = V₂(200/400) = V₂/2</span>, <span class="math">p₃ = p₂</span><br>' +
+          '• 3→4 (I.T. at 200 K to 1 dm³): <span class="math">p_f = p₃(V₃/1) = p₁(2/V₂)(V₂/2) = p₁ = 10<sup>5</sup> Pa</span> ✓</div>'
+      }
     ],
     answer: 'p_final = 10⁵ Pa (100 kPa)',
     verify: 'Step-by-step check: p₂ = 10⁵(2/V₂); cooling at const p halves V to V₃ = V₂/2; final isotherm gives p_f = p₂(V₃/1) = 10⁵(2/V₂)(V₂/2) = 10⁵ Pa. V₂ cancels!'
@@ -251,8 +326,29 @@ window.ALL_QUESTIONS.push(
     statement: 'Two rigid containers of different volumes (<span class="math">V₁ < V₂</span>) contain <strong>equal masses of the same gas</strong>. Plot and compare the pressure as a function of temperature <span class="math">p(T)</span> for both containers.',
     givens: ['Equal mass m and same gas → equal moles n', 'Rigid volumes V₁ < V₂'],
     steps: [
-      { label: 'Step 1 — Write p as a function of T', body: 'From <span class="math">pV = nRT</span>: <span class="math">p(T) = (nR / V) · T</span>. Both graphs are straight lines extrapolating through the absolute-zero origin <span class="math">(0 K, 0 Pa)</span>.' },
-      { label: 'Step 2 — Compare slopes', body: 'Slope is <span class="math">k = nR / V</span>. Since <span class="math">V₁ < V₂</span>, we have <span class="math">k₁ > k₂</span>: the smaller container lies <strong>above</strong> (steeper than) the larger container at every temperature.' }
+      {
+        label: 'Step 1 — Given Conditions & Governing Equation for an Isochore',
+        body:
+          'List what is shared vs. what differs between the two rigid containers:<br>' +
+          '<div class="ex-sub">• Equal mass (<span class="math">m₁ = m₂ = m</span>) of the same gas (<span class="math">M₁ = M₂ = M</span>) ⇒ equal moles <span class="math">n₁ = n₂ = n</span>.<br>' +
+          '• Rigid containers (<span class="math">V = const</span> for each): <span class="math">V₁ < V₂</span>.</div>' +
+          'Solve the ideal gas law <span class="math">pV = nRT</span> explicitly for <span class="math">p</span> as a function of absolute temperature <span class="math">T</span> (in Kelvin):<br>' +
+          '<div class="ex-eq">p(T) = (n R / V) · T = k · T, &nbsp;&nbsp; where slope k = n R / V = const</div>'
+      },
+      {
+        label: 'Step 2 — Shape of the Graph & Absolute-Zero Origin Rule',
+        body:
+          'Because <span class="math">p</span> is directly proportional to Kelvin temperature <span class="math">T</span> (Gay-Lussac’s isochoric law), each container’s <span class="math">p(T)</span> curve is a <strong>straight ray starting from the origin <span class="math">(T = 0 K, p = 0 Pa)</span></strong>.<br>' +
+          '<div class="ex-note"><strong>Exam Drawing Convention:</strong> Draw a <em>dashed</em> segment near the origin <span class="math">(0, 0)</span> (real gases liquefy before 0 K) and a <em>solid</em> straight line in the ideal-gas region!</div>'
+      },
+      {
+        label: 'Step 3 — Compare Slopes of V₁ and V₂ (Isochore Ray-Fan Rule)',
+        body:
+          'Compare the slopes <span class="math">k₁ = nR / V₁</span> and <span class="math">k₂ = nR / V₂</span>:<br>' +
+          '<div class="ex-eq">V₁ < V₂ &nbsp;⇒&nbsp; 1 / V₁ > 1 / V₂ &nbsp;⇒&nbsp; k₁ > k₂ &nbsp;⇒&nbsp; p₁(T) > p₂(T) at every T > 0</div>' +
+          'Therefore, on the <span class="math">p–T</span> plane, the smaller container (<span class="math">V₁</span>) is the <strong>steeper, upper ray</strong>, while the larger container (<span class="math">V₂</span>) is the <strong>shallower, lower ray</strong>.<br>' +
+          '<span class="ex-box">Two straight origin-rays on p–T: V₁ (smaller) lies ABOVE V₂ (larger), slope k = nR/V</span>'
+      }
     ],
     answer: 'Two straight rays from origin (0 K, 0 Pa); smaller volume V₁ has the steeper slope (p ∝ T/V).',
     verify: 'Check at any fixed T: smaller volume compresses the same mass to higher pressure, so line 1 must be higher!'
@@ -281,10 +377,49 @@ window.ALL_QUESTIONS.push(
     diagram: 'assets/ws2_20.svg',
     givens: ['Left (V–T): 1(T₀,V₀) → 2(2T₀,2V₀) → 3(T₀,2V₀) → 1', 'Right (p–T): 1(T₀,p₀) → 2(3T₀,3p₀) → 3(3T₀,p₀) → 1'],
     steps: [
-      { label: 'Step 1 — Left figure (V–T) State Table', body: '1→2 passes through origin (<strong>Isobaric</strong> at <span class="math">p₀</span>, V doubles); 2→3 is horizontal (<strong>Isochoric</strong> at <span class="math">2V₀</span>, T halves ⇒ <span class="math">p₃ = p₀/2</span>); 3→1 is vertical (<strong>Isothermal</strong> at <span class="math">T₀</span>).<br>Table: <span class="math">1:(p₀, V₀, T₀)</span>, <span class="math">2:(p₀, 2V₀, 2T₀)</span>, <span class="math">3:(p₀/2, 2V₀, T₀)</span>.' },
-      { label: 'Step 2 — Left figure mapped onto p–V', body: '1→2: horizontal right at <span class="math">p₀</span> (<span class="math">V₀ → 2V₀</span>); 2→3: vertical down at <span class="math">2V₀</span> (<span class="math">p₀ → p₀/2</span>); 3→1: upward-left <strong>hyperbola</strong> (<span class="math">T₀</span>) back to <span class="math">(V₀, p₀)</span>.' },
-      { label: 'Step 3 — Right figure (p–T) State Table', body: '1→2 passes through origin (<strong>Isochoric</strong> at <span class="math">V₀</span>, T & p triple); 2→3 is vertical (<strong>Isothermal</strong> at <span class="math">3T₀</span>, p drops 3× ⇒ <span class="math">V₃ = 3V₀</span>); 3→1 is horizontal (<strong>Isobaric</strong> at <span class="math">p₀</span>).<br>Table: <span class="math">1:(p₀, V₀, T₀)</span>, <span class="math">2:(3p₀, V₀, 3T₀)</span>, <span class="math">3:(p₀, 3V₀, 3T₀)</span>.' },
-      { label: 'Step 4 — Right figure mapped onto p–V', body: '1→2: vertical up at <span class="math">V₀</span> (<span class="math">p₀ → 3p₀</span>); 2→3: downward-right <strong>hyperbola</strong> (<span class="math">3T₀</span>) from <span class="math">(V₀, 3p₀)</span> to <span class="math">(3V₀, p₀)</span>; 3→1: horizontal left at <span class="math">p₀</span> back to <span class="math">V₀</span>.' }
+      {
+        label: 'Step 1 — Left Cycle (V–T): Identify Branches & Build the Week 12 State Table',
+        body:
+          'Assign reference state 1 as <span class="math">(p₀, V₀, T₀)</span>. Read each branch directly off the <span class="math">V–T</span> graph using <span class="math">pV/T = p₀V₀/T₀</span>:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2</strong>: Straight ray passing through origin <span class="math">(0, 0)</span> ⇒ <strong>Isobaric (I.B.)</strong> at <span class="math">p = p₀</span>; <span class="math">T: T₀ → 2T₀</span> and <span class="math">V: V₀ → 2V₀</span>.<br>' +
+          '• <strong>2 → 3</strong>: Horizontal line at <span class="math">V = 2V₀</span> ⇒ <strong>Isochoric (I.C.)</strong> cooling (<span class="math">T: 2T₀ → T₀</span>), so <span class="math">p</span> halves: <span class="math">p₃ = p₀ / 2</span>.<br>' +
+          '• <strong>3 → 1</strong>: Vertical line at <span class="math">T = T₀</span> ⇒ <strong>Isothermal (I.T.)</strong> compression (<span class="math">V: 2V₀ → V₀</span>), so <span class="math">p</span> doubles back to <span class="math">p₀</span>.</div>' +
+          '<table class="ex-tbl"><thead><tr><th>State</th><th>p</th><th>V</th><th>T</th><th>Check pV/T</th></tr></thead><tbody>' +
+          '<tr><td><strong>1</strong></td><td>p₀</td><td>V₀</td><td>T₀</td><td>p₀V₀/T₀ ✓</td></tr>' +
+          '<tr><td><strong>2</strong></td><td>p₀</td><td>2V₀</td><td>2T₀</td><td>p₀(2V₀)/(2T₀) ✓</td></tr>' +
+          '<tr><td><strong>3</strong></td><td>p₀/2</td><td>2V₀</td><td>T₀</td><td>(p₀/2)(2V₀)/T₀ ✓</td></tr></tbody></table>'
+      },
+      {
+        label: 'Step 2 — Left Cycle Mapped onto the p–V Diagram',
+        body:
+          'Plot vertices <span class="math">1(V₀, p₀)</span>, <span class="math">2(2V₀, p₀)</span>, <span class="math">3(2V₀, p₀/2)</span> and connect with exact process shapes:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2 (I.B.):</strong> Horizontal line moving <em>right</em> at <span class="math">p = p₀</span> from <span class="math">V₀</span> to <span class="math">2V₀</span>.<br>' +
+          '• <strong>2 → 3 (I.C.):</strong> Vertical line moving <em>down</em> at <span class="math">V = 2V₀</span> from <span class="math">p₀</span> to <span class="math">p₀/2</span>.<br>' +
+          '• <strong>3 → 1 (I.T. at T₀):</strong> Concave-up <strong>hyperbola</strong> (<span class="math">pV = p₀V₀</span>) curving <em>up-left</em> from <span class="math">(2V₀, p₀/2)</span> back to <span class="math">(V₀, p₀)</span>.</div>' +
+          '<span class="ex-box">Left on p–V: Horizontal right (I.B.) → Vertical down (I.C.) → Hyperbola up-left (I.T.)</span>'
+      },
+      {
+        label: 'Step 3 — Right Cycle (p–T): Identify Branches & Build the Week 12 State Table',
+        body:
+          'Assign reference state 1 as <span class="math">(p₀, V₀, T₀)</span> and step clockwise around the <span class="math">p–T</span> triangle:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2</strong>: Straight ray aimed at origin <span class="math">(0, 0)</span> ⇒ <strong>Isochoric (I.C.)</strong> at <span class="math">V = V₀</span>; <span class="math">T</span> and <span class="math">p</span> both triple (<span class="math">3T₀, 3p₀</span>).<br>' +
+          '• <strong>2 → 3</strong>: Vertical line at <span class="math">T = 3T₀</span> ⇒ <strong>Isothermal (I.T.)</strong> expansion (<span class="math">p: 3p₀ → p₀</span>), so <span class="math">V</span> triples to <span class="math">3V₀</span>.<br>' +
+          '• <strong>3 → 1</strong>: Horizontal line at <span class="math">p = p₀</span> ⇒ <strong>Isobaric (I.B.)</strong> cooling (<span class="math">T: 3T₀ → T₀</span>), so <span class="math">V</span> contracts back to <span class="math">V₀</span>.</div>' +
+          '<table class="ex-tbl"><thead><tr><th>State</th><th>p</th><th>V</th><th>T</th><th>Check pV/T</th></tr></thead><tbody>' +
+          '<tr><td><strong>1</strong></td><td>p₀</td><td>V₀</td><td>T₀</td><td>p₀V₀/T₀ ✓</td></tr>' +
+          '<tr><td><strong>2</strong></td><td>3p₀</td><td>V₀</td><td>3T₀</td><td>(3p₀)V₀/(3T₀) ✓</td></tr>' +
+          '<tr><td><strong>3</strong></td><td>p₀</td><td>3V₀</td><td>3T₀</td><td>p₀(3V₀)/(3T₀) ✓</td></tr></tbody></table>'
+      },
+      {
+        label: 'Step 4 — Right Cycle Mapped onto the p–V Diagram',
+        body:
+          'Plot vertices <span class="math">1(V₀, p₀)</span>, <span class="math">2(V₀, 3p₀)</span>, <span class="math">3(3V₀, p₀)</span> with arrows:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2 (I.C.):</strong> Vertical line moving <em>up</em> at <span class="math">V = V₀</span> from <span class="math">p₀</span> to <span class="math">3p₀</span>.<br>' +
+          '• <strong>2 → 3 (I.T. at 3T₀):</strong> Concave-up <strong>hyperbola</strong> (<span class="math">pV = 3p₀V₀</span>) curving <em>down-right</em> from <span class="math">(V₀, 3p₀)</span> to <span class="math">(3V₀, p₀)</span>.<br>' +
+          '• <strong>3 → 1 (I.B.):</strong> Horizontal line moving <em>left</em> at <span class="math">p = p₀</span> from <span class="math">3V₀</span> back to <span class="math">V₀</span>.</div>' +
+          '<span class="ex-box">Right on p–V: Vertical up (I.C.) → Hyperbola down-right (I.T.) → Horizontal left (I.B.)</span>' +
+          '<div class="ex-note"><strong>Exam Grader Rule:</strong> Always label EVERY axis tick (<span class="math">p₀, 3p₀, V₀, 3V₀</span>), vertex number (1, 2, 3), and direction arrow — unlabeled curves lose half the points!</div>'
+      }
     ],
     answer: 'Left: horizontal right (I.B.), vertical down (I.C.), hyperbola up-left (I.T.) · Right: vertical up (I.C.), hyperbola down-right (I.T.), horizontal left (I.B.)',
     verify: 'Matches Week 12.pdf pp. 3–5! Every vertex satisfies pV/T = p₀V₀/T₀.'
@@ -297,9 +432,37 @@ window.ALL_QUESTIONS.push(
     statement: 'The V–T diagram shows a 4-state process <span class="math">1 → 2 → 3 → 4</span> where states 1 & 3 lie on one origin-ray and states 2 & 4 lie on a steeper origin-ray (3× slope). Sketch the corresponding processes on <strong>p–V</strong> and <strong>p–T</strong> diagrams.',
     givens: ['1→2: I.T. (T₁ = T₀, V: V₀ → 3V₀)', '2→3: I.C. (V = 3V₀, T: T₀ → 3T₀)', '3→4: I.T. (T = 3T₀, V: 3V₀ → 9V₀)'],
     steps: [
-      { label: 'Step 1 — Complete the Week 12 State Table', body: 'Assign state 2 pressure <span class="math">p₀</span>: <span class="math">1:(3p₀, V₀, T₀)</span> → <span class="math">2:(p₀, 3V₀, T₀)</span> → <span class="math">3:(3p₀, 3V₀, 3T₀)</span> → <span class="math">4:(p₀, 9V₀, 3T₀)</span>.' },
-      { label: 'Step 2 — Plot on p–V diagram', body: '1→2: isotherm <span class="math">T₀</span> hyperbola from <span class="math">(V₀, 3p₀)</span> to <span class="math">(3V₀, p₀)</span>; 2→3: vertical line up at <span class="math">3V₀</span> from <span class="math">p₀</span> to <span class="math">3p₀</span>; 3→4: higher isotherm <span class="math">3T₀</span> hyperbola from <span class="math">(3V₀, 3p₀)</span> to <span class="math">(9V₀, p₀)</span>.' },
-      { label: 'Step 3 — Plot on p–T diagram', body: '1→2: vertical line down at <span class="math">T₀</span> from <span class="math">3p₀</span> to <span class="math">p₀</span>; 2→3: straight ray aimed at origin from <span class="math">(T₀, p₀)</span> to <span class="math">(3T₀, 3p₀)</span>; 3→4: vertical line down at <span class="math">3T₀</span> from <span class="math">3p₀</span> to <span class="math">p₀</span> (a clean “N”-like zigzag!).' }
+      {
+        label: 'Step 1 — Decode the Two Origin-Rays & Build the 4-State Table',
+        body:
+          'On a <span class="math">V–T</span> diagram, any straight ray from the origin is an <strong>isobar</strong> with slope <span class="math">V/T = nR/p</span>. Because the upper ray (states 2 & 4) has <strong>3× the slope</strong> of the lower ray (states 1 & 3), its pressure is <strong>3× smaller</strong>:<br>' +
+          '<div class="ex-eq">p₂ = p₄ = p₀ &nbsp;&nbsp;and&nbsp;&nbsp; p₁ = p₃ = 3 p₀</div>' +
+          'Step through each branch using <span class="math">pV/T = 3p₀V₀/T₀ = const</span>:<br>' +
+          '<table class="ex-tbl"><thead><tr><th>State</th><th>Process Leading Here</th><th>p</th><th>V</th><th>T</th><th>Check pV/T</th></tr></thead><tbody>' +
+          '<tr><td><strong>1</strong></td><td>Starting state</td><td>3p₀</td><td>V₀</td><td>T₀</td><td>3p₀V₀/T₀ ✓</td></tr>' +
+          '<tr><td><strong>2</strong></td><td>1→2: I.T. (T₀), V triples</td><td>p₀</td><td>3V₀</td><td>T₀</td><td>3p₀V₀/T₀ ✓</td></tr>' +
+          '<tr><td><strong>3</strong></td><td>2→3: I.C. (3V₀), T triples</td><td>3p₀</td><td>3V₀</td><td>3T₀</td><td>3p₀V₀/T₀ ✓</td></tr>' +
+          '<tr><td><strong>4</strong></td><td>3→4: I.T. (3T₀), V triples</td><td>p₀</td><td>9V₀</td><td>3T₀</td><td>3p₀V₀/T₀ ✓</td></tr></tbody></table>'
+      },
+      {
+        label: 'Step 2 — Plot All 3 Branches onto the p–V Diagram',
+        body:
+          'Mark pressure ticks <span class="math">p₀, 3p₀</span> on the vertical axis and volume ticks <span class="math">V₀, 3V₀, 9V₀</span> on the horizontal axis:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2 (I.T. at T₀):</strong> Downward-right <strong>hyperbola</strong> (<span class="math">pV = 3p₀V₀</span>) from <span class="math">(V₀, 3p₀)</span> to <span class="math">(3V₀, p₀)</span>.<br>' +
+          '• <strong>2 → 3 (I.C. at 3V₀):</strong> Vertical line straight <em>up</em> at <span class="math">V = 3V₀</span> from <span class="math">p₀</span> to <span class="math">3p₀</span>.<br>' +
+          '• <strong>3 → 4 (I.T. at 3T₀):</strong> Higher downward-right <strong>hyperbola</strong> (<span class="math">pV = 9p₀V₀</span>) from <span class="math">(3V₀, 3p₀)</span> to <span class="math">(9V₀, p₀)</span>.</div>' +
+          '<span class="ex-box">p–V shape: Hyperbola (1→2) → Vertical up (2→3) → Higher hyperbola (3→4)</span>'
+      },
+      {
+        label: 'Step 3 — Plot All 3 Branches onto the p–T Diagram',
+        body:
+          'Mark temperature ticks <span class="math">T₀, 3T₀</span> on the horizontal axis and pressure ticks <span class="math">p₀, 3p₀</span> on the vertical axis:<br>' +
+          '<div class="ex-sub">• <strong>1 → 2 (I.T. at T₀):</strong> Vertical line straight <em>down</em> at <span class="math">T = T₀</span> from <span class="math">3p₀</span> to <span class="math">p₀</span>.<br>' +
+          '• <strong>2 → 3 (I.C. at 3V₀):</strong> Straight slanted line <strong>aimed directly at the origin (0, 0)</strong> from <span class="math">(T₀, p₀)</span> up-right to <span class="math">(3T₀, 3p₀)</span> — draw a dashed guide line to the origin!<br>' +
+          '• <strong>3 → 4 (I.T. at 3T₀):</strong> Vertical line straight <em>down</em> at <span class="math">T = 3T₀</span> from <span class="math">3p₀</span> to <span class="math">p₀</span>.</div>' +
+          '<span class="ex-box">p–T shape: Clean “N”-shaped zigzag — down at T₀, origin-ray up-right, down at 3T₀</span>' +
+          '<div class="ex-note"><strong>Exam Grader Tip:</strong> Always draw the <em>dashed</em> extension from <span class="math">(T₀, p₀)</span> back to <span class="math">(0, 0)</span> on <span class="math">p–T</span> to prove visually that leg <span class="math">2 → 3</span> is truly isochoric!</div>'
+      }
     ],
     answer: 'States: 1(3p₀,V₀,T₀) → 2(p₀,3V₀,T₀) → 3(3p₀,3V₀,3T₀) → 4(p₀,9V₀,3T₀)',
     verify: 'Exact match with Week 12.pdf p. 6! Check pV/T = 3p₀V₀/T₀ at all 4 states.'
@@ -329,8 +492,24 @@ window.ALL_QUESTIONS.push(
     diagram: 'assets/ws2_23.svg',
     givens: ['Closed circle in first quadrant of V–T plane', 'p = nR / (V/T) = nR / slope'],
     steps: [
-      { label: 'Step 1 — Relate pressure to ray slope from the origin', body: 'Every constant-pressure line satisfies <span class="math">V = (nR/p)T</span> — a straight ray through <span class="math">(0, 0)</span> with slope <span class="math">m = nR/p</span>. Therefore <span class="math">p ∝ 1 / slope</span>.' },
-      { label: 'Step 2 — Draw the two tangent rays from the origin to the circle', body: '• The <strong>upper-left tangent point</strong> has the <em>largest</em> slope <span class="math">V/T</span> ⇒ <strong>minimum pressure <span class="math">p_min</span></strong>.<br>• The <strong>lower-right tangent point</strong> has the <em>smallest</em> slope <span class="math">V/T</span> ⇒ <strong>maximum pressure <span class="math">p_max</span></strong>.' }
+      {
+        label: 'Step 1 — Express Pressure Using the Isobar Ray-Fan Equation on V–T',
+        body:
+          'Write the ideal gas law <span class="math">pV = nRT</span> in slope–intercept form on the <span class="math">V–T</span> plane (vertical axis <span class="math">V</span>, horizontal axis <span class="math">T</span>):<br>' +
+          '<div class="ex-eq">V = (n R / p) · T = m · T, &nbsp;&nbsp; where ray slope m = V / T = n R / p</div>' +
+          'Solve explicitly for pressure <span class="math">p</span> in terms of the geometric slope <span class="math">m = tan θ</span> of a straight ray drawn from the origin <span class="math">(0, 0)</span> to any state <span class="math">(T, V)</span> on the circle:<br>' +
+          '<div class="ex-eq">p = n R / (V / T) = n R / tan θ</div>' +
+          '<strong>Key Inverse Rule:</strong> Larger ray angle <span class="math">θ</span> (steeper ray) ⇒ <em>smaller</em> pressure <span class="math">p</span>. Smaller ray angle <span class="math">θ</span> (shallower ray) ⇒ <em>larger</em> pressure <span class="math">p</span>!'
+      },
+      {
+        label: 'Step 2 — Geometric Construction: Draw the Two Tangent Rays from the Origin',
+        body:
+          'Sweep a ruler pivoted at the origin <span class="math">(0, 0)</span> across the circular process:<br>' +
+          '<div class="ex-sub">• <strong>Steepest ray touching the circle</strong> (largest <span class="math">tan θ = V/T</span>): tangent to the <strong>upper-left</strong> rim of the circle ⇒ <strong>minimum pressure <span class="math">p_min</span></strong>.<br>' +
+          '• <strong>Shallowest ray touching the circle</strong> (smallest <span class="math">tan θ = V/T</span>): tangent to the <strong>lower-right</strong> rim of the circle ⇒ <strong>maximum pressure <span class="math">p_max</span></strong>.</div>' +
+          '<span class="ex-box">p_max = lower-right origin-tangent &nbsp;·&nbsp; p_min = upper-left origin-tangent</span>' +
+          '<div class="ex-note"><strong>Classic Exam Trap (and why this trains Sample Test Q5!):</strong> Do NOT pick the bottom-most point (<span class="math">V_min</span>) or right-most point (<span class="math">T_max</span>) — pressure depends on the <em>ratio</em> <span class="math">T/V</span>, which is extremized strictly at the two tangent rays from <span class="math">(0, 0)</span>! This exact slope rule tells you why <span class="math">p₀</span> sits steeper than <span class="math">2p₀</span> on Sample Test Q5’s <span class="math">V–T</span> plot.</div>'
+      }
     ],
     answer: 'p_max at the lower-right tangent ray from the origin · p_min at the upper-left tangent ray',
     verify: 'Exact match with Week 12.pdf p. 7! Common exam trap: p_max is NOT at the very bottom or far right of the circle — it is strictly at the tangent point of the ray from (0, 0)!'

@@ -9,9 +9,47 @@ window.ALL_QUESTIONS.push(
     statement: 'By how much do the <strong>edge length</strong>, <strong>surface area</strong>, and <strong>volume</strong> of an aluminum cube with an edge length of <strong>10 cm</strong> at <strong>0 °C</strong> change when its temperature is increased to <strong>50 °C</strong>? Given: <span class="math">α = 2.4 × 10<sup>−5</sup> °C<sup>−1</sup></span>.',
     givens: ['a₀ = 10 cm', 'T₀ = 0 °C → T = 50 °C (ΔT = 50 °C)', 'α = 2.4 × 10⁻⁵ °C⁻¹'],
     steps: [
-      { label: 'Step 1 — Edge length change (1D)', body: 'Use <span class="math">Δa = a₀ α ΔT = 10 × 2.4 × 10<sup>−5</sup> × 50 = <strong>0.012 cm</strong></span> (0.12 mm). Final edge: <span class="math">a = 10.012 cm</span>.' },
-      { label: 'Step 2 — Total surface area change (2D, 6 faces)', body: 'Initial surface area of a cube is <span class="math">A₀ = 6a₀² = 600 cm²</span>. Using <span class="math">β_A = 2α</span>: <span class="math">ΔA = A₀ (2α) ΔT = 600 × 4.8 × 10<sup>−5</sup> × 50 = <strong>1.44 cm²</strong></span> (final <span class="math">A = 601.44 cm²</span>).' },
-      { label: 'Step 3 — Volume change (3D)', body: 'Initial volume is <span class="math">V₀ = a₀³ = 1000 cm³</span>. Using <span class="math">β = 3α</span>: <span class="math">ΔV = V₀ (3α) ΔT = 1000 × 7.2 × 10<sup>−5</sup> × 50 = <strong>3.60 cm³</strong></span> (final <span class="math">V = 1003.6 cm³</span>).' }
+      {
+        label: 'Step 1 — Given Data, Unit Check & Physical Model',
+        body:
+          'Aluminum is an <strong>isotropic solid</strong> (it expands equally in all three perpendicular directions). List every given value with units before writing equations:<br>' +
+          '<div class="ex-sub">• Initial edge length: <span class="math">a₀ = 10 cm = 0.10 m</span><br>' +
+          '• Temperature interval: <span class="math">T₀ = 0 °C → T = 50 °C ⇒ ΔT = T − T₀ = 50 °C = 50 K</span><br>' +
+          '• Linear expansion coefficient: <span class="math">α = 2.4 × 10<sup>−5</sup> °C<sup>−1</sup></span><br>' +
+          '• Dimensionless strain parameter: <span class="math">α ΔT = (2.4 × 10<sup>−5</sup> °C<sup>−1</sup>)(50 °C) = 1.2 × 10<sup>−3</sup> ≪ 1</span></div>' +
+          '<div class="ex-note"><strong>Why ΔT works in °C or K:</strong> A temperature <em>difference</em> has the exact same numerical size in Celsius and Kelvin (<span class="math">ΔT = 50 °C = 50 K</span>). Because <span class="math">αΔT = 0.0012 ≪ 1</span>, dropping higher-order <span class="math">(αΔT)²</span> terms introduces less than 0.1% error.</div>'
+      },
+      {
+        label: 'Step 2 — Edge Length Change Δa (1D Linear Expansion)',
+        body:
+          'Write the governing linear expansion law symbolically first:<br>' +
+          '<div class="ex-eq">a = a₀(1 + αΔT) &nbsp;⇒&nbsp; Δa = a − a₀ = a₀ α ΔT</div>' +
+          'Substitute numerical values with units:<br>' +
+          '<div class="ex-eq">Δa = (10 cm)(2.4 × 10<sup>−5</sup> °C<sup>−1</sup>)(50 °C) = 10 cm × 1.2 × 10<sup>−3</sup> = <strong>0.012 cm = 0.12 mm</strong></div>' +
+          'Final edge length: <span class="math">a = 10 cm + 0.012 cm = 10.012 cm</span>.<br>' +
+          '<span class="ex-box">Δa = 0.012 cm (0.12 mm)</span>'
+      },
+      {
+        label: 'Step 3 — Total Surface Area Change ΔA (2D Area Expansion)',
+        body:
+          'A cube has <strong>6 congruent square faces</strong>, so its initial total surface area is:<br>' +
+          '<div class="ex-eq">A₀ = 6 a₀² = 6 × (10 cm)² = 600 cm²</div>' +
+          'Derive the 2D coefficient from <span class="math">A = 6[a₀(1 + αΔT)]² = A₀(1 + 2αΔT + α²ΔT²) ≈ A₀(1 + 2αΔT)</span>, so <span class="math">β_A = 2α</span>:<br>' +
+          '<div class="ex-eq">ΔA = A₀ (2α) ΔT = (600 cm²) × 2(2.4 × 10<sup>−5</sup> °C<sup>−1</sup>)(50 °C) = 600 × 2.4 × 10<sup>−3</sup> cm² = <strong>1.44 cm²</strong></div>' +
+          'Final surface area: <span class="math">A = 600 + 1.44 = 601.44 cm²</span>.<br>' +
+          '<span class="ex-box">ΔA = 1.44 cm²</span>' +
+          '<div class="ex-note"><strong>Exam Trap:</strong> Students often forget the factor of <strong>6</strong> in <span class="math">A₀ = 6a₀²</span> (computing only one face, 0.24 cm²) or forget the factor of <strong>2</strong> in <span class="math">2α</span>.</div>'
+      },
+      {
+        label: 'Step 4 — Volume Change ΔV (3D Volumetric Expansion)',
+        body:
+          'Initial volume of the cube:<br>' +
+          '<div class="ex-eq">V₀ = a₀³ = (10 cm)³ = 1000 cm³ (= 1 dm³ = 1 L)</div>' +
+          'Derive the 3D coefficient from <span class="math">V = [a₀(1 + αΔT)]³ ≈ V₀(1 + 3αΔT)</span>, so <span class="math">β = 3α</span>:<br>' +
+          '<div class="ex-eq">ΔV = V₀ (3α) ΔT = (1000 cm³) × 3(2.4 × 10<sup>−5</sup> °C<sup>−1</sup>)(50 °C) = 1000 × 3.6 × 10<sup>−3</sup> cm³ = <strong>3.60 cm³</strong></div>' +
+          'Final volume: <span class="math">V = 1000 + 3.60 = 1003.6 cm³</span>.<br>' +
+          '<span class="ex-box">ΔV = 3.60 cm³</span>'
+      }
     ],
     answer: 'Δa = 0.012 cm (0.12 mm) · ΔA = 1.44 cm² · ΔV = 3.60 cm³',
     verify: 'Exact match with Oct 20 chalkboard photo (160205.jpg): a = 10.012 cm, A = 601.44 cm², V = 1003.6 cm³. Note relative changes scale cleanly as 1 : 2 : 3 (0.12% : 0.24% : 0.36%).'
@@ -128,8 +166,34 @@ window.ALL_QUESTIONS.push(
     statement: 'The density of aluminum at <strong>0 °C</strong> is <span class="math">ρ₀ = 2.7 kg/dm³</span> and its coefficient of linear thermal expansion is <span class="math">α = 2.4 × 10<sup>−5</sup> °C<sup>−1</sup></span>. What will be its density when immersed in <strong>boiling water</strong> (100 °C)?',
     givens: ['ρ₀ = 2.7 kg/dm³ at 0 °C', 'T = 100 °C (ΔT = 100 °C)', 'α = 2.4 × 10⁻⁵ °C⁻¹'],
     steps: [
-      { label: 'Step 1 — Volumetric expansion factor', body: '<span class="math">1 + 3αΔT = 1 + 3 × 2.4 × 10<sup>−5</sup> × 100 = 1 + 0.0072 = 1.0072</span>.' },
-      { label: 'Step 2 — Compute density at 100 °C', body: '<span class="math">ρ(100 °C) = 2.7 / 1.0072 = <strong>2.6807 kg/dm³ ≈ 2.68 kg/dm³</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data & Conservation Principle',
+        body:
+          'List all given quantities and state the governing physical principle clearly on your exam sheet:<br>' +
+          '<div class="ex-sub">• Initial density at <span class="math">T₀ = 0 °C</span>: <span class="math">ρ₀ = 2.7 kg/dm³ (= 2.7 g/cm³ = 2700 kg/m³)</span><br>' +
+          '• Final temperature (boiling water at 1 atm): <span class="math">T = 100 °C ⇒ ΔT = 100 − 0 = 100 °C = 100 K</span><br>' +
+          '• Linear expansion coefficient of aluminum: <span class="math">α = 2.4 × 10<sup>−5</sup> °C<sup>−1</sup></span><br>' +
+          '• Volumetric expansion coefficient (isotropic solid): <span class="math">β = 3α = 7.2 × 10<sup>−5</sup> °C<sup>−1</sup></span></div>' +
+          '<strong>Physical principle:</strong> Heating expands the solid’s volume while its <strong>mass <span class="math">m</span> remains strictly constant</strong> (<span class="math">m = ρ₀ V₀ = ρ V</span>).'
+      },
+      {
+        label: 'Step 2 — Symbolic Derivation of ρ(T)',
+        body:
+          'Combine conservation of mass with the 3D thermal expansion law <span class="math">V(T) = V₀(1 + 3αΔT)</span>:<br>' +
+          '<div class="ex-eq">ρ(T) = m / V(T) = (ρ₀ V₀) / [V₀(1 + 3αΔT)] = <strong>ρ₀ / (1 + 3αΔT)</strong></div>' +
+          '<div class="ex-note"><strong>Why the denominator grows:</strong> Because <span class="math">ΔT > 0</span>, the denominator <span class="math">(1 + 3αΔT) > 1</span>, so density <em>decreases</em> upon heating. Notice that initial volume <span class="math">V₀</span> cancels completely, and you may keep <span class="math">ρ₀</span> in <span class="math">kg/dm³</span> (or <span class="math">g/cm³</span>) since the denominator is dimensionless!</div>'
+      },
+      {
+        label: 'Step 3 — Numerical Substitution & Final Boxed Answer',
+        body:
+          'First compute the dimensionless volumetric expansion factor:<br>' +
+          '<div class="ex-eq">3αΔT = 3 × (2.4 × 10<sup>−5</sup> °C<sup>−1</sup>) × (100 °C) = 7.2 × 10<sup>−3</sup> = 0.0072</div>' +
+          '<div class="ex-eq">1 + 3αΔT = 1.0072</div>' +
+          'Divide the initial density by this factor:<br>' +
+          '<div class="ex-eq">ρ(100 °C) = (2.7 kg/dm³) / 1.0072 = 2.68070 kg/dm³ ≈ <strong>2.681 kg/dm³</strong> (≈ 2.68 kg/dm³)</div>' +
+          '<span class="ex-box">ρ(100 °C) = 2.681 kg/dm³ (≈ 2.68 kg/dm³)</span>' +
+          '<div class="ex-note"><strong>Exam Trap (Sample Test Q1c preview):</strong> Never multiply by <span class="math">(1 + 3αΔT)</span> by mistake (that would make hot aluminum <em>denser</em>!), and never forget the factor of <strong>3</strong> in <span class="math">3α</span>.</div>'
+      }
     ],
     answer: 'ρ(100 °C) = 2.681 kg/dm³ (≈ 2.68 kg/dm³)',
     verify: 'Matches Oct 20 chalkboard photo (161231.jpg): ρ_new = 2.68 kg/dm³. Density dropped by ~0.72% as expected.'
@@ -258,9 +322,46 @@ window.ALL_QUESTIONS.push(
     statement: 'The diameter of a steel sphere is <strong>4.16 cm</strong> at <strong>0 °C</strong>. The diameter of a hole in an aluminum plate is <strong>4.15 cm</strong> at <strong>0 °C</strong>. Given <span class="math">α_Al = 2.4 × 10<sup>−5</sup> °C<sup>−1</sup></span> and <span class="math">α_st = 1.2 × 10<sup>−5</sup> °C<sup>−1</sup></span>:<br><strong>a)</strong> Sphere temperature to pass through the hole at 0 °C?<br><strong>b)</strong> Plate temperature to admit the sphere at 0 °C?<br><strong>c)</strong> Common temperature where both diameters are equal?',
     givens: ['D₀ = 4.16 cm (steel)', 'd₀ = 4.15 cm (Al hole)', 'α_st = 1.2 × 10⁻⁵ °C⁻¹', 'α_Al = 2.4 × 10⁻⁵ °C⁻¹'],
     steps: [
-      { label: 'Step 1 — Part (a): Cool sphere only (hole stays at 0 °C)', body: '<span class="math">4.16(1 + 1.2×10<sup>−5</sup> T_a) = 4.15 ⇒ T_a = (−0.01 / 4.16) / (1.2×10<sup>−5</sup>) = <strong>−200.3 °C</strong></span>.' },
-      { label: 'Step 2 — Part (b): Heat plate only (sphere stays at 0 °C)', body: '<span class="math">4.15(1 + 2.4×10<sup>−5</sup> T_b) = 4.16 ⇒ T_b = (+0.01 / 4.15) / (2.4×10<sup>−5</sup>) = <strong>+100.4 °C</strong></span>.' },
-      { label: 'Step 3 — Part (c): Heat both to common temperature T_c', body: '<span class="math">4.16(1 + α_st T_c) = 4.15(1 + α_Al T_c)</span><br><span class="math">T_c = (4.16 − 4.15) / (4.15 α_Al − 4.16 α_st) = 0.01 / (9.96×10<sup>−5</sup> − 4.992×10<sup>−5</sup>) = <strong>+201.3 °C</strong></span>.' }
+      {
+        label: 'Step 1 — Given Data & Key Physical Rule for Holes',
+        body:
+          'List both diameters at the reference temperature <span class="math">T₀ = 0 °C</span>:<br>' +
+          '<div class="ex-sub">• Steel sphere: <span class="math">D₀ = 4.16 cm</span>, <span class="math">α_st = 1.2 × 10<sup>−5</sup> °C<sup>−1</sup></span><br>' +
+          '• Hole in aluminum plate: <span class="math">d₀ = 4.15 cm</span>, <span class="math">α_Al = 2.4 × 10<sup>−5</sup> °C<sup>−1</sup></span><br>' +
+          '• Initial interference (oversize): <span class="math">D₀ − d₀ = 0.01 cm</span> (sphere is too big at 0 °C)</div>' +
+          '<strong>Key Exam Rule:</strong> When a metal plate is heated uniformly, a circular hole inside it expands <em>outward</em> at the exact same linear rate <span class="math">d(T) = d₀(1 + α_Al ΔT)</span> as a solid disk of aluminum.<br>' +
+          'Because <span class="math">T₀ = 0 °C</span>, the temperature change is simply <span class="math">ΔT = T − 0 = T</span>. The sphere just barely passes when <span class="math">D(T_st) = d(T_Al)</span>.'
+      },
+      {
+        label: 'Step 2 — Part (a): Cool the Steel Sphere Only (Plate Fixed at 0 °C)',
+        body:
+          'Set the sphere’s cooled diameter equal to the fixed hole diameter <span class="math">d₀ = 4.15 cm</span>:<br>' +
+          '<div class="ex-eq">D₀(1 + α_st T_a) = d₀ &nbsp;⇒&nbsp; T_a = (d₀ − D₀) / (D₀ α_st)</div>' +
+          'Substitute with units:<br>' +
+          '<div class="ex-eq">T_a = (4.15 cm − 4.16 cm) / [4.16 cm × 1.2 × 10<sup>−5</sup> °C<sup>−1</sup>] = (−0.01) / (4.992 × 10<sup>−5</sup>) °C = <strong>−200.32 °C</strong></div>' +
+          '<span class="ex-box">(a) T_a = −200.3 °C</span>'
+      },
+      {
+        label: 'Step 3 — Part (b): Heat the Aluminum Plate Only (Sphere Fixed at 0 °C)',
+        body:
+          'Set the heated hole diameter equal to the fixed sphere diameter <span class="math">D₀ = 4.16 cm</span>:<br>' +
+          '<div class="ex-eq">d₀(1 + α_Al T_b) = D₀ &nbsp;⇒&nbsp; T_b = (D₀ − d₀) / (d₀ α_Al)</div>' +
+          'Substitute with units:<br>' +
+          '<div class="ex-eq">T_b = (4.16 cm − 4.15 cm) / [4.15 cm × 2.4 × 10<sup>−5</sup> °C<sup>−1</sup>] = (+0.01) / (9.960 × 10<sup>−5</sup>) °C = <strong>+100.40 °C</strong></div>' +
+          '<span class="ex-box">(b) T_b = +100.4 °C</span>'
+      },
+      {
+        label: 'Step 4 — Part (c): Heat Both Together to Common Temperature T_c',
+        body:
+          'Since <span class="math">α_Al > α_st</span>, heating both simultaneously lets the aluminum hole grow faster than the steel sphere and overtake it. Equate both diameters at common temperature <span class="math">T_c</span>:<br>' +
+          '<div class="ex-eq">D₀(1 + α_st T_c) = d₀(1 + α_Al T_c)</div>' +
+          'Expand and collect all <span class="math">T_c</span> terms on one side:<br>' +
+          '<div class="ex-eq">D₀ − d₀ = (d₀ α_Al − D₀ α_st) T_c &nbsp;⇒&nbsp; T_c = (D₀ − d₀) / (d₀ α_Al − D₀ α_st)</div>' +
+          'Substitute numerical values:<br>' +
+          '<div class="ex-eq">T_c = 0.01 / [(4.15)(2.4×10<sup>−5</sup>) − (4.16)(1.2×10<sup>−5</sup>)] = 0.01 / (9.960×10<sup>−5</sup> − 4.992×10<sup>−5</sup>) = 0.01 / (4.968×10<sup>−5</sup>) = <strong>+201.29 °C</strong></div>' +
+          '<span class="ex-box">(c) T_c = +201.3 °C</span>' +
+          '<div class="ex-note"><strong>Exam Sanity Check:</strong> Because <span class="math">α_Al = 2α_st</span>, heating the plate alone requires half the temperature swing of cooling the steel alone (100.4 °C vs. 200.3 °C). When heating both, steel expands at half of aluminum’s rate, so the net closing rate halves and the required <span class="math">ΔT</span> doubles back to ~201.3 °C!</div>'
+      }
     ],
     answer: 'a) −200.3 °C · b) +100.4 °C · c) +201.3 °C',
     verify: 'Intuition check: Al expands 2× faster than steel, so heating plate alone takes half the |ΔT| of cooling steel alone (100 °C vs 200 °C), while heating both requires overcoming steel’s expansion too (~201 °C).'
