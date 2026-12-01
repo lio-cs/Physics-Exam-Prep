@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 370" width="385" height="370">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .label-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #334155; }
+      .label-bold { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .force-blue { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #2563eb; }
+      .force-green { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #059669; }
+      .force-purple { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #7c3aed; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="385" height="370" fill="#ffffff" rx="8"/>
+  <text x="192" y="28" text-anchor="middle" class="title">Sample Test Q5 — Given p&#8211;V Diagram</text>
+
+  <!-- Axes -->
+  <line x1="55" y1="320" x2="345" y2="320" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <line x1="55" y1="320" x2="55" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="350" y="325" class="label-bold">V</text>
+  <text x="46" y="56" class="label-bold">p</text>
+
+  <!-- Grid dashed lines -->
+  <line x1="55" y1="128.0" x2="113.3" y2="128.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="55" y1="224.0" x2="171.7" y2="224.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="113.3" y1="320" x2="113.3" y2="128.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="171.7" y1="320" x2="171.7" y2="224.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="288.3" y1="320" x2="288.3" y2="224.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Ticks -->
+  <text x="48" y="132.0" text-anchor="end" class="label-sm">2p&#8320;</text>
+  <text x="48" y="228.0" text-anchor="end" class="label-sm">p&#8320;</text>
+  <text x="113.3" y="340" text-anchor="middle" class="label-sm">V&#8320;</text>
+  <text x="171.7" y="340" text-anchor="middle" class="label-sm">2V&#8320;</text>
+  <text x="288.3" y="340" text-anchor="middle" class="label-sm">4V&#8320;</text>
+
+  <!-- Faint isotherm extension -->
+  <path d="M 104.6,94.1 L 107.1,105.2 L 109.7,115.2 L 112.2,124.3 L 114.8,132.7 L 117.3,140.4 L 119.9,147.4 L 122.4,153.9 L 125.0,160.0 L 127.6,165.6 L 130.1,170.9 L 132.7,175.8 L 135.2,180.4 L 137.8,184.7 L 140.3,188.7 L 142.9,192.5 L 145.4,196.1 L 148.0,199.5 L 150.5,202.7 L 153.1,205.8 L 155.6,208.7 L 158.2,211.4 L 160.7,214.1 L 163.3,216.6 L 165.8,218.9 L 168.4,221.2 L 170.9,223.4 L 173.5,225.5 L 176.0,227.5 L 178.6,229.4 L 181.1,231.2 L 183.7,233.0 L 186.2,234.7 L 188.8,236.3 L 191.4,237.9 L 193.9,239.4 L 196.5,240.8 L 199.0,242.2 L 201.6,243.6 L 204.1,244.9 L 206.7,246.2" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="98.6" y="98.4" text-anchor="end" class="label-sm">T&#8320;</text>
+
+  <!-- Cycle path + direction arrows -->
+  <line x1="113.3" y1="128.0" x2="288.3" y2="128.0" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="196" y1="128.0" x2="207" y2="128.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="288.3" y1="128.0" x2="288.3" y2="224.0" stroke="#059669" stroke-width="2.6"/>
+  <line x1="288.3" y1="170" x2="288.3" y2="181" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+  <line x1="288.3" y1="224.0" x2="171.7" y2="224.0" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="236" y1="224.0" x2="225" y2="224.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <path d="M 171.7,224.0 L 169.7,222.4 L 167.8,220.7 L 165.8,218.9 L 163.9,217.1 L 161.9,215.3 L 160.0,213.3 L 158.1,211.3 L 156.1,209.2 L 154.2,207.1 L 152.2,204.8 L 150.3,202.4 L 148.3,200.0 L 146.4,197.4 L 144.4,194.8 L 142.5,192.0 L 140.6,189.1 L 138.6,186.0 L 136.7,182.9 L 134.7,179.5 L 132.8,176.0 L 130.8,172.3 L 128.9,168.4 L 126.9,164.3 L 125.0,160.0 L 123.1,155.4 L 121.1,150.6 L 119.2,145.5 L 117.2,140.0 L 115.3,134.2 L 113.3,128.0" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+  <line x1="142.5" y1="192.0" x2="136.7" y2="182.9" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)"/>
+
+  <!-- Vertices -->
+  <circle cx="113.3" cy="128.0" r="4.5" fill="#0f172a"/><text x="119.3" y="120.0" class="label-bold">1</text>
+  <circle cx="288.3" cy="128.0" r="4.5" fill="#0f172a"/><text x="295.3" y="122.0" class="label-bold">2</text>
+  <circle cx="288.3" cy="224.0" r="4.5" fill="#0f172a"/><text x="295.3" y="238.0" class="label-bold">3</text>
+  <circle cx="171.7" cy="224.0" r="4.5" fill="#0f172a"/><text x="157.7" y="240.0" class="label-bold">4</text>
+
+  <!-- Process tags -->
+  <text x="200.8" y="116.0" text-anchor="middle" class="force-blue">Isobaric</text>
+  <text x="296.3" y="180.0" class="force-green">Isochoric</text>
+  <text x="230.0" y="242.0" text-anchor="middle" class="force-blue">Isobaric</text>
+  <text x="150.0" y="192.0" class="force-purple">Isotherm T&#8320;</text>
+</svg>

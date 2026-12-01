@@ -15,9 +15,9 @@ Interactive study apps, verified step-by-step solutions, custom SVG diagrams, an
   7. Pistons, Springs & Mechanical–Thermal Equilibrium (15)
   8. Mercury Columns, Manometers & Hydrostatic Tubes (13)
   9. Thermodynamic Cycles, Efficiency & Entropy — Cycles (a)–(i), $f=3$ (9)
-- **🎯 Sample Exam Prep Pathway (18 curated questions):** Maps each of the 6 Thermodynamics Sample Midterm questions (`Q1–Q6`) to **3 progressive build-up worksheet problems** (*Foundation → Core Technique → Exam Rehearsal*) with synced mastery readiness bars, one-click `Practice →` jumps, and an 18-question focused drill mode. Also available as a printable checklist in `sample test/Thermodynamics_Exam_Prep_Roadmap.md`.
-- **Step-by-step interactive solver** with progressive hints, Course Logic Key, verified answers, sanity checks, search, mastery tracking, and an **Active-Recall Drill** mode.
-- **18 custom SVG diagrams** (all 9 Worksheet 3 cycles + 9 Worksheet 2 schematics).
+- **🎯 Sample Exam Prep Pathway (18 build-up + 6 unlockable Sample Test questions):** Maps each of the 6 Thermodynamics Sample Midterm questions (`Q1–Q6`) to **3 progressive build-up worksheet problems** (*Foundation → Core Technique → Exam Rehearsal*). Completing all 3 build-up problems for a mission unlocks the actual **Sample Midterm question** directly inside the app (with unspoiled prompt diagrams, step-by-step solutions, verified solution diagrams, and live Gemini AI Tutor context). Also available as a printable checklist in `sample test/Thermodynamics_Exam_Prep_Roadmap.md`.
+- **Step-by-step interactive solver** with progressive hints, Course Logic Key, verified answers, sanity checks, search, mastery tracking, and an **Active-Recall Drill** mode (including unlocked Sample Test questions).
+- **22 custom SVG diagrams** (all 9 Worksheet 3 cycles, 9 Worksheet 2 schematics, plus unspoiled prompt & verified solution diagrams for Sample Test Q5 and Q6).
 - **Integrated Gemini AI Physics Tutor** (`gemini_chat.js`) powered by the **Gemini Interactions API (`v1`)** with live SSE streaming, multi-turn chaining (`previous_interaction_id`), automatic `503`/`429` model fallback, offline Markdown + LaTeX math rendering, Socratic vs. Direct modes, and automatic problem-context injection.
 
 ### 2. Midterm Study Deck (`study-app/`)

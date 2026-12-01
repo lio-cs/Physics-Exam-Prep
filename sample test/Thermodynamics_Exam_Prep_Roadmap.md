@@ -2,7 +2,7 @@
 
 Use this focused **18-question pathway** (3 progressive problems from your worksheets for each of the 6 Sample Midterm questions) to master every formula, unit conversion, diagram rule, and exam trap needed for [EP2_mockup_thermo.pdf](EP2_mockup_thermo.pdf).
 
-> **Interactive Mode:** Open **[thermo-study-app/index.html](../thermo-study-app/index.html)** and click the **`🎯 Sample Exam Prep (18)`** tab to track your progress, reveal hints step-by-step, and ask the **Gemini AI Tutor** on any problem.
+> **Interactive Mode:** Open **[thermo-study-app/index.html](../thermo-study-app/index.html)** and click the **`🎯 Sample Exam Prep`** tab. Complete all 3 build-up problems for any mission to **unlock the actual Sample Test question (`Q1–Q6`) directly inside the app** with step-by-step hints, unspoiled prompt diagrams, verified solution diagrams, and the **Gemini AI Tutor**.
 >
 > **Check Your Final Exam Answers:** Compare against **[Thermodynamics_Sample_Test_Solutions.md](Thermodynamics_Sample_Test_Solutions.md)** (verified calculations + key discrepancy notes).
 

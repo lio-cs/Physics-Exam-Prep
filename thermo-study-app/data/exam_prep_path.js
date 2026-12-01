@@ -3,6 +3,7 @@
 window.EXAM_PREP_PATH = [
   {
     examNum: 'Q1',
+    sampleQuestionId: 'sample-q1',
     title: 'Al Sphere & Cu Plate Hole Shrink-Fit + Density at 100 °C',
     color: '#2563eb',
     examSummary: 'Al sphere (R = 5 cm) fits through a Cu plate hole when plate heats 20 °C → 50 °C: (a) hole diameter at 20 °C, (b) cooling temp for Al sphere to fit at 20 °C, (c) Al density at 100 °C.',
@@ -32,6 +33,7 @@ window.EXAM_PREP_PATH = [
   },
   {
     examNum: 'Q2',
+    sampleQuestionId: 'sample-q2',
     title: 'Melting 5 kg Ice (−10 °C) with 100 °C Steam + 80% Fuel Oil',
     color: '#dc2626',
     examSummary: 'Melt 5 kg of ice at −10 °C to 20 °C water using 100 °C steam; find required steam mass and equivalent mass of fuel oil burned at 80% efficiency.',
@@ -61,6 +63,7 @@ window.EXAM_PREP_PATH = [
   },
   {
     examNum: 'Q3',
+    sampleQuestionId: 'sample-q3',
     title: 'Sealed Jam Jar Isochoric Cooling & Lid Pressing Force',
     color: '#059669',
     examSummary: 'Air sealed in a jam jar at 80 °C cools to 20 °C (lid area 15 cm², p₀ = 10⁵ Pa). Find the net force pressing the lid onto the jar.',
@@ -90,6 +93,7 @@ window.EXAM_PREP_PATH = [
   },
   {
     examNum: 'Q4',
+    sampleQuestionId: 'sample-q4',
     title: 'Rising CO₂ Lake Bubble: Surface Volume & Gas Mass',
     color: '#0891b2',
     examSummary: 'A 10 cm³ bubble rises from lake bottom (10 °C, 290 kPa) to surface (20 °C, 100 kPa): (a) surface volume, (b) mass if pure CO₂.',
@@ -119,6 +123,7 @@ window.EXAM_PREP_PATH = [
   },
   {
     examNum: 'Q5',
+    sampleQuestionId: 'sample-q5',
     title: 'Redrawing a 4-Stage p–V Cycle onto p–T & V–T Diagrams',
     color: '#7c3aed',
     examSummary: 'Translate a closed 4-stage p–V cycle (isobaric 2p₀, isochoric 4V₀, isobaric p₀, isothermal T₀) onto p–T and V–T axes.',
@@ -148,6 +153,7 @@ window.EXAM_PREP_PATH = [
   },
   {
     examNum: 'Q6',
+    sampleQuestionId: 'sample-q6',
     title: '3-Stage Cycle (f = 3): Thermal Efficiency η & Entropy Changes ΔS',
     color: '#9333ea',
     examSummary: 'Monatomic gas (f = 3) cycle: slanted linear 1→2 (intercept 2/3 P₁), isochoric 2→3, isothermal 3→1 (T₁). Find η, ΔS₂₃, and ΔS₃₁.',

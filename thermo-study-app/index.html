@@ -172,6 +172,7 @@
     .b-core { background: var(--green-soft); color: var(--green); }
     .b-std { background: var(--blue-soft); color: var(--blue); }
     .b-chal { background: var(--purple-soft); color: var(--purple); }
+    .b-exam { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
     .b-src { background: var(--amber-soft); color: #92400e; }
 
     .q-title { margin: 6px 0 12px; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.3; }
@@ -307,6 +308,60 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       font-size: 0.8rem; color: var(--muted);
     }
+    .ep-capstone {
+      margin-top: auto; padding: 12px 14px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border: 1.5px dashed #cbd5e1; background: #f8fafc; transition: all 0.2s ease;
+    }
+    .ep-capstone.unlocked {
+      border: 1.5px solid #93c5fd; background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    }
+    .ep-capstone.solved {
+      border: 1.5px solid #6ee7b7; background: var(--green-soft);
+    }
+    .ep-cap-info { min-width: 0; flex: 1; }
+    .ep-cap-title { font-size: 0.86rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .ep-cap-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .ep-btn-lock {
+      background: var(--soft); color: #64748b; border-color: var(--border);
+      cursor: not-allowed; opacity: 0.85; padding: 7px 12px; font-size: 0.8rem; white-space: nowrap;
+    }
+    .ep-btn-unlock {
+      background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; color: #fff;
+      padding: 7px 13px; font-size: 0.82rem; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    .ep-btn-unlock:hover { filter: brightness(1.06); background: linear-gradient(135deg, #1d4ed8, #6d28d9); }
+    .ep-mission-bar {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1px solid #c7d2fe;
+      border-radius: var(--radius); padding: 11px 16px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.85rem;
+    }
+    .ep-mission-bar.ready {
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff); border-color: #6ee7b7;
+    }
+    .ep-mission-pills { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .ep-mini-pill {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--text);
+      padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .ep-mini-pill.done { background: var(--green-soft); border-color: #6ee7b7; color: var(--green); }
+    .ep-mini-pill.curr { background: var(--text); border-color: var(--text); color: #fff; }
+    .sample-stage-head {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sample-q-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sample-q-pill {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.79rem; font-weight: 700; cursor: pointer;
+    }
+    .sample-q-pill.active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-color: transparent; }
+    .sample-q-pill.solved { background: var(--green-soft); color: var(--green); border-color: #6ee7b7; }
+    .sample-q-pill.solved.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .sample-q-pill.locked { background: var(--soft); color: #94a3b8; cursor: not-allowed; }
 
     .hidden { display: none !important; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -324,7 +379,7 @@
     <div class="top-right">
       <div class="nav-tabs" role="tablist">
         <button id="tab-study" class="active" onclick="setView('study')">Study Guide (105)</button>
-        <button id="tab-examprep" onclick="setView('examprep')">🎯 Sample Exam Prep (18)</button>
+        <button id="tab-examprep" onclick="setView('examprep')">🎯 Sample Exam Prep</button>
         <button id="tab-logic" onclick="setView('logic')">Course Logic &amp; Formulas</button>
         <button id="tab-drill" onclick="setView('drill')">Active-Recall Drill</button>
       </div>
@@ -371,6 +426,7 @@
     </aside>
 
     <section class="main-col">
+      <div id="ep-mission-bar" class="ep-mission-bar hidden"></div>
       <div id="topic-banner" class="topic-banner"></div>
       <div id="question-stage" class="q-card"></div>
       <div class="nav-bar">
@@ -405,6 +461,7 @@
         <select id="drill-scope" onchange="startDrill()">
           <option value="ALL">All 105 Questions (Random Mix)</option>
           <option value="EXAMPREP">🎯 Sample Exam Prep Pathway (18)</option>
+          <option value="SAMPLE_UNLOCKED">🏆 Unlocked Sample Test Questions</option>
           <option value="TODO">Only Unmastered Questions</option>
           <option value="REVIEW">Only Flagged for Review</option>
           <option value="t1">Topic 1: Thermal Expansion (14)</option>
@@ -426,22 +483,36 @@
     <div id="drill-stage" class="q-card"></div>
   </section>
 
-  <!-- ==================== VIEW 4: SAMPLE EXAM PREP PATHWAY (18) ==================== -->
+  <!-- ==================== VIEW 4: SAMPLE EXAM PREP PATHWAY (18 + 6 UNLOCKABLE) ==================== -->
   <section id="view-examprep" class="full-wrap hidden">
-    <div class="ep-hero">
-      <div>
-        <h2>🎯 Thermodynamics Sample Exam Build-Up Pathway</h2>
-        <p>Complete <strong>3 progressive worksheet problems</strong> (Foundation → Core Technique → Exam Rehearsal) for each of the 6 Sample Midterm questions to master every formula and trap.</p>
-      </div>
-      <div class="ep-hero-prog">
-        <div class="prog-head" style="gap:10px;">
-          <strong id="ep-prog-text" style="white-space:nowrap;">0 / 18 Build-Up Questions Mastered</strong>
-          <button class="pill" style="white-space:nowrap;flex-shrink:0;" onclick="startExamPrepDrill()">Drill These 18 →</button>
+    <div id="ep-overview">
+      <div class="ep-hero">
+        <div>
+          <h2>🎯 Thermodynamics Sample Exam Build-Up Pathway</h2>
+          <p>Complete each mission’s <strong>3 progressive worksheet problems</strong> (Foundation → Core Technique → Exam Rehearsal) to <strong>unlock the actual Sample Midterm question</strong> right inside the app.</p>
         </div>
-        <div class="prog-track"><div id="ep-prog-bar" class="prog-fill"></div></div>
+        <div class="ep-hero-prog">
+          <div class="prog-head" style="gap:10px;">
+            <strong id="ep-prog-text" style="white-space:nowrap;">0 / 18 Build-Up Mastered</strong>
+            <button class="pill" style="white-space:nowrap;flex-shrink:0;" onclick="startExamPrepDrill()">Drill These 18 →</button>
+          </div>
+          <div class="prog-track"><div id="ep-prog-bar" class="prog-fill"></div></div>
+          <div class="prog-stats" style="margin-top:6px;">
+            <span id="ep-unlocked-text">0 / 6 Sample Test Qs unlocked</span>
+            <span id="ep-solved-text">0 / 6 Sample Test Qs solved</span>
+          </div>
+        </div>
+      </div>
+      <div id="ep-grid" class="ep-grid"></div>
+    </div>
+
+    <div id="ep-sample-stage" class="hidden">
+      <div id="sample-stage-head" class="sample-stage-head"></div>
+      <div id="sample-question-card" class="q-card"></div>
+      <div class="kbd-bar">
+        Shortcuts: <kbd>L</kbd> course logic key · <kbd>N</kbd> reveal next step · <kbd>S</kbd> reveal/hide all · <kbd>M</kbd> toggle solved · <kbd>Esc</kbd> back to pathway
       </div>
     </div>
-    <div id="ep-grid" class="ep-grid"></div>
   </section>
 
   <!-- Modular Offline-Safe Data Scripts (Works directly over file://) -->
@@ -452,6 +523,7 @@
   <script src="data/ws2_pistons_mercury.js"></script>
   <script src="data/ws3_cycles.js"></script>
   <script src="data/exam_prep_path.js"></script>
+  <script src="data/sample_test_questions.js"></script>
 
   <script>
     const STORAGE_KEY = 'ep2_thermo_105_state_v1';
@@ -460,7 +532,16 @@
     const topicOrder = Object.fromEntries(window.THERMO_TOPICS.map((t, i) => [t.id, i]));
     const QUESTIONS = [...window.ALL_QUESTIONS].sort((a, b) => topicOrder[a.topic] - topicOrder[b.topic]);
     const questionById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
-    const EXAM_PREP_IDS = new Set((window.EXAM_PREP_PATH || []).flatMap(m => m.buildup.map(b => b.questionId)));
+    const EXAM_PREP_PATH = window.EXAM_PREP_PATH || [];
+    const EXAM_PREP_IDS = new Set(EXAM_PREP_PATH.flatMap(m => m.buildup.map(b => b.questionId)));
+    const SAMPLE_QUESTIONS = window.SAMPLE_TEST_QUESTIONS || [];
+    const sampleById = Object.fromEntries(SAMPLE_QUESTIONS.map(q => [q.id, q]));
+    const missionByBuildUpId = {};
+    const missionBySampleId = {};
+    EXAM_PREP_PATH.forEach(m => {
+      if (m.sampleQuestionId) missionBySampleId[m.sampleQuestionId] = m;
+      m.buildup.forEach(b => { missionByBuildUpId[b.questionId] = { mission: m, step: b }; });
+    });
 
     let state = loadState();
     let currentView = 'study';
@@ -472,6 +553,11 @@
     let showLogic = false;
     let revealedSteps = 0;
 
+    // Sample Test challenge stage state (inside Exam Prep tab)
+    let activeSampleId = null;
+    let sampleShowLogic = false;
+    let sampleSteps = 0;
+
     // Drill state
     let drillQueue = [];
     let drillIdx = 0;
@@ -481,20 +567,32 @@
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        return { mastered: new Set(raw.mastered || []), flagged: new Set(raw.flagged || []) };
+        return {
+          mastered: new Set(raw.mastered || []),
+          flagged: new Set(raw.flagged || []),
+          sampleDone: new Set(raw.sampleDone || [])
+        };
       } catch {
-        return { mastered: new Set(), flagged: new Set() };
+        return { mastered: new Set(), flagged: new Set(), sampleDone: new Set() };
       }
     }
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         mastered: [...state.mastered],
-        flagged: [...state.flagged]
+        flagged: [...state.flagged],
+        sampleDone: [...state.sampleDone]
       }));
     }
 
-    function setView(v) {
+    function isSampleUnlocked(mission) {
+      return Boolean(mission && mission.buildup.every(b => state.mastered.has(b.questionId)));
+    }
+
+    function setView(v, opts) {
       currentView = v;
+      if (v === 'examprep' && !(opts && opts.keepSample)) {
+        activeSampleId = null;
+      }
       ['study', 'examprep', 'logic', 'drill'].forEach(k => {
         document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
         document.getElementById('tab-' + k).classList.toggle('active', k === v);
@@ -543,6 +641,7 @@
       showLogic = false;
       revealedSteps = 0;
       renderQuestionList();
+      renderMissionBar();
       renderTopicBanner();
       renderQuestionCard();
     }
@@ -563,6 +662,14 @@
       if (currentView === 'drill') renderDrillCard();
     }
 
+    function toggleSampleDone(id) {
+      if (state.sampleDone.has(id)) state.sampleDone.delete(id);
+      else state.sampleDone.add(id);
+      saveState();
+      if (currentView === 'examprep') renderExamPrep();
+      if (currentView === 'drill') renderDrillCard();
+    }
+
     function toggleFlagged(id) {
       if (state.flagged.has(id)) state.flagged.delete(id);
       else state.flagged.add(id);
@@ -572,10 +679,12 @@
     }
 
     function resetProgress() {
-      if (!confirm('Reset all mastered and flagged progress?')) return;
-      state = { mastered: new Set(), flagged: new Set() };
+      if (!confirm('Reset all mastered, flagged, and sample test progress?')) return;
+      state = { mastered: new Set(), flagged: new Set(), sampleDone: new Set() };
+      activeSampleId = null;
       saveState();
       renderAll();
+      if (currentView === 'examprep') renderExamPrep();
     }
 
     function renderProgress() {
@@ -655,24 +764,30 @@
 
     function buildQuestionHTML(q, isLogicShown, stepsShown, mode) {
       const t = topicMap[q.topic];
-      const diffCls = q.difficulty === 'Core' ? 'b-core' : (q.difficulty === 'Challenge' ? 'b-chal' : 'b-std');
+      const isSample = q.ws === 'Sample Test';
+      const diffCls = isSample ? 'b-exam' : (q.difficulty === 'Core' ? 'b-core' : (q.difficulty === 'Challenge' ? 'b-chal' : 'b-std'));
       const totalSteps = q.steps.length;
       const allShown = stepsShown >= totalSteps;
-      const isM = state.mastered.has(q.id);
+      const isM = isSample ? state.sampleDone.has(q.id) : state.mastered.has(q.id);
       const isF = state.flagged.has(q.id);
-      const prefix = mode === 'drill' ? 'drill' : 'study';
+      const prefix = mode === 'drill' ? 'drill' : (mode === 'sample' ? 'sample' : 'study');
+      const numLabel = isSample ? `${q.ws} · ${q.origNum}` : `${q.ws} · #${q.origNum}`;
+
+      const topActions = isSample
+        ? `<button class="btn btn-green ${isM ? 'on' : ''}" style="padding:5px 11px;font-size:0.8rem;" onclick="toggleSampleDone('${q.id}')">${isM ? '🏆 Sample Q Solved' : 'Mark Sample Q Solved'}</button>`
+        : `<button class="btn btn-flag ${isF ? 'on' : ''}" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleFlagged('${q.id}')">${isF ? '★ Flagged' : '☆ Flag'}</button>
+           <button class="btn btn-green ${isM ? 'on' : ''}" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleMastered('${q.id}')">${isM ? '✓ Mastered' : 'Mark Mastered'}</button>`;
 
       return `
         <div class="card-meta">
           <div class="badges">
             <span class="badge" style="background:${t.color}18;color:${t.color};">${t.short}</span>
-            <span class="badge b-ws">${q.ws} · #${q.origNum}</span>
-            <span class="badge ${diffCls}">${q.difficulty}</span>
+            <span class="badge b-ws">${numLabel}</span>
+            <span class="badge ${diffCls}">${isSample ? '🏆 Sample Exam' : q.difficulty}</span>
             <span class="badge b-src">Source: ${q.courseSource}</span>
           </div>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-flag ${isF ? 'on' : ''}" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleFlagged('${q.id}')">${isF ? '★ Flagged' : '☆ Flag'}</button>
-            <button class="btn btn-green ${isM ? 'on' : ''}" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleMastered('${q.id}')">${isM ? '✓ Mastered' : 'Mark Mastered'}</button>
+            ${topActions}
           </div>
         </div>
 
@@ -703,6 +818,7 @@
           </div>` : ''}
 
         ${allShown ? `
+          ${q.answerDiagram ? `<div class="diagram-box" style="margin-top:14px;"><div style="font-size:0.78rem;font-weight:700;color:var(--green);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Verified Solution Diagram</div><img src="${q.answerDiagram}" alt="${q.title} verified solution diagram" /></div>` : ''}
           <div class="answer-box"><strong>Verified Final Answer:</strong> &nbsp; <span class="math">${q.answer}</span></div>
           <div class="verify-box"><strong>Logic &amp; Sanity Check:</strong> ${q.verify}</div>` : ''}
       `;
@@ -758,7 +874,44 @@
       }).join('');
     }
 
-    // Sample Exam Prep Pathway (18 Build-Up Questions -> Sample Midterm Q1–Q6)
+    // Sample Exam Prep Pathway (18 Build-Up Questions -> Unlockable Sample Midterm Q1–Q6)
+    function renderMissionBar() {
+      const bar = document.getElementById('ep-mission-bar');
+      const info = currentId ? missionByBuildUpId[currentId] : null;
+      if (!info) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      const m = info.mission;
+      const mDone = m.buildup.filter(b => state.mastered.has(b.questionId)).length;
+      const unlocked = isSampleUnlocked(m);
+      const solved = state.sampleDone.has(m.sampleQuestionId);
+      bar.classList.remove('hidden');
+      bar.classList.toggle('ready', unlocked);
+
+      const pills = m.buildup.map(b => {
+        const q = questionById[b.questionId];
+        const done = state.mastered.has(b.questionId);
+        const curr = b.questionId === currentId;
+        const cls = curr ? 'curr' : (done ? 'done' : '');
+        return `<button class="ep-mini-pill ${cls}" onclick="openExamPrepQuestion('${b.questionId}')" title="${b.tierLabel}: ${q ? q.title : ''}">${done ? '✓ ' : ''}${b.tier}. ${b.tierLabel}</button>`;
+      }).join('');
+
+      const rightAction = unlocked
+        ? `<button class="btn ep-btn-unlock" onclick="openSampleQuestion('${m.sampleQuestionId}')">${solved ? `🏆 Review Sample ${m.examNum} →` : `🚀 Take Sample Test ${m.examNum} →`}</button>`
+        : `<span style="font-size:0.78rem;color:var(--muted);font-weight:600;">🔒 Master ${m.buildup.length - mDone} more to unlock Sample ${m.examNum}</span>`;
+
+      bar.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="pill" onclick="setView('examprep')">← Exam Prep</button>
+          <strong>🎯 Sample Test ${m.examNum} Build-Up (${mDone}/3):</strong>
+          <span class="ep-mission-pills">${pills}</span>
+        </div>
+        ${rightAction}
+      `;
+    }
+
     function openExamPrepQuestion(qid) {
       document.getElementById('search-input').value = '';
       activeTopic = 'ALL';
@@ -773,22 +926,114 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function openSampleQuestion(sampleId) {
+      const m = missionBySampleId[sampleId];
+      if (!m || !isSampleUnlocked(m) || !sampleById[sampleId]) return;
+      activeSampleId = sampleId;
+      sampleShowLogic = false;
+      sampleSteps = 0;
+      setView('examprep', { keepSample: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeSampleQuestion() {
+      activeSampleId = null;
+      renderExamPrep();
+      if (window.GeminiTutor) window.GeminiTutor.syncContext();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sampleToggleLogic() { sampleShowLogic = !sampleShowLogic; renderSampleStage(); }
+    function sampleNextStep() {
+      const q = sampleById[activeSampleId];
+      if (q && sampleSteps < q.steps.length) {
+        sampleSteps++;
+        renderSampleStage();
+        if (window.GeminiTutor) window.GeminiTutor.syncContext();
+      }
+    }
+    function sampleToggleAllSteps() {
+      const q = sampleById[activeSampleId];
+      if (!q) return;
+      if (sampleSteps >= q.steps.length) { sampleSteps = 0; sampleShowLogic = false; }
+      else { sampleSteps = q.steps.length; sampleShowLogic = true; }
+      renderSampleStage();
+      if (window.GeminiTutor) window.GeminiTutor.syncContext();
+    }
+
+    function renderSampleStage() {
+      const q = sampleById[activeSampleId];
+      const m = missionBySampleId[activeSampleId];
+      if (!q || !m || !isSampleUnlocked(m)) {
+        activeSampleId = null;
+        renderExamPrep();
+        return;
+      }
+
+      const tabs = EXAM_PREP_PATH.map(item => {
+        const unl = isSampleUnlocked(item);
+        const sol = state.sampleDone.has(item.sampleQuestionId);
+        const act = item.sampleQuestionId === activeSampleId;
+        if (!unl) {
+          return `<button class="sample-q-pill locked" disabled title="Finish all 3 build-up questions for ${item.examNum} to unlock">🔒 ${item.examNum}</button>`;
+        }
+        return `<button class="sample-q-pill ${sol ? 'solved' : ''} ${act ? 'active' : ''}" onclick="openSampleQuestion('${item.sampleQuestionId}')">${sol ? '🏆 ' : '🔓 '}${item.examNum}</button>`;
+      }).join('');
+
+      document.getElementById('sample-stage-head').innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn" style="padding:6px 12px;font-size:0.82rem;" onclick="closeSampleQuestion()">← Back to Pathway</button>
+          <div>
+            <strong style="font-size:0.95rem;">🏆 Sample Midterm Challenge · ${m.examNum}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">Unlocked by completing all 3 build-up questions for ${m.examNum}</div>
+          </div>
+        </div>
+        <div class="sample-q-tabs">${tabs}</div>
+      `;
+
+      document.getElementById('sample-question-card').innerHTML = buildQuestionHTML(q, sampleShowLogic, sampleSteps, 'sample');
+    }
+
     function startExamPrepDrill() {
       document.getElementById('drill-scope').value = 'EXAMPREP';
       setView('drill');
     }
 
     function renderExamPrep() {
-      const path = window.EXAM_PREP_PATH || [];
+      const overviewEl = document.getElementById('ep-overview');
+      const stageEl = document.getElementById('ep-sample-stage');
+
+      if (activeSampleId) {
+        const m = missionBySampleId[activeSampleId];
+        if (m && isSampleUnlocked(m) && sampleById[activeSampleId]) {
+          overviewEl.classList.add('hidden');
+          stageEl.classList.remove('hidden');
+          renderSampleStage();
+          return;
+        }
+        activeSampleId = null;
+      }
+
+      overviewEl.classList.remove('hidden');
+      stageEl.classList.add('hidden');
+
       const total = EXAM_PREP_IDS.size;
       const done = [...EXAM_PREP_IDS].filter(id => state.mastered.has(id)).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('ep-prog-text').textContent = `${done} / ${total} Build-Up Questions Mastered`;
-      document.getElementById('ep-prog-bar').style.width = `${pct}%`;
+      const unlockedCnt = EXAM_PREP_PATH.filter(m => isSampleUnlocked(m)).length;
+      const solvedCnt = EXAM_PREP_PATH.filter(m => state.sampleDone.has(m.sampleQuestionId)).length;
 
-      document.getElementById('ep-grid').innerHTML = path.map(m => {
+      document.getElementById('ep-prog-text').textContent = `${done} / ${total} Build-Up Mastered`;
+      document.getElementById('ep-prog-bar').style.width = `${pct}%`;
+      document.getElementById('ep-unlocked-text').textContent = `${unlockedCnt} / ${EXAM_PREP_PATH.length} Sample Test Qs unlocked`;
+      document.getElementById('ep-solved-text').textContent = `${solvedCnt} / ${EXAM_PREP_PATH.length} Sample Test Qs solved`;
+
+      document.getElementById('ep-grid').innerHTML = EXAM_PREP_PATH.map(m => {
         const mDone = m.buildup.filter(b => state.mastered.has(b.questionId)).length;
-        const isReady = mDone === m.buildup.length;
+        const remaining = m.buildup.length - mDone;
+        const isReady = isSampleUnlocked(m);
+        const isSolved = state.sampleDone.has(m.sampleQuestionId);
+
         const rows = m.buildup.map(b => {
           const q = questionById[b.questionId];
           if (!q) return '';
@@ -810,9 +1055,20 @@
             </div>`;
         }).join('');
 
-        const targetAction = m.examTargetQuestionId
-          ? `<button class="btn" style="padding:5px 10px;font-size:0.78rem;" onclick="openExamPrepQuestion('${m.examTargetQuestionId}')">Attempt Sample ${m.examNum} (Cycle f) →</button>`
-          : `<a class="ext-link" href="${m.examTargetUrl}" style="font-size:0.78rem;">Open Midterm Deck ↗</a>`;
+        const capCls = isSolved ? 'solved' : (isReady ? 'unlocked' : 'locked');
+        const capTitle = isSolved
+          ? `🏆 Sample Test ${m.examNum} — Completed!`
+          : (isReady ? `🔓 Sample Test ${m.examNum} — Unlocked!` : `🔒 Sample Test ${m.examNum} — Locked`);
+        const capSub = isSolved
+          ? 'You finished the build-up and solved the real Sample Midterm problem.'
+          : (isReady
+            ? 'All 3 build-up skills mastered — take on the real exam question now!'
+            : `Complete ${remaining} more build-up practice ${remaining === 1 ? 'problem' : 'problems'} above to unlock.`);
+        const capBtn = isReady
+          ? `<button class="btn ${isSolved ? 'btn-green on' : 'ep-btn-unlock'}" onclick="openSampleQuestion('${m.sampleQuestionId}')">${isSolved ? `Review Sample ${m.examNum} →` : `🚀 Take Sample ${m.examNum} →`}</button>`
+          : `<button class="btn ep-btn-lock" disabled title="Complete all 3 build-up questions above to unlock">🔒 Locked (${mDone}/3)</button>`;
+
+        const pillText = isSolved ? '🏆 Exam Solved' : (isReady ? '🔓 Ready!' : `${mDone} / 3 Done`);
 
         return `
           <div class="ep-card" style="border-top-color:${m.color};">
@@ -821,14 +1077,17 @@
                 <span class="badge" style="background:${m.color}18;color:${m.color};margin-bottom:5px;display:inline-block;">Sample Test ${m.examNum}</span>
                 <h3>${m.title}</h3>
               </div>
-              <span class="ep-ready-pill ${isReady ? 'done' : ''}">${isReady ? '✓ 3/3 Ready!' : `${mDone} / 3 Done`}</span>
+              <span class="ep-ready-pill ${isReady ? 'done' : ''}">${pillText}</span>
             </div>
             <p class="ep-summary">${m.examSummary}</p>
             <div class="ep-skills">${m.skills.map(s => `<span class="ep-skill-chip">${s}</span>`).join('')}</div>
             <div class="ep-steps">${rows}</div>
-            <div class="ep-foot">
-              <span>${m.examTargetNote}</span>
-              ${targetAction}
+            <div class="ep-capstone ${capCls}">
+              <div class="ep-cap-info">
+                <div class="ep-cap-title">${capTitle}</div>
+                <div class="ep-cap-sub">${capSub}</div>
+              </div>
+              ${capBtn}
             </div>
           </div>`;
       }).join('');
@@ -837,13 +1096,21 @@
     // Active-Recall Drill View
     function startDrill() {
       const scope = document.getElementById('drill-scope').value;
-      let pool = QUESTIONS.filter(q => {
-        if (scope === 'ALL') return true;
-        if (scope === 'EXAMPREP') return EXAM_PREP_IDS.has(q.id);
-        if (scope === 'TODO') return !state.mastered.has(q.id);
-        if (scope === 'REVIEW') return state.flagged.has(q.id);
-        return q.topic === scope;
-      });
+      let pool = [];
+      if (scope === 'SAMPLE_UNLOCKED') {
+        pool = EXAM_PREP_PATH
+          .filter(m => isSampleUnlocked(m))
+          .map(m => sampleById[m.sampleQuestionId])
+          .filter(Boolean);
+      } else {
+        pool = QUESTIONS.filter(q => {
+          if (scope === 'ALL') return true;
+          if (scope === 'EXAMPREP') return EXAM_PREP_IDS.has(q.id);
+          if (scope === 'TODO') return !state.mastered.has(q.id);
+          if (scope === 'REVIEW') return state.flagged.has(q.id);
+          return q.topic === scope;
+        });
+      }
       // Fisher-Yates shuffle
       drillQueue = [...pool];
       for (let i = drillQueue.length - 1; i > 0; i--) {
@@ -875,8 +1142,12 @@
     function renderDrillCard() {
       const stage = document.getElementById('drill-stage');
       if (!drillQueue.length) {
+        const scope = document.getElementById('drill-scope').value;
         document.getElementById('drill-counter').textContent = '0 cards';
-        stage.innerHTML = '<p style="text-align:center;color:var(--muted);padding:26px;">No questions in this drill scope (try selecting All 105 Questions).</p>';
+        const msg = scope === 'SAMPLE_UNLOCKED'
+          ? 'No Sample Test questions unlocked yet — finish all 3 build-up questions for any mission in the <strong>🎯 Sample Exam Prep</strong> tab to unlock its Sample Test problem!'
+          : 'No questions in this drill scope (try selecting All 105 Questions).';
+        stage.innerHTML = `<p style="text-align:center;color:var(--muted);padding:26px;">${msg}</p>`;
         return;
       }
       document.getElementById('drill-counter').textContent = `Card ${drillIdx + 1} / ${drillQueue.length}`;
@@ -887,16 +1158,22 @@
       renderProgress();
       renderTopicList();
       renderQuestionList();
+      renderMissionBar();
       renderTopicBanner();
       renderQuestionCard();
       if (window.GeminiTutor) window.GeminiTutor.syncContext();
     }
 
-    // Live context provider for the integrated Gemini Physics Tutor (reads unchanged data/*.js files)
+    // Live context provider for the integrated Gemini Physics Tutor (reads unchanged data/*.js files + unlocked Sample Test questions)
     window.getStudyAppContext = function () {
       let q = null;
       let stepsCount = 0;
-      if (currentView === 'drill' && drillQueue.length) {
+      let viewTag = currentView;
+      if (currentView === 'examprep' && activeSampleId && sampleById[activeSampleId]) {
+        q = sampleById[activeSampleId];
+        stepsCount = sampleSteps;
+        viewTag = 'sample-test';
+      } else if (currentView === 'drill' && drillQueue.length) {
         q = drillQueue[drillIdx] || null;
         stepsCount = drillSteps;
       } else {
@@ -904,10 +1181,10 @@
         stepsCount = revealedSteps;
       }
       const t = q ? topicMap[q.topic] : (activeTopic !== 'ALL' ? topicMap[activeTopic] : null);
-      return { view: currentView, question: q, topic: t, revealedSteps: stepsCount };
+      return { view: viewTag, question: q, topic: t, revealedSteps: stepsCount };
     };
 
-    // Sync tutor context when navigating between questions or drill cards
+    // Sync tutor context when navigating between questions, drill cards, or sample exam problems
     const _origSelectQuestion = selectQuestion;
     selectQuestion = function (id) {
       _origSelectQuestion(id);
@@ -919,14 +1196,22 @@
       if (window.GeminiTutor) window.GeminiTutor.syncContext();
     };
     const _origSetView = setView;
-    setView = function (v) {
-      _origSetView(v);
+    setView = function (v, opts) {
+      _origSetView(v, opts);
       if (window.GeminiTutor) window.GeminiTutor.syncContext();
     };
 
     // Keyboard shortcuts
     document.addEventListener('keydown', e => {
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (currentView === 'examprep' && activeSampleId) {
+        if (e.key === 'Escape') closeSampleQuestion();
+        else if (e.key.toLowerCase() === 'l') sampleToggleLogic();
+        else if (e.key.toLowerCase() === 'n') sampleNextStep();
+        else if (e.key.toLowerCase() === 's') sampleToggleAllSteps();
+        else if (e.key.toLowerCase() === 'm') toggleSampleDone(activeSampleId);
+        return;
+      }
       if (currentView !== 'study') return;
       if (e.key === 'ArrowRight') stepQuestion(1);
       else if (e.key === 'ArrowLeft') stepQuestion(-1);
